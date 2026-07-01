@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("壁纸引擎工具箱")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ea182e7f01ce2bd672381181348c509b14340c82")]
 [assembly: System.Reflection.AssemblyProductAttribute("壁纸引擎工具箱")]
 [assembly: System.Reflection.AssemblyTitleAttribute("壁纸引擎工具箱")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
