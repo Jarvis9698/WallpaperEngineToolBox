@@ -95,6 +95,12 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 设置_主题说明 = "工具箱:设置_主题说明";
         /// <summary>「工具箱:设置_关窗说明」= 关闭主窗口时的行为；选「隐藏到托盘」后可从任务栏图标唤回。</summary>
         public const string 设置_关窗说明 = "工具箱:设置_关窗说明";
+        /// <summary>「工具箱:设置_拖入提示」= 四个路径框都支持直接把目录拖进去（拖目录里的文件也可以）。</summary>
+        public const string 设置_拖入提示 = "工具箱:设置_拖入提示";
+        /// <summary>「工具箱:设置_拖入无效标题」= 无法使用拖入的内容</summary>
+        public const string 设置_拖入无效标题 = "工具箱:设置_拖入无效标题";
+        /// <summary>「工具箱:设置_拖入无效内容」= 请把目录（或目录里的任意文件）拖到路径框上。</summary>
+        public const string 设置_拖入无效内容 = "工具箱:设置_拖入无效内容";
     }
 
     /// <summary>字典「框架」的词条键：成员值即完整键「框架:文本标识」</summary>

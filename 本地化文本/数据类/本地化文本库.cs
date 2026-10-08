@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(43)
+                ["工具箱"] = () => new Dictionary<string, string>(46)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -80,6 +80,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_主题"] = "主题",
                     ["工具箱:设置_主题说明"] = "跟随系统，或固定为浅色 / 深色；切换即保存。",
                     ["工具箱:设置_关窗说明"] = "关闭主窗口时的行为；选「隐藏到托盘」后可从任务栏图标唤回。",
+                    ["工具箱:设置_拖入提示"] = "四个路径框都支持直接把目录拖进去（拖目录里的文件也可以）。",
+                    ["工具箱:设置_拖入无效标题"] = "无法使用拖入的内容",
+                    ["工具箱:设置_拖入无效内容"] = "请把目录（或目录里的任意文件）拖到路径框上。",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {
@@ -283,7 +286,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(43)
+                ["工具箱"] = () => new Dictionary<string, string>(46)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -328,6 +331,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_主题"] = "Theme",
                     ["工具箱:设置_主题说明"] = "Follow the system, or force light / dark; changes are saved immediately.",
                     ["工具箱:设置_关窗说明"] = "Behavior when the main window is closed; with “Hide to tray” you can bring it back from the tray icon.",
+                    ["工具箱:设置_拖入提示"] = "All four path boxes accept dragged folders (a file inside the folder works too).",
+                    ["工具箱:设置_拖入无效标题"] = "Cannot use the dropped item",
+                    ["工具箱:设置_拖入无效内容"] = "Drop a folder (or any file inside it) onto the path box.",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {
@@ -531,7 +537,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(43)
+                ["工具箱"] = () => new Dictionary<string, string>(46)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -576,6 +582,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_主题"] = "テーマ",
                     ["工具箱:设置_主题说明"] = "システムに従うか、ライト／ダークを固定します。切り替えは即時保存されます。",
                     ["工具箱:设置_关窗说明"] = "メインウィンドウを閉じたときの動作。「トレイに隠す」を選ぶとタスクトレイから戻せます。",
+                    ["工具箱:设置_拖入提示"] = "4 つのパス欄はフォルダーを直接ドロップできます（フォルダー内のファイルでも可）。",
+                    ["工具箱:设置_拖入无效标题"] = "ドロップされた項目は使用できません",
+                    ["工具箱:设置_拖入无效内容"] = "フォルダー（またはその中の任意のファイル）をパス欄にドロップしてください。",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {

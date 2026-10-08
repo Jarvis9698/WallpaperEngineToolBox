@@ -35,3 +35,6 @@
 4. **导表校验会拦构建**：改 `本地化文本/表格/*.csv` 后列数/引号不对会让构建失败，报错在导表工具输出里（含行号）
 5. **内容自适应宽度 + 运行时改文案 = 会被裁切**：文本宽度由自身测量决定时，切语言后父级不重排子树会沿用旧宽度（曾出现 "Settings" 显示成 "Sett"）。写法：用 `Grid("Auto,*")` + 内容区 `Stretch`，让文本宽度由父级推导
 6. **构建 .slnx 时可能撞导表**：导表工具被并行构建占用会报 `CS2012`；单构建主工程或重试即可
+7. **构建输出在仓库根**：工程文件在仓库根，可执行文件与日志在 `bin/Debug/net10.0/`（`日志/` 为当天日志）。验证脚本放 `D:\.temp\wt_verify.sh`：ASCII 路径，避免 bash 命令行里的中文路径被截断后报"目录不存在"的假象
+8. **Avalonia 12 拖放 API 与旧版不同**：`DragEventArgs.Data` / `IDataObject` 已换成 `DataTransfer`（`IDataTransfer`）；取拖入文件用 `事件参数.DataTransfer.TryGetFiles()`（`Avalonia.Input` 的扩展方法，返回 `IStorageItem[]`），再用 `Avalonia.Platform.Storage` 的 `TryGetLocalPath()` 取本地路径；挂事件用 `DragDrop.SetAllowDrop(控件, true)` + `DragDrop.AddDropHandler(控件, 处理器)`（`DragDrop` 的**静态方法**，不是扩展方法）
+9. **截图验证要先切页签**：`TabControl` 未选中的页签不参与渲染，验证第二个面板时临时加 `SelectedIndex="1"`，看完连同临时截图代码一起 `git checkout` 还原

@@ -83,6 +83,8 @@
             <TabItem Header="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_路径面板}}">
                 <ScrollViewer>
                     <StackPanel Margin="4,16,4,4" Spacing="16">
+                        <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_拖入提示}}" />
+
                         <!-- 订阅壁纸目录 -->
                         <StackPanel Spacing="6">
                             <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_订阅壁纸标题}}" />
@@ -90,6 +92,7 @@
                             <u:PathPicker
                                 UsePickerType="OpenFolder"
                                 Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
+                                x:Name="订阅壁纸选择器"
                                 SuggestedStartPath="{Binding 订阅壁纸目录}"
                                 SelectedPathsText="{Binding 订阅壁纸目录, Mode=TwoWay}"                                >
                                 <u:PathPicker.ButtonContent>
@@ -115,6 +118,7 @@
                             <u:PathPicker
                                 UsePickerType="OpenFolder"
                                 Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
+                                x:Name="本地备份选择器"
                                 SuggestedStartPath="{Binding 本地备份目录}"
                                 SelectedPathsText="{Binding 本地备份目录, Mode=TwoWay}"                                >
                                 <u:PathPicker.ButtonContent>
@@ -142,6 +146,7 @@
                                     Grid.Column="0"
                                     UsePickerType="OpenFolder"
                                     Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
+                                    x:Name="官方备份选择器"
                                     SuggestedStartPath="{Binding 官方备份目录}"
                                     SelectedPathsText="{Binding 官方备份目录, Mode=TwoWay}"
                                     >
@@ -173,6 +178,7 @@
                             <u:PathPicker
                                 UsePickerType="OpenFolder"
                                 Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
+                                x:Name="解包选择器"
                                 SuggestedStartPath="{Binding 解包目录}"
                                 SelectedPathsText="{Binding 解包目录, Mode=TwoWay}"                                >
                                 <u:PathPicker.ButtonContent>
