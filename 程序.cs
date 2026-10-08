@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
+using Avalonia.Dialogs;
 using Avalonia.Logging;
 using NLog;
 using _壁纸引擎工具箱.核心;
@@ -114,6 +115,8 @@ namespace _壁纸引擎工具箱
         /// </summary>
         public static AppBuilder BuildAvaloniaApp()
             => AppBuilder.Configure<应用>()
+                // 启用 Avalonia 托管（自绘）系统对话框：文件/目录选择窗口与界面主题、语言保持一致
+                .UseManagedSystemDialogs()
                 .UsePlatformDetect()
 #if DEBUG
                 .WithDeveloperTools()
