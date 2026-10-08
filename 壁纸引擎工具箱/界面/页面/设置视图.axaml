@@ -90,9 +90,18 @@
                             <u:PathPicker
                                 UsePickerType="OpenFolder"
                                 Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
-                                ButtonContent="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}"
                                 SuggestedStartPath="{Binding 订阅壁纸目录}"
-                                SelectedPathsText="{Binding 订阅壁纸目录, Mode=TwoWay}" />
+                                SelectedPathsText="{Binding 订阅壁纸目录, Mode=TwoWay}"                                >
+                                <u:PathPicker.ButtonContent>
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <PathIcon
+                                            Width="14" Height="14"
+                                            VerticalAlignment="Center"
+                                            Data="{DynamicResource SemiIconFolder}" />
+                                        <TextBlock VerticalAlignment="Center" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}" />
+                                    </StackPanel>
+                                </u:PathPicker.ButtonContent>
+                            </u:PathPicker>
                             <TextBlock
                                 Foreground="{DynamicResource SemiColorDanger}"
                                 IsVisible="{Binding 若订阅目录缺失}"
@@ -106,9 +115,18 @@
                             <u:PathPicker
                                 UsePickerType="OpenFolder"
                                 Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
-                                ButtonContent="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}"
                                 SuggestedStartPath="{Binding 本地备份目录}"
-                                SelectedPathsText="{Binding 本地备份目录, Mode=TwoWay}" />
+                                SelectedPathsText="{Binding 本地备份目录, Mode=TwoWay}"                                >
+                                <u:PathPicker.ButtonContent>
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <PathIcon
+                                            Width="14" Height="14"
+                                            VerticalAlignment="Center"
+                                            Data="{DynamicResource SemiIconFolder}" />
+                                        <TextBlock VerticalAlignment="Center" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}" />
+                                    </StackPanel>
+                                </u:PathPicker.ButtonContent>
+                            </u:PathPicker>
                             <TextBlock
                                 Foreground="{DynamicResource SemiColorDanger}"
                                 IsVisible="{Binding 若本地备份目录缺失}"
@@ -124,9 +142,19 @@
                                     Grid.Column="0"
                                     UsePickerType="OpenFolder"
                                     Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
-                                    ButtonContent="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}"
                                     SuggestedStartPath="{Binding 官方备份目录}"
-                                    SelectedPathsText="{Binding 官方备份目录, Mode=TwoWay}" />
+                                    SelectedPathsText="{Binding 官方备份目录, Mode=TwoWay}"
+                                    >
+                                    <u:PathPicker.ButtonContent>
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <PathIcon
+                                                Width="14" Height="14"
+                                                VerticalAlignment="Center"
+                                                Data="{DynamicResource SemiIconFolder}" />
+                                            <TextBlock VerticalAlignment="Center" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}" />
+                                        </StackPanel>
+                                    </u:PathPicker.ButtonContent>
+                                </u:PathPicker>
                                 <Button
                                     Grid.Column="1"
                                     Command="{Binding 自动识别官方备份目录Command}"
@@ -145,9 +173,18 @@
                             <u:PathPicker
                                 UsePickerType="OpenFolder"
                                 Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
-                                ButtonContent="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}"
                                 SuggestedStartPath="{Binding 解包目录}"
-                                SelectedPathsText="{Binding 解包目录, Mode=TwoWay}" />
+                                SelectedPathsText="{Binding 解包目录, Mode=TwoWay}"                                >
+                                <u:PathPicker.ButtonContent>
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <PathIcon
+                                            Width="14" Height="14"
+                                            VerticalAlignment="Center"
+                                            Data="{DynamicResource SemiIconFolder}" />
+                                        <TextBlock VerticalAlignment="Center" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}" />
+                                    </StackPanel>
+                                </u:PathPicker.ButtonContent>
+                            </u:PathPicker>
                             <TextBlock
                                 Foreground="{DynamicResource SemiColorDanger}"
                                 IsVisible="{Binding 若解包目录缺失}"
