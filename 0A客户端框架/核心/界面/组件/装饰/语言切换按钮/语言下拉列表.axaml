@@ -1,0 +1,77 @@
+﻿<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="_壁纸引擎工具箱.核心.界面.语言下拉列表">
+    <UserControl.Resources>
+    <!-- 语言下拉项主题：对齐 Semi / Ursa 下拉列表项观感（悬停高亮、选中主题色 + 对勾） -->
+    <ControlTheme x:Key="语言下拉项主题" TargetType="ToggleButton">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource SemiColorText0}" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="ToggleButton">
+                <Border
+                    Name="PART_Background"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Grid ColumnDefinitions="*, Auto" Margin="{TemplateBinding Padding}">
+                        <ContentPresenter
+                            Name="PART_ContentPresenter"
+                            VerticalAlignment="Center"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}" />
+                        <PathIcon
+                            Name="PART_CheckIcon"
+                            Grid.Column="1"
+                            Margin="8,0,0,0"
+                            VerticalAlignment="Center"
+                            Data="{DynamicResource SemiIconTick}"
+                            Foreground="{DynamicResource SemiColorPrimary}"
+                            IsVisible="False"
+                            Theme="{StaticResource InnerPathIcon}" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover /template/ Border#PART_Background">
+            <Setter Property="Background" Value="{DynamicResource SemiColorFill0}" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#PART_Background">
+            <Setter Property="Background" Value="{DynamicResource SemiColorFill1}" />
+        </Style>
+        <Style Selector="^:checked">
+            <Setter Property="Foreground" Value="{DynamicResource SemiColorPrimary}" />
+            <Style Selector="^ /template/ PathIcon#PART_CheckIcon">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+        </Style>
+    </ControlTheme>
+
+    </UserControl.Resources>
+    <!-- 下拉卡片：沿用 Semi / Ursa 下拉弹层的观感（ComboBoxPopup 系列令牌，与 Ursa 官方 ComboBox 弹层同款） -->
+    <Border
+        MinWidth="176"
+        Margin="{DynamicResource ComboBoxPopupBorderMargin}"
+        Padding="{DynamicResource ComboBoxPopupBorderPadding}"
+        Background="{DynamicResource ComboBoxPopupBackground}"
+        BorderBrush="{DynamicResource ComboBoxPopupBorderBrush}"
+        BorderThickness="{DynamicResource ComboBoxPopupBorderThickness}"
+        BoxShadow="{DynamicResource ComboBoxPopupBoxShadow}"
+        CornerRadius="{DynamicResource ComboBoxPopupBoxCornerRadius}">
+        <ScrollViewer
+            MaxHeight="320"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                Name="列表"
+                Margin="{DynamicResource ComboBoxDropdownContentMargin}" />
+        </ScrollViewer>
+    </Border>
+</UserControl>

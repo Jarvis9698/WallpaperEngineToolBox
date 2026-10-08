@@ -1,0 +1,177 @@
+﻿<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱演示.页面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    xmlns:扩展="clr-namespace:_壁纸引擎工具箱.扩展.界面"
+    xmlns:u="https://irihi.tech/ursa"
+    mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="620"
+    x:Class="_壁纸引擎工具箱演示.页面.图文按钮视图"
+    x:DataType="local:图文按钮视图模型"
+    x:CompileBindings="True"
+    >
+    <UserControl.Resources>
+        <DataTemplate x:Key="壁纸卡片模板" x:DataType="local:壁纸条目">
+                    <扩展:图文按钮 Margin="4"
+                        图片="{Binding 预览图}"
+                        动图="{Binding 动图源}"
+                        文本="{Binding 名称^}"
+                        图片形状="圆角矩形"
+                        图片宽度="130"
+                        图片高度="82"
+                        图片圆角="6"
+                        启用选择="True"
+                        是否选中="{Binding 是否选中}"
+                        徽章类型="{Binding 徽章类型}"
+                        徽章数值="{Binding 徽章数值}"
+                        Click="当点击卡片"
+                        AttachedToVisualTree="当卡片附着"
+                        DetachedFromVisualTree="当卡片分离" />
+                </DataTemplate>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid ColumnDefinitions="*,330" RowDefinitions="Auto,Auto" Margin="20">
+            <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Spacing="8" Margin="0,0,0,12">
+                <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_说明}}" TextWrapping="Wrap" />
+                <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_形状说明}}" TextWrapping="Wrap" Opacity="0.75" />
+                <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_徽章说明}}" TextWrapping="Wrap" Opacity="0.75" />
+                <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_模式说明}}" TextWrapping="Wrap" Opacity="0.75" />
+                <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_边距缩放说明}}" TextWrapping="Wrap" Opacity="0.75" />
+                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,6,0,0">
+                    <扩展:图文按钮
+                        图片="{Binding 示例图一}"
+                        文本="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_示例_方形}}"
+                        图片形状="方形" 图片宽度="76" />
+                    <扩展:图文按钮
+                        图片="{Binding 示例图二}"
+                        文本="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_示例_圆角矩形}}"
+                        图片形状="圆角矩形" 图片宽度="120" 图片高度="76"
+                        徽章类型="数字" 徽章数值="15" />
+                    <扩展:图文按钮
+                        图片="{Binding 示例图三}"
+                        文本="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_示例_圆形}}"
+                        图片形状="圆形" 图片宽度="76"
+                        徽章类型="红点" />
+                    <扩展:图文按钮
+                        动图="{Binding 共享动图}"
+                        文本="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_示例_动图}}"
+                        图片形状="圆形" 图片宽度="76" />
+                    <扩展:图文按钮
+                        图片="{Binding 示例图二}"
+                        文本="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_示例_选中}}"
+                        图片形状="圆角矩形" 图片宽度="120" 图片高度="76"
+                        启用选择="True" 是否选中="True"
+                        徽章类型="数字" 徽章数值="150" />
+                    <扩展:图文按钮
+                        图片="{Binding 示例图一}"
+                        文本="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_示例_仅背景}}"
+                        图片形状="圆角矩形" 图片宽度="120" 图片高度="76"
+                        启用选择="True" 是否选中="True"
+                        选中效果="仅背景" />
+                    <扩展:图文按钮
+                        图片="{Binding 示例图三}"
+                        文本="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_示例_绿描边}}"
+                        图片形状="圆角矩形" 图片宽度="120" 图片高度="76"
+                        启用选择="True" 是否选中="True"
+                        选中效果="仅描边"
+                        选中颜色="#00B42A" 角标底色="#00B42A"
+                        徽章类型="数字" 徽章数值="8" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,2,0,0">
+                    <扩展:图文按钮 VerticalAlignment="Top"
+                        图片="{Binding 示例图一}"
+                        文本="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_示例_贴边}}"
+                        图片形状="圆角矩形" 图片宽度="120" 图片高度="76" 图片圆角="8"
+                        Padding="0" 图片边距="0" />
+                    <扩展:图文按钮 VerticalAlignment="Top"
+                        图片="{Binding 示例图二}"
+                        文本="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_示例_小边距}}"
+                        图片形状="圆角矩形" 图片宽度="120" 图片高度="76"
+                        图片边距="-6" />
+                    <扩展:图文按钮 VerticalAlignment="Top"
+                        图片="{Binding 示例图二}"
+                        文本="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_示例_分向边距}}"
+                        图片形状="圆角矩形" 图片宽度="120" 图片高度="76"
+                        Padding="0" 图片边距="10,0,10,12" />
+                    <扩展:图文按钮 VerticalAlignment="Top"
+                        图片="{Binding 示例图一}"
+                        文本="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_示例_右上贴边}}"
+                        图片形状="圆角矩形" 图片宽度="120" 图片高度="76"
+                        Padding="8,0,0,8" 图文间距="16" />
+                    <扩展:图文按钮 VerticalAlignment="Top"
+                        图片="{Binding 示例图三}"
+                        文本="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_示例_裁剪}}"
+                        图片形状="圆角矩形" 图片宽度="76" 图片高度="76" />
+                    <扩展:图文按钮 VerticalAlignment="Top"
+                        图片="{Binding 示例图三}"
+                        文本="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_示例_等比}}"
+                        图片形状="圆角矩形" 图片宽度="76" 图片高度="76"
+                        图片缩放="Uniform" />
+                    <扩展:图文按钮 VerticalAlignment="Top"
+                        图片="{Binding 示例图三}"
+                        文本="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_示例_拉伸}}"
+                        图片形状="圆角矩形" 图片宽度="76" 图片高度="76"
+                        图片缩放="Fill" />
+                </StackPanel>
+            </StackPanel>
+    
+            <Grid Grid.Row="1" Grid.Column="0" RowDefinitions="Auto,Auto,Auto">
+                <TextBlock Grid.Row="0" Text="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_壁纸墙说明}}" TextWrapping="Wrap" />
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="18" Margin="0,8,0,8">
+                    <TextBlock Text="{Binding 指标_实现观察^}" Opacity="0.85" FontSize="12" />
+                    <TextBlock Text="{Binding 指标_预览观察^}" Opacity="0.85" FontSize="12" />
+                </StackPanel>
+                <ListBox Grid.Row="2" Height="480" ItemsSource="{Binding 壁纸列表}"
+                     ItemTemplate="{StaticResource 壁纸卡片模板}"
+                         Background="{DynamicResource SemiColorFill0}"
+                         BorderBrush="{DynamicResource SemiColorBorder}" BorderThickness="1"
+                         CornerRadius="8" Padding="6" ClipToBounds="True"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <ListBox.ItemContainerTheme>
+                        <ControlTheme TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="Background" Value="Transparent" />
+                            <Setter Property="Template">
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <ContentPresenter Name="PART_ContentPresenter"
+                                                      Content="{TemplateBinding Content}"
+                                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                </ControlTemplate>
+                            </Setter>
+                        </ControlTheme>
+                    </ListBox.ItemContainerTheme>
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <u:VirtualizingUniformGrid Columns="4" ItemWidth="160" ItemHeight="142" CacheLength="1" />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                </ListBox>
+            </Grid>
+    
+            <Border Grid.Row="1" Grid.Column="1" Margin="14,0,0,0" Padding="14"
+                    CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource SemiColorBorder}"
+                    VerticalAlignment="Top">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_详情标题}}" FontWeight="SemiBold" />
+                    <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_详情提示}}" TextWrapping="Wrap" Opacity="0.7" IsVisible="{Binding 若显示提示}" />
+                    <StackPanel Spacing="6" IsVisible="{Binding 若显示详情}">
+                        <TextBlock Text="{Binding 详情名称观察^}" FontWeight="SemiBold" />
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_详情_分辨率}}" Opacity="0.7" />
+                            <TextBlock Text="{Binding 详情分辨率}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.图文按钮_详情_大小}}" Opacity="0.7" />
+                            <TextBlock Text="{Binding 详情大小}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Text="{Binding 指标_已选观察^}" Opacity="0.85" FontSize="12" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

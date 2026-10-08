@@ -1,0 +1,62 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:_壁纸引擎工具箱.核心.界面">
+
+    <!-- 标题栏按钮主题：基于 Semi.Avalonia 的 CaptionButton 主题改写（适配自制按钮类型） -->
+    <ControlTheme x:Key="{x:Type local:标题栏按钮}" TargetType="local:标题栏按钮">
+        <Setter Property="Foreground" Value="{DynamicResource CaptionButtonForeground}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="CornerRadius" Value="{StaticResource CaptionButtonCornerRadius}" />
+        <Setter Property="Padding" Value="{StaticResource CaptionButtonPadding}" />
+        <Setter Property="Width" Value="{StaticResource CaptionButtonWidth}" />
+        <Setter Property="Height" Value="{StaticResource CaptionButtonHeight}" />
+        <Setter Property="WindowDecorationProperties.ElementRole" Value="DecorationsElement" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="local:标题栏按钮">
+                <ContentPresenter
+                    Name="PART_ContentPresenter"
+                    Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    Content="{TemplateBinding Content}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Foreground="{TemplateBinding Foreground}">
+                    <ContentPresenter.DataTemplates>
+                        <DataTemplate DataType="Geometry">
+                            <PathIcon
+                                Theme="{StaticResource InnerPathIcon}"
+                                Data="{Binding}" />
+                        </DataTemplate>
+                    </ContentPresenter.DataTemplates>
+                </ContentPresenter>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource CaptionButtonPointeroverBackground}" />
+        </Style>
+
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="{DynamicResource CaptionButtonPressedBackground}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource CaptionButtonDisabledForeground}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- 装饰层下拉按钮主题：继承《标题栏按钮》外观，弹出行为在《装饰层下拉按钮》里实现 -->
+    <ControlTheme
+        x:Key="{x:Type local:装饰层下拉按钮}"
+        TargetType="local:装饰层下拉按钮"
+        BasedOn="{StaticResource {x:Type local:标题栏按钮}}" />
+
+    <!-- 语言切换按钮主题：继承《装饰层下拉按钮》外观，点击行为在《语言切换按钮》里实现 -->
+    <ControlTheme
+        x:Key="{x:Type local:语言切换按钮}"
+        TargetType="local:语言切换按钮"
+        BasedOn="{StaticResource {x:Type local:装饰层下拉按钮}}" />
+</ResourceDictionary>

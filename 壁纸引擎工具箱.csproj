@@ -1,26 +1,82 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
+    <RootNamespace>_壁纸引擎工具箱</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <FileVersion>$(AssemblyVersion)</FileVersion>
+    <AssemblyVersion>0.1.0.1</AssemblyVersion>
+    <Version>0.1.0.1</Version>
+    <ApplicationIcon>资源\图标\0AProjectIcon_256.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Models\" />
-    <AvaloniaResource Include="Assets\**" />
+    <Compile Remove="工具\**" />
+    <None Remove="NLog.config" />
+    <None Remove="NLog.xsd" />
+    <Content Include="NLog.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="NLog.xsd">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Content>
+    <Content Include="资源\图标\0AProjectIcon_256.ico" />
+    <AvaloniaResource Include="资源\示例图\**" />
+    <AvaloniaResource Include="资源\图标\0AProjectIcon_256.ico" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.0.2" />
-    <PackageReference Include="Avalonia.Desktop" Version="12.0.2" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.2" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.2" />
-    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.1">
+    <PackageReference Include="Avalonia" Version="12.1.3" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.1.3" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.3" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.3" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
       <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.1" />
+    <PackageReference Include="Avalonia.Labs.Gif" Version="12.0.2" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Irihi.Ursa" Version="2.2.0" />
+    <PackageReference Include="Irihi.Ursa.Themes.Semi" Version="2.2.0" />
+    <PackageReference Include="NLog" Version="6.2.1" />
+    <PackageReference Include="NLog.OutputDebugString" Version="6.2.1" />
+    <PackageReference Include="Semi.Avalonia" Version="12.1.0.1" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="0A客户端框架\核心\界面\组件\通知文本块\通知文本块.axaml.cs">
+      <DependentUpon>通知文本块.axaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <!-- 测试工程存在时才向它暴露内部类型：目录删掉即自动失效，发布产物不受影响（仓库自用件见《框架说明》测试一节） -->
+  <ItemGroup Condition="Exists('工具\0A客户端框架测试\0A客户端框架测试.csproj')">
+    <InternalsVisibleTo Include="0A客户端框架测试" />
+  </ItemGroup>
+
+  <!-- 本地化生成物：显式接线，保证"生成物缺失 → 本次构建自动导表 → 参与本次编译"一次通过（一键删除演示后即为该场景） -->
+  <ItemGroup>
+    <Compile Remove="本地化文本\数据类\本地化文本库.cs" />
+    <Compile Include="本地化文本\数据类\本地化文本库.cs" />
+    <Compile Remove="本地化文本\数据类\本地化键.cs" />
+    <Compile Include="本地化文本\数据类\本地化键.cs" />
+  </ItemGroup>
+
+  <!-- 本地化导表：表格变更时构建自动重导，未变更零开销；校验失败直接让构建失败（MSBuild 标识符限 ASCII） -->
+  <ItemGroup>
+    <LocalizationTableFiles Include="本地化文本\表格\**\*.csv" Exclude="本地化文本\表格\**\_*.csv" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="项目文档\框架\发布文档\" />
+  </ItemGroup>
+
+  <Target Name="LocalizationImport" BeforeTargets="BeforeCompile" Condition="'$(DesignTimeBuild)' != 'true'" Inputs="@(LocalizationTableFiles)" Outputs="本地化文本\数据类\本地化文本库.cs;本地化文本\数据类\本地化键.cs">
+    <Message Importance="high" Text="检测到本地化表格变更，自动执行导表工具…" />
+    <Exec Command="dotnet run --project &quot;工具/本地化文本导表工具/本地化文本导表工具.csproj&quot;" />
+    <Touch Files="本地化文本\数据类\本地化文本库.cs;本地化文本\数据类\本地化键.cs" />
+  </Target>
 </Project>

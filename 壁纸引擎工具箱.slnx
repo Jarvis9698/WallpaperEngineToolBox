@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="壁纸引擎工具箱.csproj" />
+  <Project Path="工具/本地化文本导表工具/本地化文本导表工具.csproj" />
 </Solution>

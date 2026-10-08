@@ -1,0 +1,35 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:u="https://irihi.tech/ursa"
+                    xmlns:local="clr-namespace:_壁纸引擎工具箱.核心.界面">
+
+    <!-- 定义自制控件的主题，Key 为控件的类型 -->
+    <ControlTheme  x:Key="{x:Type local:主题切换按钮}" 
+                  TargetType="local:主题切换按钮">
+        <Setter Property="Template">
+            <ControlTemplate TargetType="local:主题切换按钮">
+                <u:IconButton Name="PART_ThemeButton"
+                              Theme="{StaticResource BorderlessIconButton}"
+                              Classes="Tertiary"
+                              Padding="{TemplateBinding Padding}"
+                              Width="{TemplateBinding Width}"
+                              Height="{TemplateBinding Height}" />
+            </ControlTemplate>
+        </Setter>
+
+        <!-- 暗色样式 -->
+        <Style Selector="^:dark /template/ u|IconButton#PART_ThemeButton">
+            <Setter Property="Icon" Value="{StaticResource ThemeSelectorButtonDarkGlyph}" />
+        </Style>
+
+        <!-- 亮色样式 -->
+        <Style Selector="^:light /template/ u|IconButton#PART_ThemeButton">
+            <Setter Property="Icon" Value="{StaticResource ThemeSelectorButtonLightGlyph}" />
+        </Style>
+
+        <!-- 默认样式 -->
+        <Style Selector="^ /template/ u|IconButton#PART_ThemeButton">
+            <Setter Property="Icon" Value="{StaticResource ThemeSelectorButtonDefaultGlyph}" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

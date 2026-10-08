@@ -1,0 +1,49 @@
+﻿<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱演示.页面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="450"
+    x:Class="_壁纸引擎工具箱演示.页面.本地设置视图"
+    x:DataType="local:本地设置视图模型"
+    x:CompileBindings="True"
+    >
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="14">
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.本地设置_说明}}" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding 文件路径文本^}" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding 系统存储文本^}" TextWrapping="Wrap" />
+
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.本地设置_文件标题}}" FontWeight="SemiBold" Margin="0,6,0,0" />
+            <TextBlock Text="{Binding 当前文件值^}" />
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.本地设置_文件字段}}" />
+            <TextBox Text="{Binding 演示文本}" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.本地设置_保存文件}}" Command="{Binding 保存文件命令}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.本地设置_重置文件}}" Command="{Binding 重置文件命令}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.本地设置_读取快照}}" Command="{Binding 读取快照命令}" />
+            </StackPanel>
+
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.本地设置_系统标题}}" FontWeight="SemiBold" Margin="0,6,0,0" />
+            <TextBlock Text="{Binding 当前系统值^}" />
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.本地设置_系统字段}}" />
+            <TextBox Text="{Binding 演示标记}" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.本地设置_保存系统}}" Command="{Binding 保存系统命令}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.本地设置_读取系统}}" Command="{Binding 读取系统命令}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.本地设置_清空系统}}" Command="{Binding 清空系统命令}" />
+            </StackPanel>
+
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_框架.关闭主窗口时}}" FontWeight="SemiBold" Margin="0,6,0,0" />
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <RadioButton GroupName="关窗行为" Content="{本地化 {x:Static 本地化文本:本地化键_框架.每次询问}}" IsChecked="{Binding 若每次询问}" />
+                <RadioButton GroupName="关窗行为" Content="{本地化 {x:Static 本地化文本:本地化键_框架.直接关闭}}" IsChecked="{Binding 若直接关闭}" />
+                <RadioButton GroupName="关窗行为" Content="{本地化 {x:Static 本地化文本:本地化键_框架.隐藏到托盘}}" IsChecked="{Binding 若隐藏到托盘}" />
+            </StackPanel>
+
+            <TextBlock Text="{Binding 状态信息}" TextWrapping="Wrap" Opacity="0.75" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

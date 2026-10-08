@@ -1,0 +1,47 @@
+﻿<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱演示.页面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="450"
+    x:Class="_壁纸引擎工具箱演示.页面.本地化视图"
+    x:DataType="local:本地化视图模型"
+    x:CompileBindings="True"
+    >
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="14">
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.本地化_说明}}" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding 当前语言^}" />
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.本地化_示例}}" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="中文" Command="{Binding 切换中文命令}" />
+                <Button Content="English" Command="{Binding 切换英文命令}" />
+                <Button Content="日本語" Command="{Binding 切换日文命令}" />
+            </StackPanel>
+            <Border
+                Padding="12"
+                CornerRadius="8"
+                Background="{DynamicResource SemiColorFill0}"
+                BorderBrush="{DynamicResource SemiColorBorder}"
+                BorderThickness="1"
+                >
+                <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.本地化_来源说明}}" TextWrapping="Wrap" />
+            </Border>
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.本地化_用例标题}}" FontWeight="SemiBold" Margin="0,6,0,0" />
+            <Border
+                Padding="12"
+                CornerRadius="8"
+                Background="{DynamicResource SemiColorFill0}"
+                BorderBrush="{DynamicResource SemiColorBorder}"
+                BorderThickness="1"
+                >
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.本地化_用例_句子}}" TextWrapping="Wrap" />
+                    <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.本地化_用例_段落}}" TextWrapping="Wrap" Opacity="0.85" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

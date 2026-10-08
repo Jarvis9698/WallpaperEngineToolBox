@@ -1,0 +1,12 @@
+<ResourceDictionary 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- 应用级组合点：仅做合并不含内容，由 应用.axaml 引用 -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="/0A客户端框架/核心/界面/组件/装饰/主题切换按钮/主题切换按钮字典.axaml" />
+        <ResourceInclude Source="/0A客户端框架/核心/界面/窗口/窗口装饰字典.axaml" />
+        <ResourceInclude Source="/0A客户端框架/核心/界面/组件/装饰/装饰层按钮字典.axaml" />
+        <ResourceInclude Source="/0A客户端框架/核心/界面/组件/装饰/装饰层下拉按钮/装饰层下拉弹层字典.axaml" />
+        <ResourceInclude Source="/0A客户端框架/扩展/界面/组件/图文按钮/图文按钮字典.axaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

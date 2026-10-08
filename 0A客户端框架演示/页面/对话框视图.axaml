@@ -1,0 +1,53 @@
+﻿<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱演示.页面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    xmlns:扩展="clr-namespace:_壁纸引擎工具箱.扩展"
+    mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="700"
+    x:Class="_壁纸引擎工具箱演示.页面.对话框视图"
+    x:DataType="local:对话框视图模型"
+    x:CompileBindings="True"
+    >
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="12">
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_说明}}" TextWrapping="Wrap" />
+
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_开关标题}}" FontWeight="SemiBold" Margin="0,4,0,0" />
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_开关_拖拽}}" IsChecked="{Binding 若可拖拽}" />
+                <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_开关_快捷关闭}}" IsChecked="{Binding 若可快捷关闭}" />
+                <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_开关_调尺寸}}" IsChecked="{Binding 若可调尺寸}" />
+                <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_开关_全屏}}" IsChecked="{Binding 若为全屏}" />
+            </StackPanel>
+
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_图标标题}}" FontWeight="SemiBold" Margin="0,4,0,0" />
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_图标内容}}" Opacity="0.75" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_图标_信息}}" Command="{Binding 弹出图标对话框命令}" CommandParameter="{x:Static 扩展:枚举_图标类型.信息}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_图标_成功}}" Command="{Binding 弹出图标对话框命令}" CommandParameter="{x:Static 扩展:枚举_图标类型.成功}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_图标_警告}}" Command="{Binding 弹出图标对话框命令}" CommandParameter="{x:Static 扩展:枚举_图标类型.警告}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_图标_报错}}" Command="{Binding 弹出图标对话框命令}" CommandParameter="{x:Static 扩展:枚举_图标类型.报错}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_图标_无}}" Command="{Binding 弹出图标对话框命令}" CommandParameter="{x:Static 扩展:枚举_图标类型.无}" />
+            </StackPanel>
+
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_双按钮标题}}" FontWeight="SemiBold" Margin="0,4,0,0" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_询问按钮}}" Command="{Binding 弹出询问对话框命令}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_主按钮标签}}" Command="{Binding 弹出主按钮对话框命令}" />
+                <TextBlock Text="{Binding 询问结果}" VerticalAlignment="Center" Opacity="0.85" />
+            </StackPanel>
+
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_表单标题}}" FontWeight="SemiBold" Margin="0,4,0,0" />
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_表单说明}}" Opacity="0.75" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_表单按钮}}" Command="{Binding 弹出表单对话框命令}" />
+                <TextBlock Text="{Binding 表单结果}" VerticalAlignment="Center" Opacity="0.85" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.对话框_其他提示}}" Opacity="0.7" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,64 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱演示.页面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    xmlns:扩展="clr-namespace:_壁纸引擎工具箱.扩展.界面"
+    mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="700"
+    x:Class="_壁纸引擎工具箱演示.页面.文本展示视图"
+    x:DataType="local:文本展示视图模型"
+    x:CompileBindings="True"
+    >
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="14">
+            <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_演示.文本展示_框选开关}}" IsChecked="{Binding 若允许框选}" />
+
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.文本展示_基础标题}}" FontWeight="SemiBold" Margin="0,4,0,0" />
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.通用组件_可选文本说明}}" TextWrapping="Wrap" Opacity="0.75" />
+            <Border
+                Padding="12"
+                CornerRadius="8"
+                Background="{DynamicResource SemiColorFill0}"
+                BorderBrush="{DynamicResource SemiColorBorder}"
+                BorderThickness="1"
+                >
+                <StackPanel Spacing="10">
+                    <扩展:可选文本块
+                        SelectionBrush="{DynamicResource TextBlockSelectionBackground}"
+                        SelectionForegroundBrush="{DynamicResource TextBlockSelectionForeground}"
+                        若允许框选="{Binding 若允许框选}"
+                        Text="{本地化 {x:Static 本地化文本:本地化键_演示.通用组件_可选文本示例}}"
+                        TextWrapping="Wrap"
+                        />
+                    <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.文本展示_滚动说明}}" Opacity="0.7" FontSize="12" />
+                    <扩展:可选文本滑动框 Height="120" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                        <扩展:可选文本块
+                            SelectionBrush="{DynamicResource TextBlockSelectionBackground}"
+                            SelectionForegroundBrush="{DynamicResource TextBlockSelectionForeground}"
+                            若允许框选="{Binding 若允许框选}"
+                            Text="{本地化 {x:Static 本地化文本:本地化键_演示.文本展示_超长文本}}"
+                            TextWrapping="Wrap"
+                            />
+                    </扩展:可选文本滑动框>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.文本展示_封装标题}}" FontWeight="SemiBold" Margin="0,4,0,0" />
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.通用组件_对话框文本块说明}}" TextWrapping="Wrap" Opacity="0.75" />
+            <Border
+                Padding="12"
+                CornerRadius="8"
+                Background="{DynamicResource SemiColorFill0}"
+                BorderBrush="{DynamicResource SemiColorBorder}"
+                BorderThickness="1"
+                >
+                <StackPanel Spacing="10">
+                    <扩展:对话框文本块 Width="520" MaxHeight="200" DataContext="{Binding 文本块模型}" />
+                    <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.文本展示_封装备注}}" TextWrapping="Wrap" Opacity="0.7" FontSize="12" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

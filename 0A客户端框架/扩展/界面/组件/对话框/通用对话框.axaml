@@ -1,0 +1,80 @@
+<UserControl 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:u="https://irihi.tech/ursa"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱.扩展.界面"
+    xmlns:核心="clr-namespace:_壁纸引擎工具箱.核心.界面"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:Class="_壁纸引擎工具箱.扩展.界面.通用对话框"
+    x:DataType="local:通用对话框模型"
+    >
+    <Design.DataContext>
+		<local:通用对话框模型/>
+    </Design.DataContext>
+    <Grid 
+        RowDefinitions="Auto, Auto, Auto"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch"
+        Margin="20"
+        >
+        <!-- 第1行, 图标 + 标题 -->
+        <PathIcon
+            Grid.Row="0"
+            Name="对话框图标"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Margin="10"
+            Classes="ExtraLarge"
+            Theme="{StaticResource InnerPathIcon}"
+            />
+        <TextBlock
+            Grid.Row="0"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Margin="50,10"
+            FontSize="20"
+            Text="{Binding 标题}"
+            />
+        <!-- 第2行, 自定义内容 -->
+        <ContentControl
+            Grid.Row="1"
+            Content="{Binding 视图对象}"
+            MaxWidth="{Binding 内容最大宽度}"
+            MaxHeight="{Binding 内容最大高度}"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            >
+            <ContentControl.ContentTemplate>
+                <核心:视图定位器/>
+            </ContentControl.ContentTemplate>
+        </ContentControl>
+        <!-- 第3行, 按钮 -->
+        <Grid
+            Grid.Row="2"
+            ColumnDefinitions="Auto, Auto"
+            HorizontalAlignment="Right"
+            Margin="0,10,0,0"
+            >
+			<Button
+                Name="取消按钮"
+                IsVisible="False"
+                Grid.Column="0"
+                Margin="10,0"
+                Classes="Tertiary"
+                Theme="{StaticResource SolidButton}"
+                Content="{Binding 取消按钮文本}"
+                Command="{Binding 取消命令}"
+                />
+			<Button
+                Name="确定按钮"
+                Grid.Column="1"
+                Classes="Primary"
+                Theme="{StaticResource SolidButton}"
+                Content="{Binding 确定按钮文本}"
+                Command="{Binding 确定命令}"
+                />
+        </Grid>
+    </Grid>
+</UserControl>

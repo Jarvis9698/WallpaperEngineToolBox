@@ -1,0 +1,41 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱演示.页面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    xmlns:u="https://irihi.tech/ursa"
+    mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+    x:Class="_壁纸引擎工具箱演示.页面.进度条对话框视图"
+    x:DataType="local:进度条对话框视图模型"
+    x:CompileBindings="True"
+    >
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="14">
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.进度条对话框_说明}}" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.进度条对话框_全窗口}}" Command="{Binding 覆盖整窗命令}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.进度条对话框_局部}}" Command="{Binding 遮挡局部命令}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.进度条对话框_无限}}" Command="{Binding 无限进度命令}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.进度条对话框_关闭}}" Command="{Binding 关闭命令}" />
+            </StackPanel>
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.进度条对话框_局部提示}}" TextWrapping="Wrap" Opacity="0.75" />
+            <Grid Height="420" Margin="0,4,0,0">
+                <Border
+                    CornerRadius="8"
+                    Background="{DynamicResource SemiColorFill0}"
+                    BorderBrush="{DynamicResource SemiColorBorder}"
+                    BorderThickness="1"
+                    >
+                    <TextBlock
+                        Text="{本地化 {x:Static 本地化文本:本地化键_演示.进度条对话框_局部区域}}"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.6"
+                        />
+                </Border>
+                <!-- 局部宿主：HostId 须与 进度条对话框视图模型.局部宿主 一致 -->
+                <u:OverlayDialogHost HostId="演示_进度条_局部" />
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

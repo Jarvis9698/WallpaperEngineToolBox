@@ -1,0 +1,88 @@
+﻿<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:本地="clr-namespace:_壁纸引擎工具箱.扩展.界面"
+    xmlns:gif="clr-namespace:Avalonia.Labs.Gif;assembly=Avalonia.Labs.Gif">
+
+    <!-- 图文按钮主题：图片（静态 / 动图）+ 文本的卡片式按钮
+         徽章（数字 / 红点 / 勾选角标）为自制覆盖层；选中描边与背景由控件代码按《选中效果》绘制 -->
+    <ControlTheme x:Key="{x:Type 本地:图文按钮}" TargetType="本地:图文按钮">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="{DynamicResource SemiColorText0}" />
+        <!-- 选中与徽章默认配色（使用方可直接覆写属性） -->
+        <Setter Property="选中颜色" Value="{DynamicResource SemiColorPrimary}" />
+        <Setter Property="徽章底色" Value="#E8453C" />
+        <Setter Property="角标底色" Value="{DynamicResource SemiColorPrimary}" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="本地:图文按钮">
+                <Border Name="PART_根框"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}">
+                    <StackPanel Name="PART_内容堆" Orientation="Vertical" Spacing="{TemplateBinding 图文间距}">
+                        <Panel Name="PART_图片区" Margin="{TemplateBinding 图片边距}">
+                            <Border Name="PART_图片框"
+                                    ClipToBounds="True"
+                                    Background="{DynamicResource SemiColorFill0}">
+                                <Panel>
+                                    <Image Name="PART_静态图" Stretch="{TemplateBinding 图片缩放}" />
+                                    <gif:GifImage Name="PART_动图" Stretch="{TemplateBinding 图片缩放}" />
+                                    <Border Name="PART_勾选角标"
+                                            Width="20" Height="20" CornerRadius="10"
+                                            HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                            Margin="0,0,6,6"
+                                            IsVisible="False"
+                                            Background="{DynamicResource SemiColorPrimary}">
+                                        <PathIcon Data="{DynamicResource SemiIconTick}" Width="12" Height="12" Foreground="White" />
+                                    </Border>
+                                </Panel>
+                            </Border>
+                            <!-- 数字徽章：右上角外挂（不受图片形状裁剪影响） -->
+                            <Border Name="PART_徽章数字"
+                                    MinWidth="18" Height="18" CornerRadius="9" Padding="5,0"
+                                    HorizontalAlignment="Right" VerticalAlignment="Top"
+                                    Margin="0,-5,-5,0"
+                                    IsVisible="False"
+                                    Background="#E8453C">
+                                <TextBlock Name="PART_徽章文本"
+                                           Foreground="White" FontSize="11"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <!-- 红点 -->
+                            <Border Name="PART_红点"
+                                    Width="8" Height="8" CornerRadius="4"
+                                    HorizontalAlignment="Right" VerticalAlignment="Top"
+                                    Margin="0,-1,-1,0"
+                                    IsVisible="False"
+                                    Background="#E8453C" />
+                        </Panel>
+                        <TextBlock Name="PART_文本"
+                                   Width="{TemplateBinding 图片宽度}"
+                                   Text="{TemplateBinding 文本}"
+                                   TextAlignment="Center"
+                                   TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SemiColorFill1}" />
+        </Style>
+
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="{DynamicResource SemiColorFill1}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.5" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

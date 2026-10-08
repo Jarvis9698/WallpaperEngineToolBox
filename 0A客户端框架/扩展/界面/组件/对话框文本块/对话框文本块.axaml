@@ -1,0 +1,30 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱.扩展.界面"
+    d:DesignWidth="300"
+    d:DesignHeight="400"
+    x:Class="_壁纸引擎工具箱.扩展.界面.对话框文本块"
+    x:DataType="local:对话框文本块模型"
+    >
+    <Design.DataContext>
+        <local:对话框文本块模型/>
+    </Design.DataContext>
+    <local:可选文本滑动框
+        HorizontalScrollBarVisibility="Disabled"
+        VerticalScrollBarVisibility="Auto"
+        >
+        <local:可选文本块
+            Name="可选文本框"
+            Text="{Binding 消息文本^}"
+            TextWrapping="Wrap"
+            TextAlignment="Left"
+            VerticalAlignment="Center"
+            若允许框选="{Binding 若允许框选}"
+            SelectionBrush="{DynamicResource TextBlockSelectionBackground}"
+            SelectionForegroundBrush="{DynamicResource TextBlockSelectionForeground}"
+            />
+    </local:可选文本滑动框>
+</UserControl>

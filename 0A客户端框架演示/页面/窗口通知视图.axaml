@@ -1,0 +1,33 @@
+﻿<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱演示.页面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+    x:Class="_壁纸引擎工具箱演示.页面.窗口通知视图"
+    x:DataType="local:窗口通知视图模型"
+    x:CompileBindings="True"
+    >
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="12">
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.通知_说明}}" TextWrapping="Wrap" />
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.通知_对照说明}}" Opacity="0.75" TextWrapping="Wrap" />
+
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.通知_预设标题}}" FontWeight="SemiBold" Margin="0,4,0,0" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.通知_信息}}" Command="{Binding 发送信息通知命令}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.通知_成功}}" Command="{Binding 发送成功通知命令}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.通知_警告}}" Command="{Binding 发送警告通知命令}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.通知_报错}}" Command="{Binding 发送报错通知命令}" />
+            </StackPanel>
+
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_演示.通知_行为标题}}" FontWeight="SemiBold" Margin="0,4,0,0" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.通知_连发}}" Command="{Binding 连发通知命令}" />
+                <Button Content="{本地化 {x:Static 本地化文本:本地化键_演示.通知_长文本}}" Command="{Binding 长文本通知命令}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
