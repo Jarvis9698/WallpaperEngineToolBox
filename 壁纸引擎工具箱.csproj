@@ -73,6 +73,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="项目文档\框架\发布文档\" />
+    <Folder Include="项目文档\项目\旧版文档\" />
   </ItemGroup>
 
   <Target Name="LocalizationImport" BeforeTargets="BeforeCompile" Condition="'$(DesignTimeBuild)' != 'true'" Inputs="@(LocalizationTableFiles)" Outputs="本地化文本\数据类\本地化文本库.cs;本地化文本\数据类\本地化键.cs">

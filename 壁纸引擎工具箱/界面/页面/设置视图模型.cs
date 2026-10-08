@@ -1,6 +1,8 @@
-using System;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -10,13 +12,15 @@ using _壁纸引擎工具箱.本地化文本;
 using _壁纸引擎工具箱.核心;
 using _壁纸引擎工具箱.核心.本地化系统;
 using _壁纸引擎工具箱.核心.本地设置系统;
+using _壁纸引擎工具箱.核心.主题系统;
 using _壁纸引擎工具箱.核心.界面;
 
 namespace _壁纸引擎工具箱.界面;
 
 /// <summary>
-/// 设置视图模型：四个核心目录的配置与持久化（本地设置 partial 扩展字段）
-/// <para>路径改动即写回本地设置并保存；「自动识别」从运行中的 Wallpaper Engine 进程定位官方备份目录</para>
+/// 设置视图模型：两个面板
+/// <para>客户端设置：语言 / 主题 / 关窗行为（走框架的管理器，改动即持久化）</para>
+/// <para>壁纸路径设置：四个核心目录（写入本地设置 partial 扩展字段，改动即保存）</para>
 /// </summary>
 [视图定位器注册视图(typeof(设置视图))]
 internal sealed partial class 设置视图模型 : ObservableObject
@@ -28,7 +32,95 @@ internal sealed partial class 设置视图模型 : ObservableObject
 
     private static 本地设置 当前设置 => 本地设置管理器.当前本地设置;
 
-    #region 四个目录
+    public 设置视图模型()
+    {
+        // 外部入口（标题栏的主题/语言按钮、关闭询问层固化关窗行为）改动后，同步面板里的选中项
+        本地化管理器.当语言更新后事件.订阅(当语言更新时);
+        主题管理器.当主题更新后事件.订阅(当主题更新时);
+    }
+
+    /// <summary>
+    /// 回读全部设置项（页面每次打开时调用，保证显示的是当前值）
+    /// </summary>
+    public void 刷新()
+    {
+        OnPropertyChanged(nameof(选中语言));
+        OnPropertyChanged(nameof(选中主题));
+        OnPropertyChanged(nameof(选中关窗行为));
+    }
+
+    #region 客户端设置
+
+    /// <summary>语言选项（显示语言自名，不随当前语言翻译）</summary>
+    public IReadOnlyList<设置选项<枚举_语言>> 语言选项 { get; } =
+    [
+        new(本地化管理器.可观察文本(() => 语言显示名.获取(枚举_语言.中文)), 枚举_语言.中文),
+        new(本地化管理器.可观察文本(() => 语言显示名.获取(枚举_语言.英文)), 枚举_语言.英文),
+        new(本地化管理器.可观察文本(() => 语言显示名.获取(枚举_语言.日文)), 枚举_语言.日文),
+    ];
+
+    /// <summary>界面语言（切换即保存，由本地设置管理器落盘）</summary>
+    public 设置选项<枚举_语言> 选中语言
+    {
+        get => 语言选项.First(选项 => 选项.值 == 本地化管理器.当前语言);
+        set
+        {
+            if (value is not null && value.值 != 本地化管理器.当前语言)
+                本地化管理器.切换语言(value.值);
+        }
+    }
+
+    /// <summary>主题选项（null = 跟随系统）</summary>
+    public IReadOnlyList<设置选项<bool?>> 主题选项 { get; } =
+    [
+        new(本地化键_框架.跟随系统, null),
+        new(本地化键_框架.浅色模式, true),
+        new(本地化键_框架.深色模式, false),
+    ];
+
+    /// <summary>界面主题（切换即保存，由本地设置管理器落盘）</summary>
+    public 设置选项<bool?> 选中主题
+    {
+        get => 主题选项.First(选项 => 选项.值 == 主题管理器.当前主题状态);
+        set
+        {
+            if (value is not null && value.值 != 主题管理器.当前主题状态)
+                主题管理器.切换主题(value.值);
+        }
+    }
+
+    /// <summary>关窗行为选项</summary>
+    public IReadOnlyList<设置选项<枚举_关窗行为>> 关窗行为选项 { get; } =
+    [
+        new(本地化键_框架.每次询问, 枚举_关窗行为.每次询问),
+        new(本地化键_框架.直接关闭, 枚举_关窗行为.直接关闭),
+        new(本地化键_框架.隐藏到托盘, 枚举_关窗行为.隐藏到托盘),
+    ];
+
+    /// <summary>关闭主窗口时的行为（改动即落盘）</summary>
+    public 设置选项<枚举_关窗行为> 选中关窗行为
+    {
+        get => 关窗行为选项.First(选项 => 选项.值 == 当前设置.关窗行为);
+        set
+        {
+            if (value is not null && value.值 != 当前设置.关窗行为)
+                本地设置管理器.设置关窗行为(value.值);
+        }
+    }
+
+    private void 当语言更新时(枚举_语言 语言)
+    {
+        OnPropertyChanged(nameof(选中语言));
+    }
+
+    private void 当主题更新时(bool? 状态)
+    {
+        OnPropertyChanged(nameof(选中主题));
+    }
+
+    #endregion 客户端设置
+
+    #region 壁纸路径设置
 
     /// <summary>订阅壁纸目录（创意工坊壁纸的存放目录）</summary>
     public string 订阅壁纸目录
@@ -73,8 +165,6 @@ internal sealed partial class 设置视图模型 : ObservableObject
 
     /// <summary>解包目录不存在</summary>
     public bool 若解包目录缺失 => 判断目录缺失(解包目录);
-
-    #endregion 四个目录
 
     /// <summary>
     /// 从运行中的 Wallpaper Engine 进程定位官方备份目录（进程目录 + projects\backup），并写入设置
@@ -150,4 +240,6 @@ internal sealed partial class 设置视图模型 : ObservableObject
     {
         return !string.IsNullOrEmpty(路径) && !Directory.Exists(路径);
     }
+
+    #endregion 壁纸路径设置
 }

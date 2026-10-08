@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(36)
+                ["工具箱"] = () => new Dictionary<string, string>(43)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -53,7 +53,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:主页_进度内容"] = "当前处于骨架阶段：框架接入、工程改名与设置页已完成，功能将按《开发计划》逐项接入，页面会陆续出现在左侧导航中。",
                     ["工具箱:导航_设置"] = "设置",
                     ["工具箱:设置_标题"] = "设置",
-                    ["工具箱:设置_说明"] = "四个核心目录的路径配置；选择后立即保存。",
+                    ["工具箱:设置_说明"] = "客户端外观与壁纸目录的配置；改动后立即保存。",
                     ["工具箱:设置_选择目录"] = "选择目录",
                     ["工具箱:设置_选择目录标题"] = "选择目录",
                     ["工具箱:设置_自动识别"] = "自动识别",
@@ -73,6 +73,13 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_识别失败标题"] = "自动识别失败",
                     ["工具箱:设置_识别失败_无进程"] = "未检测到 Wallpaper Engine 进程（wallpaper32）；请先启动它，或用「选择目录」手动指定。",
                     ["工具箱:设置_识别失败_异常"] = "读取进程信息失败，请用「选择目录」手动指定。",
+                    ["工具箱:设置_客户端面板"] = "客户端设置",
+                    ["工具箱:设置_路径面板"] = "壁纸路径设置",
+                    ["工具箱:设置_语言"] = "语言",
+                    ["工具箱:设置_语言说明"] = "界面语言；切换后立即生效并保存。",
+                    ["工具箱:设置_主题"] = "主题",
+                    ["工具箱:设置_主题说明"] = "跟随系统，或固定为浅色 / 深色；切换即保存。",
+                    ["工具箱:设置_关窗说明"] = "关闭主窗口时的行为；选「隐藏到托盘」后可从任务栏图标唤回。",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {
@@ -276,7 +283,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(36)
+                ["工具箱"] = () => new Dictionary<string, string>(43)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -294,7 +301,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:主页_进度内容"] = "The skeleton is in place: the framework is wired up, the project renamed and the settings page done. Features land one by one, and pages will appear in the left navigation.",
                     ["工具箱:导航_设置"] = "Settings",
                     ["工具箱:设置_标题"] = "Settings",
-                    ["工具箱:设置_说明"] = "Configure the four core folders here. Changes are saved immediately.",
+                    ["工具箱:设置_说明"] = "Client appearance and wallpaper folders; changes are saved immediately.",
                     ["工具箱:设置_选择目录"] = "Choose folder",
                     ["工具箱:设置_选择目录标题"] = "Choose a folder",
                     ["工具箱:设置_自动识别"] = "Auto-detect",
@@ -314,6 +321,13 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_识别失败标题"] = "Auto-detect failed",
                     ["工具箱:设置_识别失败_无进程"] = "Wallpaper Engine (wallpaper32) is not running — start it first, or pick the folder manually.",
                     ["工具箱:设置_识别失败_异常"] = "Failed to read the process information — pick the folder manually.",
+                    ["工具箱:设置_客户端面板"] = "Client",
+                    ["工具箱:设置_路径面板"] = "Wallpaper folders",
+                    ["工具箱:设置_语言"] = "Language",
+                    ["工具箱:设置_语言说明"] = "UI language, applied and saved right away.",
+                    ["工具箱:设置_主题"] = "Theme",
+                    ["工具箱:设置_主题说明"] = "Follow the system, or force light / dark; changes are saved immediately.",
+                    ["工具箱:设置_关窗说明"] = "Behavior when the main window is closed; with “Hide to tray” you can bring it back from the tray icon.",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {
@@ -517,7 +531,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(36)
+                ["工具箱"] = () => new Dictionary<string, string>(43)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -535,7 +549,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:主页_进度内容"] = "現在は骨組みの段階です。フレームワークの接続と名称変更は完了しており、機能は順次追加され、ページも左のナビゲーションに追加されます。",
                     ["工具箱:导航_设置"] = "設定",
                     ["工具箱:设置_标题"] = "設定",
-                    ["工具箱:设置_说明"] = "4 つの主要フォルダーを設定します。選択すると即時保存されます。",
+                    ["工具箱:设置_说明"] = "クライアントの外観と壁紙フォルダーの設定。変更は即時保存されます。",
                     ["工具箱:设置_选择目录"] = "フォルダーを選択",
                     ["工具箱:设置_选择目录标题"] = "フォルダーを選択",
                     ["工具箱:设置_自动识别"] = "自動検出",
@@ -555,6 +569,13 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_识别失败标题"] = "自動検出に失敗しました",
                     ["工具箱:设置_识别失败_无进程"] = "Wallpaper Engine（wallpaper32）のプロセスが見つかりません。起動するか手動で選択してください。",
                     ["工具箱:设置_识别失败_异常"] = "プロセス情報の読み取りに失敗しました。手動で選択してください。",
+                    ["工具箱:设置_客户端面板"] = "クライアント設定",
+                    ["工具箱:设置_路径面板"] = "壁紙フォルダー",
+                    ["工具箱:设置_语言"] = "言語",
+                    ["工具箱:设置_语言说明"] = "表示言語。切り替えると即時反映され保存されます。",
+                    ["工具箱:设置_主题"] = "テーマ",
+                    ["工具箱:设置_主题说明"] = "システムに従うか、ライト／ダークを固定します。切り替えは即時保存されます。",
+                    ["工具箱:设置_关窗说明"] = "メインウィンドウを閉じたときの動作。「トレイに隠す」を選ぶとタスクトレイから戻せます。",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {

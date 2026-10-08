@@ -41,7 +41,7 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 导航_设置 = "工具箱:导航_设置";
         /// <summary>「工具箱:设置_标题」= 设置</summary>
         public const string 设置_标题 = "工具箱:设置_标题";
-        /// <summary>「工具箱:设置_说明」= 四个核心目录的路径配置；选择后立即保存。</summary>
+        /// <summary>「工具箱:设置_说明」= 客户端外观与壁纸目录的配置；改动后立即保存。</summary>
         public const string 设置_说明 = "工具箱:设置_说明";
         /// <summary>「工具箱:设置_选择目录」= 选择目录</summary>
         public const string 设置_选择目录 = "工具箱:设置_选择目录";
@@ -81,6 +81,20 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 设置_识别失败_无进程 = "工具箱:设置_识别失败_无进程";
         /// <summary>「工具箱:设置_识别失败_异常」= 读取进程信息失败，请用「选择目录」手动指定。</summary>
         public const string 设置_识别失败_异常 = "工具箱:设置_识别失败_异常";
+        /// <summary>「工具箱:设置_客户端面板」= 客户端设置</summary>
+        public const string 设置_客户端面板 = "工具箱:设置_客户端面板";
+        /// <summary>「工具箱:设置_路径面板」= 壁纸路径设置</summary>
+        public const string 设置_路径面板 = "工具箱:设置_路径面板";
+        /// <summary>「工具箱:设置_语言」= 语言</summary>
+        public const string 设置_语言 = "工具箱:设置_语言";
+        /// <summary>「工具箱:设置_语言说明」= 界面语言；切换后立即生效并保存。</summary>
+        public const string 设置_语言说明 = "工具箱:设置_语言说明";
+        /// <summary>「工具箱:设置_主题」= 主题</summary>
+        public const string 设置_主题 = "工具箱:设置_主题";
+        /// <summary>「工具箱:设置_主题说明」= 跟随系统，或固定为浅色 / 深色；切换即保存。</summary>
+        public const string 设置_主题说明 = "工具箱:设置_主题说明";
+        /// <summary>「工具箱:设置_关窗说明」= 关闭主窗口时的行为；选「隐藏到托盘」后可从任务栏图标唤回。</summary>
+        public const string 设置_关窗说明 = "工具箱:设置_关窗说明";
     }
 
     /// <summary>字典「框架」的词条键：成员值即完整键「框架:文本标识」</summary>
