@@ -59,7 +59,7 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 设置_本地备份说明 = "工具箱:设置_本地备份说明";
         /// <summary>「工具箱:设置_官方备份标题」= 官方备份目录</summary>
         public const string 设置_官方备份标题 = "工具箱:设置_官方备份标题";
-        /// <summary>「工具箱:设置_官方备份说明」= Wallpaper Engine 的 projects\backup 目录；可用「自动识别」从运行中的 Wallpaper Engine 定位。</summary>
+        /// <summary>「工具箱:设置_官方备份说明」= Wallpaper Engine 的 projects\backup 目录；「自动识别」先从运行中的进程、再从 Steam 库定位。</summary>
         public const string 设置_官方备份说明 = "工具箱:设置_官方备份说明";
         /// <summary>「工具箱:设置_解包标题」= 解包目录</summary>
         public const string 设置_解包标题 = "工具箱:设置_解包标题";
@@ -77,8 +77,8 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 设置_识别成功内容 = "工具箱:设置_识别成功内容";
         /// <summary>「工具箱:设置_识别失败标题」= 自动识别失败</summary>
         public const string 设置_识别失败标题 = "工具箱:设置_识别失败标题";
-        /// <summary>「工具箱:设置_识别失败_无进程」= 未检测到 Wallpaper Engine 进程（wallpaper32）；请先启动它，或用「选择目录」手动指定。</summary>
-        public const string 设置_识别失败_无进程 = "工具箱:设置_识别失败_无进程";
+        /// <summary>「工具箱:设置_识别失败_未找到」= 没能定位 Wallpaper Engine：进程没在运行，Steam 库里也没找到它的安装目录；请用「选择目录」手动指定。</summary>
+        public const string 设置_识别失败_未找到 = "工具箱:设置_识别失败_未找到";
         /// <summary>「工具箱:设置_识别失败_异常」= 读取进程信息失败，请用「选择目录」手动指定。</summary>
         public const string 设置_识别失败_异常 = "工具箱:设置_识别失败_异常";
         /// <summary>「工具箱:设置_客户端面板」= 客户端设置</summary>

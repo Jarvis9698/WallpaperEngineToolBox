@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -25,9 +24,6 @@ namespace _壁纸引擎工具箱.界面;
 [视图定位器注册视图(typeof(设置视图))]
 internal sealed partial class 设置视图模型 : ObservableObject
 {
-    /// <summary>Wallpaper Engine 的进程名（官方备份目录自动识别用）</summary>
-    private const string 壁纸引擎进程名 = "wallpaper32";
-
     private static readonly Logger 日志 = LogManager.GetCurrentClassLogger();
 
     private static 本地设置 当前设置 => 本地设置管理器.当前本地设置;
@@ -176,21 +172,12 @@ internal sealed partial class 设置视图模型 : ObservableObject
 
         try
         {
-            Process[] 进程列表 = Process.GetProcessesByName(壁纸引擎进程名);
-            if (进程列表.Length == 0)
+            if (壁纸引擎定位.定位官方备份目录() is not string 备份目录)
             {
-                窗口通知.警告_高亮(标题, 本地化管理器.获取本地化文本(本地化键_工具箱.设置_识别失败_无进程));
+                窗口通知.警告_高亮(标题, 本地化管理器.获取本地化文本(本地化键_工具箱.设置_识别失败_未找到));
                 return;
             }
 
-            string? 程序路径 = 进程列表[0].MainModule?.FileName;
-            if (string.IsNullOrWhiteSpace(程序路径))
-            {
-                窗口通知.警告_高亮(标题, 本地化管理器.获取本地化文本(本地化键_工具箱.设置_识别失败_异常));
-                return;
-            }
-
-            string 备份目录 = Path.Combine(Path.GetDirectoryName(程序路径)!, "projects", "backup");
             Directory.CreateDirectory(备份目录);
             官方备份目录 = 备份目录;
 

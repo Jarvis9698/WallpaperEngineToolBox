@@ -12,7 +12,14 @@
   - 远端：Gitee `Jarvis_9698/WallpaperEngineToolbox`，开发在 `开发` 分支
   - 文档布局：`项目文档/框架/`（框架自带，**只读参考**）、`项目文档/项目/`（本项目：项目概述 / 需求分析 / 开发计划 / 数据模型 / 旧版文档）
 
-## 二、参考源码（按需查阅）
+## 二、外部环境事实（Wallpaper Engine）
+
+- 主进程名随系统位数变化：**64 位系统是 `wallpaper64`，32 位是 `wallpaper32`**（旧版只认 wallpaper32，所以在 64 位机器上识别失败）；另有 `wallpaperservice32` 服务进程（会话 0，非管理员读不到路径）
+- Steam 应用标识 **431960**；官方备份目录 = `安装目录\projects\backup`（安装目录里就是 myprojects / defaultprojects / backup）
+- 不依赖进程定位安装目录的办法：`HKCU\Software\Valve\Steam` 的 `SteamPath` 拿到 Steam 目录 → 读 `steamapps\libraryfolders.vdf` 里所有 `"path"`（值里的 `\\` 要还原成 `\`）→ 每库里看 `appmanifest_431960.acf` 的 `installdir`（缺省 `wallpaper_engine`）→ `steamapps\common\<installdir>`
+- 本机示例：Steam 在 `D:\Game&Recreation\Steam`，WE 装在第二库 `E:\Steam\steamapps\common\wallpaper_engine`
+
+## 三、参考源码（按需查阅）
 
 | 用途 | 路径 |
 |---|---|
@@ -20,14 +27,14 @@
 | Semi 主题令牌与控件样式 | `D:\Desktop\Semi.Avalonia-main` |
 | 老项目行为与素材 | `D:\@Project\.NET_Framework\WallpaperToolBox`（只读） |
 
-## 三、协作约定
+## 四、协作约定
 
 1. **git 提交与推送由助手自行完成**，不必每次询问（提交信息用中文、写清做了什么与验证结果）
 2. 框架自带文档只读，不改；确需改框架代码时，改动要小、要记进提交信息
 3. 完成后必须验证：`dotnet build` 0 警告 0 错误 + 运行日志零告警；涉及界面时附渲染验证
 4. 临时诊断代码用完必须清理，并在提交前做残留检查
 
-## 四、开发提示（踩过的坑）
+## 五、开发提示（踩过的坑）
 
 1. **Visual Studio 会抢文件**：`devenv.exe` 打开着同一文件时，可能用编辑器里的旧缓冲回写覆盖磁盘改动。长时间改动同一文件前，建议确认 VS 里没有打开它
 2. **窗口截图不可靠**：窗口被遮挡或部分在屏幕外时，`PrintWindow` / 屏幕截图会返回**旧缓存**（表现为"改了没生效"的假象）。可靠做法：让应用自己用 `RenderTargetBitmap.Render(顶层)` 导出渲染图（临时加代码、看完即删）
@@ -37,4 +44,5 @@
 6. **构建 .slnx 时可能撞导表**：导表工具被并行构建占用会报 `CS2012`；单构建主工程或重试即可
 7. **构建输出在仓库根**：工程文件在仓库根，可执行文件与日志在 `bin/Debug/net10.0/`（`日志/` 为当天日志）。验证脚本放 `D:\.temp\wt_verify.sh`：ASCII 路径，避免 bash 命令行里的中文路径被截断后报"目录不存在"的假象
 8. **Avalonia 12 拖放 API 与旧版不同**：`DragEventArgs.Data` / `IDataObject` 已换成 `DataTransfer`（`IDataTransfer`）；取拖入文件用 `事件参数.DataTransfer.TryGetFiles()`（`Avalonia.Input` 的扩展方法，返回 `IStorageItem[]`），再用 `Avalonia.Platform.Storage` 的 `TryGetLocalPath()` 取本地路径；挂事件用 `DragDrop.SetAllowDrop(控件, true)` + `DragDrop.AddDropHandler(控件, 处理器)`（`DragDrop` 的**静态方法**，不是扩展方法）
-9. **截图验证要先切页签**：`TabControl` 未选中的页签不参与渲染，验证第二个面板时临时加 `SelectedIndex="1"`，看完连同临时截图代码一起 `git checkout` 还原
+9. **程序化写文件时小心反斜杠被吃掉**：用模板字符串往源码里写 Windows 路径，单个 `\` 会被当转义吃掉（曾把 `@"Software\Valve\Steam"` 写成 `@"SoftwareValveSteam"`，注册表读取静默失败、自动识别直接返回"未找到"）。写完立刻回读源码确认转义
+10. **截图验证要先切页签**：`TabControl` 未选中的页签不参与渲染，验证第二个面板时临时加 `SelectedIndex="1"`，看完连同临时截图代码一起 `git checkout` 还原
