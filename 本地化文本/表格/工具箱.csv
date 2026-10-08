@@ -13,7 +13,7 @@
 工具箱:主页_步骤标题,使用步骤,Getting started,使い方,
 工具箱:主页_步骤内容,① 在「设置」页配置订阅壁纸目录等四个目录；② 在「壁纸浏览」页查看并筛选壁纸；③ 在「差异变更」页比对并同步变更；④ 在「解包管理」页处理 scene 壁纸。,"1. Configure the four folders on the Settings page; 2. Browse and filter wallpapers; 3. Compare and sync changes on the Diff page; 4. Unpack scene wallpapers.",① 「設定」ページで 4 つのフォルダーを設定します。② 「壁紙の閲覧」で確認・絞り込み。③ 「差分と変更」で比較・同期。④ 「展開」で scene 壁紙を処理します。,
 工具箱:主页_进度标题,开发进度,Progress,開発状況,
-工具箱:主页_进度内容,当前处于骨架阶段：框架接入与工程改名已完成，功能将按《总计划》逐项接入，页面会陆续出现在左侧导航中。,"The skeleton is in place: the framework is wired up and the project renamed. Features land one by one, and pages will appear in the left navigation.",現在は骨組みの段階です。フレームワークの接続と名称変更は完了しており、機能は順次追加され、ページも左のナビゲーションに追加されます。,
+工具箱:主页_进度内容,当前处于骨架阶段：框架接入、工程改名与设置页已完成，功能将按《开发计划》逐项接入，页面会陆续出现在左侧导航中。,"The skeleton is in place: the framework is wired up, the project renamed and the settings page done. Features land one by one, and pages will appear in the left navigation.",現在は骨組みの段階です。フレームワークの接続と名称変更は完了しており、機能は順次追加され、ページも左のナビゲーションに追加されます。,
 工具箱:导航_设置,设置,Settings,設定,
 工具箱:设置_标题,设置,Settings,設定,
 工具箱:设置_说明,四个核心目录的路径配置；选择后立即保存。,"Configure the four core folders here. Changes are saved immediately.",4 つの主要フォルダーを設定します。選択すると即時保存されます。,
