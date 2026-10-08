@@ -1,4 +1,4 @@
-﻿namespace _壁纸引擎工具箱.核心.本地设置系统;
+namespace _壁纸引擎工具箱.核心.本地设置系统;
 
 /// <summary>
 /// 壁纸引擎工具箱的设置字段（《本地设置》partial 扩展）
@@ -17,7 +17,4 @@ public partial class 本地设置
 
     /// <summary>壁纸解包导出目录</summary>
     public string 解包目录 { get; set; } = "";
-
-    /// <summary>上次运行时的电脑名称（跨环境重置用）</summary>
-    public string 电脑名称 { get; set; } = "";
 }
