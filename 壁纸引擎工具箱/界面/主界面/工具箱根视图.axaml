@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -13,9 +13,24 @@
     x:CompileBindings="True"
     >
     <UserControl.Styles>
-        <!-- 底部设置入口的选中态：用 NavMenu 同款选中底色（ListBoxItemSelectedBackground） -->
-        <Style Selector="u|IconButton.选中">
+        <!-- 底部设置入口：默认透明；悬停 / 选中的配色与文本色对齐导航项（NavMenuItem） -->
+        <Style Selector="Button.底部入口">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.底部入口:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ListBoxItemPointeroverBackground}" />
+        </Style>
+        <Style Selector="Button.底部入口.选中">
             <Setter Property="Background" Value="{DynamicResource ListBoxItemSelectedBackground}" />
+        </Style>
+        <Style Selector="Button.底部入口.选中:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ListBoxItemSelectedPointeroverBackground}" />
+        </Style>
+        <Style Selector="Button.底部入口.选中 TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource ListBoxItemSelectedForeground}" />
         </Style>
     </UserControl.Styles>
     <Grid ColumnDefinitions="220,*">
@@ -35,22 +50,30 @@
                     Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.导航标题}}"
                     />
                 <!-- 底部固定入口：设置页不在导航列表里，钉在侧栏底部（Dock=Bottom），位置不随导航项增减变化 -->
-                <u:IconButton
+                <Button
                     x:Name="设置入口"
                     DockPanel.Dock="Bottom"
                     Margin="0,4,0,0"
+                    Padding="10,6"
                     HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
-                    Classes="Tertiary"
+                    Classes="底部入口"
                     Classes.选中="{Binding 若在设置页}"
                     Command="{Binding 打开设置Command}"
-                    Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.导航_设置}}"
-                    FontWeight="Normal"
-                    Icon="{StaticResource SemiIconSetting}"
-                    IconPlacement="Left"
-                    RenderTransform="{x:Null}"
-                    Theme="{DynamicResource BorderlessIconButton}"
-                    />
+                    >
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <u:TwoTonePathIcon
+                            Width="16" Height="16"
+                            Data="{StaticResource SemiIconSetting}"
+                            Foreground="{DynamicResource SemiGrey5}"
+                            StrokeBrush="{DynamicResource SemiGrey5}"
+                            ActiveForeground="{DynamicResource SemiBlue5}"
+                            ActiveStrokeBrush="{DynamicResource SemiBlue5}"
+                            IsActive="{Binding 若在设置页}"
+                            />
+                        <TextBlock VerticalAlignment="Center" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.导航_设置}}" />
+                    </StackPanel>
+                </Button>
                 <u:NavMenu
                     ItemsSource="{Binding 页条目集}"
                     SelectedItem="{Binding 当前页条目, Mode=TwoWay}"
