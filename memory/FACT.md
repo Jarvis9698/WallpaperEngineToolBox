@@ -17,6 +17,8 @@
 - 主进程名随系统位数变化：**64 位系统是 `wallpaper64`，32 位是 `wallpaper32`**（旧版只认 wallpaper32，所以在 64 位机器上识别失败）；另有 `wallpaperservice32` 服务进程（会话 0，非管理员读不到路径）
 - Steam 应用标识 **431960**；官方备份目录 = `安装目录\projects\backup`（安装目录里就是 myprojects / defaultprojects / backup）
 - 不依赖进程定位安装目录的办法：`HKCU\Software\Valve\Steam` 的 `SteamPath` 拿到 Steam 目录 → 读 `steamapps\libraryfolders.vdf` 里所有 `"path"`（值里的 `\\` 要还原成 `\`）→ 每库里看 `appmanifest_431960.acf` 的 `installdir`（缺省 `wallpaper_engine`）→ `steamapps\common\<installdir>`
+- 静态指针（实测可用，不依赖任何进程）：`HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Steam App 431960` 的 `InstallLocation`（本机只在 **64 位注册表视图**里）；`HKLM\SYSTEM\CurrentControlSet\Services\Wallpaper Engine Service` 的 `ImagePath` = `"C:\WINDOWS\SysWOW64\wallpaperservice32.exe" -p "…\wallpaper_engine\wallpaper64.exe"` —— 服务程序被拷到 SysWOW64，**不能取它所在目录**，要解析 `-p` 后的引号片段
+- 定位链路（`壁纸引擎工具箱/核心/工具/壁纸引擎定位.cs`）：记忆（设置里已配的备份目录反推）→ Steam 卸载项 → 服务命令行 → Steam 库清单 → 运行进程，**按开销从低到高、命中即停**；每个候选都要过校验（目录存在 + 含 `wallpaper64.exe` / `wallpaper32.exe` / `bin\wallpaperui.exe` 之一），不合格自动降级，命中时记 INFO 日志（含来源名）
 - 本机示例：Steam 在 `D:\Game&Recreation\Steam`，WE 装在第二库 `E:\Steam\steamapps\common\wallpaper_engine`
 
 ## 三、参考源码（按需查阅）
