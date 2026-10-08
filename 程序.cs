@@ -114,15 +114,23 @@ namespace _壁纸引擎工具箱
         /// <para>方法名必须保持 BuildAvaloniaApp：Avalonia 可视化设计器按此名称反射查找，改名后 XAML 预览失效</para>
         /// </summary>
         public static AppBuilder BuildAvaloniaApp()
-            => AppBuilder.Configure<应用>()
-                // 启用 Avalonia 托管（自绘）系统对话框：文件/目录选择窗口与界面主题、语言保持一致
-                .UseManagedSystemDialogs()
+        {
+            AppBuilder 构建器 = AppBuilder.Configure<应用>();
+
+            // 托管（自绘）系统对话框仅桌面三端可用，其余平台回退原生对话框
+            if (OperatingSystem.IsWindows() || OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
+            {
+                构建器 = 构建器.UseManagedSystemDialogs();
+            }
+
+            return 构建器
                 .UsePlatformDetect()
 #if DEBUG
                 .WithDeveloperTools()
 #endif
                 .WithInterFont()
                 .LogToTrace();
+        }
 
         private static void 发送启动日志()
         {
