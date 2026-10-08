@@ -9,7 +9,7 @@
     <FileVersion>$(AssemblyVersion)</FileVersion>
     <AssemblyVersion>0.1.0.1</AssemblyVersion>
     <Version>0.1.0.1</Version>
-    <ApplicationIcon>资源\图标\0AProjectIcon_256.ico</ApplicationIcon>
+    <ApplicationIcon>资源\图标\应用图标.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -22,9 +22,10 @@
     <Content Include="NLog.xsd">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Content>
-    <Content Include="资源\图标\0AProjectIcon_256.ico" />
+    <Content Include="资源\图标\应用图标.ico" />
+    <AvaloniaResource Include="资源\图标\应用图标.png" />
     <AvaloniaResource Include="资源\示例图\**" />
-    <AvaloniaResource Include="资源\图标\0AProjectIcon_256.ico" />
+    <AvaloniaResource Include="资源\图标\应用图标.ico" />
   </ItemGroup>
 
   <ItemGroup>

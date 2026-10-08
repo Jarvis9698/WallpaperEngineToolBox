@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -101,13 +101,13 @@ namespace _壁纸引擎工具箱.核心.界面
         }
 
         /// <summary>
-        /// 生成托盘图标：优先使用官方 .ico（Windows 托盘标准格式、多尺寸最清晰），失败回落《应用图标》矢量渲染
+        /// 生成托盘图标：优先使用应用 .ico（Windows 托盘标准格式、多尺寸最清晰），失败回落《应用图标》渲染
         /// </summary>
         private static WindowIcon? 生成图标()
         {
             try
             {
-                var 流 = AssetLoader.Open(new Uri("avares://壁纸引擎工具箱/资源/图标/0AProjectIcon_256.ico"));
+                var 流 = AssetLoader.Open(new Uri("avares://壁纸引擎工具箱/资源/图标/应用图标.ico"));
                 return new WindowIcon(流);
             }
             catch (Exception 异常)
