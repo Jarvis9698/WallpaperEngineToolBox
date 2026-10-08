@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using _壁纸引擎工具箱.本地化文本;
 using _壁纸引擎工具箱.核心.界面;
 
@@ -12,6 +13,7 @@ namespace _壁纸引擎工具箱.界面;
 /// 工具箱根视图模型：左侧功能导航 + 右侧内容区
 /// <para>接入点（核心/界面/窗口/主窗口视图模型）在启动完成后接入本视图模型</para>
 /// <para>新增页面：在《页条目集》里追加一项即可（词条键见 本地化文本/表格/工具箱.csv）</para>
+/// <para>设置页不进《页条目集》：它固定在导航栏底部的《NavMenu.Footer》里，由《打开设置》命令切换</para>
 /// </summary>
 [视图定位器注册视图(typeof(工具箱根视图))]
 internal partial class 工具箱根视图模型 : ObservableObject
@@ -22,14 +24,32 @@ internal partial class 工具箱根视图模型 : ObservableObject
     [ObservableProperty]
     private object? _当前页面视图模型;
 
-    /// <summary>左侧导航的页条目集</summary>
+    /// <summary>是否正在显示设置页（供底部入口显示选中态）</summary>
+    [ObservableProperty]
+    private bool _若在设置页;
+
+    /// <summary>左侧导航的页条目集（不含设置页）</summary>
     public ObservableCollection<页条目> 页条目集 { get; } = new();
+
+    /// <summary>设置页条目：由导航栏底部的固定入口打开</summary>
+    private readonly 页条目 _设置条目 = new(本地化键_工具箱.导航_设置, () => new 设置视图模型(), 获取图标("SemiIconSetting"));
 
     public 工具箱根视图模型()
     {
         页条目集.Add(new 页条目(本地化键_工具箱.导航_主页, () => new 主页视图模型(), 获取图标("SemiIconHome")));
 
         当前页条目 = 页条目集[0];
+    }
+
+    /// <summary>
+    /// 打开设置页（导航栏底部入口）
+    /// </summary>
+    [RelayCommand]
+    private void 打开设置()
+    {
+        当前页条目 = null;
+        若在设置页 = true;
+        当前页面视图模型 = _设置条目.获取视图模型();
     }
 
     /// <summary>
@@ -47,6 +67,10 @@ internal partial class 工具箱根视图模型 : ObservableObject
     /// </summary>
     partial void On当前页条目Changed(页条目? value)
     {
-        当前页面视图模型 = value?.获取视图模型();
+        if (value == null)
+            return;                     // 置空只用于清掉导航高亮（设置页不在导航列表里），内容区保持不动
+
+        若在设置页 = false;
+        当前页面视图模型 = value.获取视图模型();
     }
 }

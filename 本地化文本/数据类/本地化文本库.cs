@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(14)
+                ["工具箱"] = () => new Dictionary<string, string>(36)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -51,6 +51,28 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:主页_步骤内容"] = "① 在「设置」页配置订阅壁纸目录等四个目录；② 在「壁纸浏览」页查看并筛选壁纸；③ 在「差异变更」页比对并同步变更；④ 在「解包管理」页处理 scene 壁纸。",
                     ["工具箱:主页_进度标题"] = "开发进度",
                     ["工具箱:主页_进度内容"] = "当前处于骨架阶段：框架接入与工程改名已完成，功能将按《总计划》逐项接入，页面会陆续出现在左侧导航中。",
+                    ["工具箱:导航_设置"] = "设置",
+                    ["工具箱:设置_标题"] = "设置",
+                    ["工具箱:设置_说明"] = "四个核心目录的路径配置；选择后立即保存。",
+                    ["工具箱:设置_选择目录"] = "选择目录",
+                    ["工具箱:设置_选择目录标题"] = "选择目录",
+                    ["工具箱:设置_自动识别"] = "自动识别",
+                    ["工具箱:设置_订阅壁纸标题"] = "订阅壁纸目录",
+                    ["工具箱:设置_订阅壁纸说明"] = "创意工坊订阅壁纸的存放目录（Wallpaper Engine 的 myprojects）。",
+                    ["工具箱:设置_本地备份标题"] = "本地备份目录",
+                    ["工具箱:设置_本地备份说明"] = "自行保存的壁纸备份目录，用于差异比对与还原。",
+                    ["工具箱:设置_官方备份标题"] = "官方备份目录",
+                    ["工具箱:设置_官方备份说明"] = "Wallpaper Engine 的 projects\\backup 目录；可用「自动识别」从运行中的 Wallpaper Engine 定位。",
+                    ["工具箱:设置_解包标题"] = "解包目录",
+                    ["工具箱:设置_解包说明"] = "scene 类型壁纸解包后的存放目录。",
+                    ["工具箱:设置_路径缺失"] = "目录不存在",
+                    ["工具箱:设置_保存失败标题"] = "保存设置失败",
+                    ["工具箱:设置_保存失败内容"] = "请检查磁盘空间与设置文件权限，详见日志。",
+                    ["工具箱:设置_识别成功标题"] = "已识别官方备份目录",
+                    ["工具箱:设置_识别成功内容"] = "已填入：{0}",
+                    ["工具箱:设置_识别失败标题"] = "自动识别失败",
+                    ["工具箱:设置_识别失败_无进程"] = "未检测到 Wallpaper Engine 进程（wallpaper32）；请先启动它，或用「选择目录」手动指定。",
+                    ["工具箱:设置_识别失败_异常"] = "读取进程信息失败，请用「选择目录」手动指定。",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {
@@ -254,7 +276,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(14)
+                ["工具箱"] = () => new Dictionary<string, string>(36)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -270,6 +292,28 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:主页_步骤内容"] = "1. Configure the four folders on the Settings page; 2. Browse and filter wallpapers; 3. Compare and sync changes on the Diff page; 4. Unpack scene wallpapers.",
                     ["工具箱:主页_进度标题"] = "Progress",
                     ["工具箱:主页_进度内容"] = "The skeleton is in place: the framework is wired up and the project renamed. Features land one by one, and pages will appear in the left navigation.",
+                    ["工具箱:导航_设置"] = "Settings",
+                    ["工具箱:设置_标题"] = "Settings",
+                    ["工具箱:设置_说明"] = "Configure the four core folders here. Changes are saved immediately.",
+                    ["工具箱:设置_选择目录"] = "Choose folder",
+                    ["工具箱:设置_选择目录标题"] = "Choose a folder",
+                    ["工具箱:设置_自动识别"] = "Auto-detect",
+                    ["工具箱:设置_订阅壁纸标题"] = "Subscribed wallpapers",
+                    ["工具箱:设置_订阅壁纸说明"] = "Folder holding wallpapers subscribed from the Workshop (Wallpaper Engine's myprojects).",
+                    ["工具箱:设置_本地备份标题"] = "Local backup",
+                    ["工具箱:设置_本地备份说明"] = "Your own wallpaper backup folder — used for diffing and restoring.",
+                    ["工具箱:设置_官方备份标题"] = "Official backup",
+                    ["工具箱:设置_官方备份说明"] = "Wallpaper Engine's projects\\backup folder; use Auto-detect to locate it from a running Wallpaper Engine.",
+                    ["工具箱:设置_解包标题"] = "Unpacked output",
+                    ["工具箱:设置_解包说明"] = "Folder where unpacked scene wallpapers are stored.",
+                    ["工具箱:设置_路径缺失"] = "Folder not found",
+                    ["工具箱:设置_保存失败标题"] = "Failed to save settings",
+                    ["工具箱:设置_保存失败内容"] = "Check free disk space and the settings file permissions. See the log for details.",
+                    ["工具箱:设置_识别成功标题"] = "Official backup folder detected",
+                    ["工具箱:设置_识别成功内容"] = "Filled in: {0}",
+                    ["工具箱:设置_识别失败标题"] = "Auto-detect failed",
+                    ["工具箱:设置_识别失败_无进程"] = "Wallpaper Engine (wallpaper32) is not running — start it first, or pick the folder manually.",
+                    ["工具箱:设置_识别失败_异常"] = "Failed to read the process information — pick the folder manually.",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {
@@ -473,7 +517,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(14)
+                ["工具箱"] = () => new Dictionary<string, string>(36)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -489,6 +533,28 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:主页_步骤内容"] = "① 「設定」ページで 4 つのフォルダーを設定します。② 「壁紙の閲覧」で確認・絞り込み。③ 「差分と変更」で比較・同期。④ 「展開」で scene 壁紙を処理します。",
                     ["工具箱:主页_进度标题"] = "開発状況",
                     ["工具箱:主页_进度内容"] = "現在は骨組みの段階です。フレームワークの接続と名称変更は完了しており、機能は順次追加され、ページも左のナビゲーションに追加されます。",
+                    ["工具箱:导航_设置"] = "設定",
+                    ["工具箱:设置_标题"] = "設定",
+                    ["工具箱:设置_说明"] = "4 つの主要フォルダーを設定します。選択すると即時保存されます。",
+                    ["工具箱:设置_选择目录"] = "フォルダーを選択",
+                    ["工具箱:设置_选择目录标题"] = "フォルダーを選択",
+                    ["工具箱:设置_自动识别"] = "自動検出",
+                    ["工具箱:设置_订阅壁纸标题"] = "購読壁紙フォルダー",
+                    ["工具箱:设置_订阅壁纸说明"] = "ワークショップで購読した壁紙のフォルダー（Wallpaper Engine の myprojects）。",
+                    ["工具箱:设置_本地备份标题"] = "ローカルバックアップ",
+                    ["工具箱:设置_本地备份说明"] = "自分で保存した壁紙バックアップのフォルダー。差分比較と復元に使います。",
+                    ["工具箱:设置_官方备份标题"] = "公式バックアップ",
+                    ["工具箱:设置_官方备份说明"] = "Wallpaper Engine の projects\\backup フォルダー。「自動検出」で特定できます。",
+                    ["工具箱:设置_解包标题"] = "展開先フォルダー",
+                    ["工具箱:设置_解包说明"] = "scene タイプの壁紙を展開した後の保存先。",
+                    ["工具箱:设置_路径缺失"] = "フォルダーが見つかりません",
+                    ["工具箱:设置_保存失败标题"] = "設定の保存に失敗しました",
+                    ["工具箱:设置_保存失败内容"] = "ディスク容量と設定ファイルの権限を確認してください。詳細はログをご覧ください。",
+                    ["工具箱:设置_识别成功标题"] = "公式バックアップフォルダーを検出しました",
+                    ["工具箱:设置_识别成功内容"] = "入力しました：{0}",
+                    ["工具箱:设置_识别失败标题"] = "自動検出に失敗しました",
+                    ["工具箱:设置_识别失败_无进程"] = "Wallpaper Engine（wallpaper32）のプロセスが見つかりません。起動するか手動で選択してください。",
+                    ["工具箱:设置_识别失败_异常"] = "プロセス情報の読み取りに失敗しました。手動で選択してください。",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {

@@ -12,6 +12,12 @@
     x:DataType="local:工具箱根视图模型"
     x:CompileBindings="True"
     >
+    <UserControl.Styles>
+        <!-- 底部设置入口的选中态：用 NavMenu 同款选中底色（ListBoxItemSelectedBackground） -->
+        <Style Selector="u|IconButton.选中">
+            <Setter Property="Background" Value="{DynamicResource ListBoxItemSelectedBackground}" />
+        </Style>
+    </UserControl.Styles>
     <Grid ColumnDefinitions="220,*">
         <!-- 侧栏容器：与 Ursa 官方 demo 一致，用《CardBorder》主题（不手写底色/描边/圆角） -->
         <Border
@@ -27,6 +33,23 @@
                     FontSize="15"
                     FontWeight="SemiBold"
                     Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.导航标题}}"
+                    />
+                <!-- 底部固定入口：设置页不在导航列表里，钉在侧栏底部（Dock=Bottom），位置不随导航项增减变化 -->
+                <u:IconButton
+                    x:Name="设置入口"
+                    DockPanel.Dock="Bottom"
+                    Margin="0,4,0,0"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left"
+                    Classes="Tertiary"
+                    Classes.选中="{Binding 若在设置页}"
+                    Command="{Binding 打开设置Command}"
+                    Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.导航_设置}}"
+                    FontWeight="Normal"
+                    Icon="{StaticResource SemiIconSetting}"
+                    IconPlacement="Left"
+                    RenderTransform="{x:Null}"
+                    Theme="{DynamicResource BorderlessIconButton}"
                     />
                 <u:NavMenu
                     ItemsSource="{Binding 页条目集}"

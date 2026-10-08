@@ -1,0 +1,93 @@
+﻿<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱.界面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    xmlns:u="https://irihi.tech/ursa"
+    mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="450"
+    x:Class="_壁纸引擎工具箱.界面.设置视图"
+    x:DataType="local:设置视图模型"
+    x:CompileBindings="True"
+    >
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="16">
+            <StackPanel Spacing="8">
+                <TextBlock FontSize="20" FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_标题}}" />
+                <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_说明}}" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <!-- 订阅壁纸目录 -->
+            <StackPanel Spacing="6">
+                <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_订阅壁纸标题}}" />
+                <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_订阅壁纸说明}}" />
+                <u:PathPicker
+                    UsePickerType="OpenFolder"
+                    Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
+                    ButtonContent="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}"
+                    SuggestedStartPath="{Binding 订阅壁纸目录}"
+                    SelectedPathsText="{Binding 订阅壁纸目录, Mode=TwoWay}" />
+                <TextBlock
+                    Foreground="{DynamicResource SemiColorDanger}"
+                    IsVisible="{Binding 若订阅目录缺失}"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_路径缺失}}" />
+            </StackPanel>
+
+            <!-- 本地备份目录 -->
+            <StackPanel Spacing="6">
+                <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_本地备份标题}}" />
+                <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_本地备份说明}}" />
+                <u:PathPicker
+                    UsePickerType="OpenFolder"
+                    Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
+                    ButtonContent="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}"
+                    SuggestedStartPath="{Binding 本地备份目录}"
+                    SelectedPathsText="{Binding 本地备份目录, Mode=TwoWay}" />
+                <TextBlock
+                    Foreground="{DynamicResource SemiColorDanger}"
+                    IsVisible="{Binding 若本地备份目录缺失}"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_路径缺失}}" />
+            </StackPanel>
+
+            <!-- 官方备份目录（多一个「自动识别」） -->
+            <StackPanel Spacing="6">
+                <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_官方备份标题}}" />
+                <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_官方备份说明}}" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <u:PathPicker
+                        Grid.Column="0"
+                        UsePickerType="OpenFolder"
+                        Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
+                        ButtonContent="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}"
+                        SuggestedStartPath="{Binding 官方备份目录}"
+                        SelectedPathsText="{Binding 官方备份目录, Mode=TwoWay}" />
+                    <Button
+                        Grid.Column="1"
+                        Command="{Binding 自动识别官方备份目录Command}"
+                        Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_自动识别}}" />
+                </Grid>
+                <TextBlock
+                    Foreground="{DynamicResource SemiColorDanger}"
+                    IsVisible="{Binding 若官方备份目录缺失}"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_路径缺失}}" />
+            </StackPanel>
+
+            <!-- 解包目录 -->
+            <StackPanel Spacing="6">
+                <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_解包标题}}" />
+                <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_解包说明}}" />
+                <u:PathPicker
+                    UsePickerType="OpenFolder"
+                    Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
+                    ButtonContent="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}"
+                    SuggestedStartPath="{Binding 解包目录}"
+                    SelectedPathsText="{Binding 解包目录, Mode=TwoWay}" />
+                <TextBlock
+                    Foreground="{DynamicResource SemiColorDanger}"
+                    IsVisible="{Binding 若解包目录缺失}"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_路径缺失}}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
