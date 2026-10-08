@@ -1,0 +1,52 @@
+using System.Collections.ObjectModel;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media;
+using CommunityToolkit.Mvvm.ComponentModel;
+using _壁纸引擎工具箱.本地化文本;
+using _壁纸引擎工具箱.核心.界面;
+
+namespace _壁纸引擎工具箱.界面;
+
+/// <summary>
+/// 工具箱根视图模型：左侧功能导航 + 右侧内容区
+/// <para>接入点（核心/界面/窗口/主窗口视图模型）在启动完成后接入本视图模型</para>
+/// <para>新增页面：在《页条目集》里追加一项即可（词条键见 本地化文本/表格/工具箱.csv）</para>
+/// </summary>
+[视图定位器注册视图(typeof(工具箱根视图))]
+internal partial class 工具箱根视图模型 : ObservableObject
+{
+    [ObservableProperty]
+    private 页条目? _当前页条目;
+
+    [ObservableProperty]
+    private object? _当前页面视图模型;
+
+    /// <summary>左侧导航的页条目集</summary>
+    public ObservableCollection<页条目> 页条目集 { get; } = new();
+
+    public 工具箱根视图模型()
+    {
+        页条目集.Add(new 页条目(本地化键_工具箱.导航_主页, () => new 主页视图模型(), 获取图标("SemiIconHome")));
+
+        当前页条目 = 页条目集[0];
+    }
+
+    /// <summary>
+    /// 从主题资源获取 Semi 图标几何；获取不到时返回空
+    /// </summary>
+    private static Geometry? 获取图标(string 资源键)
+    {
+        return Application.Current?.TryFindResource(资源键, out var 资源) == true && 资源 is Geometry 几何
+            ? 几何
+            : null;
+    }
+
+    /// <summary>
+    /// 当前页条目变化时，把对应页面视图模型接到内容区
+    /// </summary>
+    partial void On当前页条目Changed(页条目? value)
+    {
+        当前页面视图模型 = value?.获取视图模型();
+    }
+}

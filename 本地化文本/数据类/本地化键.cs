@@ -6,6 +6,39 @@
 
 namespace _壁纸引擎工具箱.本地化文本
 {
+    /// <summary>字典「工具箱」的词条键：成员值即完整键「工具箱:文本标识」</summary>
+    public static class 本地化键_工具箱
+    {
+        /// <summary>「工具箱:导航标题」= 功能导航</summary>
+        public const string 导航标题 = "工具箱:导航标题";
+        /// <summary>「工具箱:导航_主页」= 主页</summary>
+        public const string 导航_主页 = "工具箱:导航_主页";
+        /// <summary>「工具箱:主页_标题」= 欢迎使用壁纸引擎工具箱</summary>
+        public const string 主页_标题 = "工具箱:主页_标题";
+        /// <summary>「工具箱:主页_简介」= 一个给 Wallpaper Engine 用户的小工具：管理订阅壁纸、备份与同步、比对差异、解包 scene 资源。</summary>
+        public const string 主页_简介 = "工具箱:主页_简介";
+        /// <summary>「工具箱:主页_版本」= 当前版本：{0}</summary>
+        public const string 主页_版本 = "工具箱:主页_版本";
+        /// <summary>「工具箱:主页_功能标题」= 功能一览</summary>
+        public const string 主页_功能标题 = "工具箱:主页_功能标题";
+        /// <summary>「工具箱:主页_功能_浏览」= · 壁纸浏览：浏览 订阅 / 本地备份 / 官方备份 / 解包 四个目录的壁纸，支持按年龄分级筛选与排序</summary>
+        public const string 主页_功能_浏览 = "工具箱:主页_功能_浏览";
+        /// <summary>「工具箱:主页_功能_差异」= · 差异变更：比对 订阅 + 官方备份 与 本地备份 的差异，批量同步或回滚</summary>
+        public const string 主页_功能_差异 = "工具箱:主页_功能_差异";
+        /// <summary>「工具箱:主页_功能_解包」= · 壁纸解包：对 scene 类型壁纸解包 .pkg 资源，提取其中的素材</summary>
+        public const string 主页_功能_解包 = "工具箱:主页_功能_解包";
+        /// <summary>「工具箱:主页_功能_设置」= · 设置管理：配置四个核心目录，自动识别 Wallpaper Engine 官方备份目录</summary>
+        public const string 主页_功能_设置 = "工具箱:主页_功能_设置";
+        /// <summary>「工具箱:主页_步骤标题」= 使用步骤</summary>
+        public const string 主页_步骤标题 = "工具箱:主页_步骤标题";
+        /// <summary>「工具箱:主页_步骤内容」= ① 在「设置」页配置订阅壁纸目录等四个目录；② 在「壁纸浏览」页查看并筛选壁纸；③ 在「差异变更」页比对并同步变更；④ 在「解包管理」页处理 scene 壁纸。</summary>
+        public const string 主页_步骤内容 = "工具箱:主页_步骤内容";
+        /// <summary>「工具箱:主页_进度标题」= 开发进度</summary>
+        public const string 主页_进度标题 = "工具箱:主页_进度标题";
+        /// <summary>「工具箱:主页_进度内容」= 当前处于骨架阶段：框架接入与工程改名已完成，功能将按《总计划》逐项接入，页面会陆续出现在左侧导航中。</summary>
+        public const string 主页_进度内容 = "工具箱:主页_进度内容";
+    }
+
     /// <summary>字典「框架」的词条键：成员值即完整键「框架:文本标识」</summary>
     public static class 本地化键_框架
     {

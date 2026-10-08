@@ -3,20 +3,17 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:local="clr-namespace:_壁纸引擎工具箱演示"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱.界面"
     xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
     xmlns:u="https://irihi.tech/ursa"
     xmlns:ui="clr-namespace:_壁纸引擎工具箱.核心.界面"
     mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
-    x:Class="_壁纸引擎工具箱演示.演示根视图"
-    x:DataType="local:演示根视图模型"
+    x:Class="_壁纸引擎工具箱.界面.工具箱根视图"
+    x:DataType="local:工具箱根视图模型"
     x:CompileBindings="True"
     >
-    <UserControl.Styles>
-        <!-- 图标配色交给《TwoTonePathIcon》的 IconTemplate（对齐 Ursa 官方演示），此处不再覆盖 -->
-    </UserControl.Styles>
     <Grid ColumnDefinitions="220,*">
-        <!-- 侧栏容器：与 Ursa 官方 demo 一致，用《CardBorder》主题（不再手写底色/描边/圆角），Padding 也用官方的 8,4 -->
+        <!-- 侧栏容器：与 Ursa 官方 demo 一致，用《CardBorder》主题（不手写底色/描边/圆角） -->
         <Border
             Grid.Column="0"
             Margin="0"
@@ -29,16 +26,15 @@
                     Margin="12,6,8,10"
                     FontSize="15"
                     FontWeight="SemiBold"
-                    Text="{本地化 {x:Static 本地化文本:本地化键_演示.演示标题}}"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.导航标题}}"
                     />
                 <u:NavMenu
                     ItemsSource="{Binding 页条目集}"
                     SelectedItem="{Binding 当前页条目, Mode=TwoWay}"
                     HeaderBinding="{ReflectionBinding 标题^}"
-                    SubMenuBinding="{ReflectionBinding 子条目集}"
                     IconBinding="{ReflectionBinding 图标}"
                     >
-                    <!-- 图标：双色 PathIcon（对齐 Ursa 官方演示——未激活 SemiGrey5，激活 SemileBlue5，激活态来自条目的 IsHighlighted） -->
+                    <!-- 图标：双色 PathIcon（未激活 SemiGrey5，激活 SemiBlue5，激活态来自条目的 IsHighlighted） -->
                     <u:NavMenu.IconTemplate>
                         <DataTemplate>
                             <u:TwoTonePathIcon

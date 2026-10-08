@@ -33,8 +33,25 @@ namespace _壁纸引擎工具箱.本地化文本
 
         private static readonly Dictionary<string, Dictionary<string, Func<Dictionary<string, string>>>> _工厂字典 = new(3)
         {
-            ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
+            ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
+                ["工具箱"] = () => new Dictionary<string, string>(14)
+                {
+                    ["工具箱:导航标题"] = "功能导航",
+                    ["工具箱:导航_主页"] = "主页",
+                    ["工具箱:主页_标题"] = "欢迎使用壁纸引擎工具箱",
+                    ["工具箱:主页_简介"] = "一个给 Wallpaper Engine 用户的小工具：管理订阅壁纸、备份与同步、比对差异、解包 scene 资源。",
+                    ["工具箱:主页_版本"] = "当前版本：{0}",
+                    ["工具箱:主页_功能标题"] = "功能一览",
+                    ["工具箱:主页_功能_浏览"] = "· 壁纸浏览：浏览 订阅 / 本地备份 / 官方备份 / 解包 四个目录的壁纸，支持按年龄分级筛选与排序",
+                    ["工具箱:主页_功能_差异"] = "· 差异变更：比对 订阅 + 官方备份 与 本地备份 的差异，批量同步或回滚",
+                    ["工具箱:主页_功能_解包"] = "· 壁纸解包：对 scene 类型壁纸解包 .pkg 资源，提取其中的素材",
+                    ["工具箱:主页_功能_设置"] = "· 设置管理：配置四个核心目录，自动识别 Wallpaper Engine 官方备份目录",
+                    ["工具箱:主页_步骤标题"] = "使用步骤",
+                    ["工具箱:主页_步骤内容"] = "① 在「设置」页配置订阅壁纸目录等四个目录；② 在「壁纸浏览」页查看并筛选壁纸；③ 在「差异变更」页比对并同步变更；④ 在「解包管理」页处理 scene 壁纸。",
+                    ["工具箱:主页_进度标题"] = "开发进度",
+                    ["工具箱:主页_进度内容"] = "当前处于骨架阶段：框架接入与工程改名已完成，功能将按《总计划》逐项接入，页面会陆续出现在左侧导航中。",
+                },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {
                     ["框架:浅色模式"] = "浅色模式",
@@ -235,8 +252,25 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["通用:取消"] = "取消",
                 },
             },
-            ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
+            ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
+                ["工具箱"] = () => new Dictionary<string, string>(14)
+                {
+                    ["工具箱:导航标题"] = "Navigation",
+                    ["工具箱:导航_主页"] = "Home",
+                    ["工具箱:主页_标题"] = "Welcome to Wallpaper Engine Toolbox",
+                    ["工具箱:主页_简介"] = "A small toolbox for Wallpaper Engine users: manage subscribed wallpapers, back up and sync, compare changes and unpack scene resources.",
+                    ["工具箱:主页_版本"] = "Version: {0}",
+                    ["工具箱:主页_功能标题"] = "Features",
+                    ["工具箱:主页_功能_浏览"] = "· Browse: wallpapers from the subscribed, local backup, official backup and unpacked folders, with rating filters and sorting",
+                    ["工具箱:主页_功能_差异"] = "· Diff and change: compare subscribed + official backups against the local backup, then sync or roll back in bulk",
+                    ["工具箱:主页_功能_解包"] = "· Unpack: extract .pkg resources of scene wallpapers to get their assets",
+                    ["工具箱:主页_功能_设置"] = "· Settings: configure the four core folders and auto-detect the official backup folder",
+                    ["工具箱:主页_步骤标题"] = "Getting started",
+                    ["工具箱:主页_步骤内容"] = "1. Configure the four folders on the Settings page; 2. Browse and filter wallpapers; 3. Compare and sync changes on the Diff page; 4. Unpack scene wallpapers.",
+                    ["工具箱:主页_进度标题"] = "Progress",
+                    ["工具箱:主页_进度内容"] = "The skeleton is in place: the framework is wired up and the project renamed. Features land one by one, and pages will appear in the left navigation.",
+                },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {
                     ["框架:浅色模式"] = "Light",
@@ -437,8 +471,25 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["通用:取消"] = "Cancel",
                 },
             },
-            ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
+            ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
+                ["工具箱"] = () => new Dictionary<string, string>(14)
+                {
+                    ["工具箱:导航标题"] = "ナビゲーション",
+                    ["工具箱:导航_主页"] = "ホーム",
+                    ["工具箱:主页_标题"] = "壁紙エンジンツールボックスへようこそ",
+                    ["工具箱:主页_简介"] = "Wallpaper Engine ユーザー向けの小さなツールです。購読壁紙の管理、バックアップと同期、差分の比較、scene リソースの展開を行います。",
+                    ["工具箱:主页_版本"] = "バージョン：{0}",
+                    ["工具箱:主页_功能标题"] = "機能一覧",
+                    ["工具箱:主页_功能_浏览"] = "· 壁紙の閲覧：購読・ローカルバックアップ・公式バックアップ・展開先の 4 つのフォルダーを閲覧し、年齢区分の絞り込みと並べ替えに対応",
+                    ["工具箱:主页_功能_差异"] = "· 差分と変更：購読＋公式バックアップとローカルバックアップを比較し、一括で同期またはロールバック",
+                    ["工具箱:主页_功能_解包"] = "· 壁紙の展開：scene タイプの壁紙の .pkg リソースを展開し、素材を取り出します",
+                    ["工具箱:主页_功能_设置"] = "· 設定：4 つの主要フォルダーを設定し、公式バックアップフォルダーを自動検出します",
+                    ["工具箱:主页_步骤标题"] = "使い方",
+                    ["工具箱:主页_步骤内容"] = "① 「設定」ページで 4 つのフォルダーを設定します。② 「壁紙の閲覧」で確認・絞り込み。③ 「差分と変更」で比較・同期。④ 「展開」で scene 壁紙を処理します。",
+                    ["工具箱:主页_进度标题"] = "開発状況",
+                    ["工具箱:主页_进度内容"] = "現在は骨組みの段階です。フレームワークの接続と名称変更は完了しており、機能は順次追加され、ページも左のナビゲーションに追加されます。",
+                },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {
                     ["框架:浅色模式"] = "ライト",
