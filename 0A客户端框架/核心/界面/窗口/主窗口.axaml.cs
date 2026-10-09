@@ -202,6 +202,7 @@ public partial class 主窗口 : UrsaWindow
     {
         base.OnOpened(参数);
         关闭系统窗口投影();
+        界面预热.执行(this, 主窗口通知管理器);
     }
 
     /// <summary>
