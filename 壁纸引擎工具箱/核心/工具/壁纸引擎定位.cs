@@ -62,6 +62,21 @@ public static class 壁纸引擎定位
     }
 
     /// <summary>
+    /// 定位创意工坊目录（订阅壁纸，安装目录\projects\myprojects）
+    /// <para>校验只到"安装目录下的 projects 存在"这一层：用户还没订阅过壁纸时 myprojects 尚未创建，
+    /// 但路径仍然是正确路径，是否提示目录不存在交给设置页的缺失提示</para>
+    /// </summary>
+    public static string? 定位创意工坊目录()
+    {
+        string? 安装目录 = 定位安装目录();
+        if (安装目录 is null)
+            return null;
+
+        string 项目目录 = Path.Combine(安装目录, "projects");
+        return Directory.Exists(项目目录) ? Path.Combine(项目目录, "myprojects") : null;
+    }
+
+    /// <summary>
     /// 依次尝试各来源：第一个通过《校验安装目录》的胜出，并记一条日志（便于排查到底是谁命中的）
     /// </summary>
     private static string? 依次尝试(params (string 来源, Func<string?> 取值)[] 来源列表)

@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(46)
+                ["工具箱"] = () => new Dictionary<string, string>(48)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -58,7 +58,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_选择目录标题"] = "选择目录",
                     ["工具箱:设置_自动识别"] = "自动识别",
                     ["工具箱:设置_订阅壁纸标题"] = "订阅壁纸目录",
-                    ["工具箱:设置_订阅壁纸说明"] = "创意工坊订阅壁纸的存放目录（Wallpaper Engine 的 myprojects）。",
+                    ["工具箱:设置_订阅壁纸说明"] = "创意工坊订阅壁纸的存放目录（Wallpaper Engine 的 myprojects）；「自动识别」从安装目录定位。",
+                    ["工具箱:设置_识别成功_订阅标题"] = "已识别创意工坊目录",
+                    ["工具箱:设置_识别失败_订阅"] = "没能定位创意工坊目录（Wallpaper Engine 的 myprojects）；先确认壁纸引擎装得完整，或用「选择目录」手动指定。",
                     ["工具箱:设置_本地备份标题"] = "本地备份目录",
                     ["工具箱:设置_本地备份说明"] = "自行保存的壁纸备份目录，用于差异比对与还原。",
                     ["工具箱:设置_官方备份标题"] = "官方备份目录",
@@ -286,7 +288,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(46)
+                ["工具箱"] = () => new Dictionary<string, string>(48)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -309,7 +311,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_选择目录标题"] = "Choose a folder",
                     ["工具箱:设置_自动识别"] = "Auto-detect",
                     ["工具箱:设置_订阅壁纸标题"] = "Subscribed wallpapers",
-                    ["工具箱:设置_订阅壁纸说明"] = "Folder holding wallpapers subscribed from the Workshop (Wallpaper Engine's myprojects).",
+                    ["工具箱:设置_订阅壁纸说明"] = "Folder holding wallpapers subscribed from the Workshop (Wallpaper Engine's myprojects); Auto-detect derives it from the install folder.",
+                    ["工具箱:设置_识别成功_订阅标题"] = "Workshop folder detected",
+                    ["工具箱:设置_识别失败_订阅"] = "Could not locate the Workshop folder (Wallpaper Engine's myprojects): make sure Wallpaper Engine is installed properly, or pick the folder manually.",
                     ["工具箱:设置_本地备份标题"] = "Local backup",
                     ["工具箱:设置_本地备份说明"] = "Your own wallpaper backup folder — used for diffing and restoring.",
                     ["工具箱:设置_官方备份标题"] = "Official backup",
@@ -537,7 +541,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(46)
+                ["工具箱"] = () => new Dictionary<string, string>(48)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -560,7 +564,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_选择目录标题"] = "フォルダーを選択",
                     ["工具箱:设置_自动识别"] = "自動検出",
                     ["工具箱:设置_订阅壁纸标题"] = "購読壁紙フォルダー",
-                    ["工具箱:设置_订阅壁纸说明"] = "ワークショップで購読した壁紙のフォルダー（Wallpaper Engine の myprojects）。",
+                    ["工具箱:设置_订阅壁纸说明"] = "ワークショップで購読した壁紙のフォルダー（Wallpaper Engine の myprojects）。「自動検出」はインストール先から特定します。",
+                    ["工具箱:设置_识别成功_订阅标题"] = "ワークショップフォルダーを検出しました",
+                    ["工具箱:设置_识别失败_订阅"] = "ワークショップフォルダー（Wallpaper Engine の myprojects）を特定できませんでした。壁紙エンジンのインストールを確認するか、手動で選択してください。",
                     ["工具箱:设置_本地备份标题"] = "ローカルバックアップ",
                     ["工具箱:设置_本地备份说明"] = "自分で保存した壁紙バックアップのフォルダー。差分比較と復元に使います。",
                     ["工具箱:设置_官方备份标题"] = "公式バックアップ",

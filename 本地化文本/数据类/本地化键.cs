@@ -51,8 +51,12 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 设置_自动识别 = "工具箱:设置_自动识别";
         /// <summary>「工具箱:设置_订阅壁纸标题」= 订阅壁纸目录</summary>
         public const string 设置_订阅壁纸标题 = "工具箱:设置_订阅壁纸标题";
-        /// <summary>「工具箱:设置_订阅壁纸说明」= 创意工坊订阅壁纸的存放目录（Wallpaper Engine 的 myprojects）。</summary>
+        /// <summary>「工具箱:设置_订阅壁纸说明」= 创意工坊订阅壁纸的存放目录（Wallpaper Engine 的 myprojects）；「自动识别」从安装目录定位。</summary>
         public const string 设置_订阅壁纸说明 = "工具箱:设置_订阅壁纸说明";
+        /// <summary>「工具箱:设置_识别成功_订阅标题」= 已识别创意工坊目录</summary>
+        public const string 设置_识别成功_订阅标题 = "工具箱:设置_识别成功_订阅标题";
+        /// <summary>「工具箱:设置_识别失败_订阅」= 没能定位创意工坊目录（Wallpaper Engine 的 myprojects）；先确认壁纸引擎装得完整，或用「选择目录」手动指定。</summary>
+        public const string 设置_识别失败_订阅 = "工具箱:设置_识别失败_订阅";
         /// <summary>「工具箱:设置_本地备份标题」= 本地备份目录</summary>
         public const string 设置_本地备份标题 = "工具箱:设置_本地备份标题";
         /// <summary>「工具箱:设置_本地备份说明」= 自行保存的壁纸备份目录，用于差异比对与还原。</summary>
