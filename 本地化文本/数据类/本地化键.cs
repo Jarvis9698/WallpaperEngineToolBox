@@ -103,6 +103,8 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 设置_拖入提示 = "工具箱:设置_拖入提示";
         /// <summary>「工具箱:设置_拖入无效标题」= 无法使用拖入的内容</summary>
         public const string 设置_拖入无效标题 = "工具箱:设置_拖入无效标题";
+        /// <summary>「工具箱:设置_路径锁定」= 仓库读取中，此路径暂不可修改</summary>
+        public const string 设置_路径锁定 = "工具箱:设置_路径锁定";
         /// <summary>「工具箱:设置_拖入无效内容」= 请把目录（或目录里的任意文件）拖到路径框上。</summary>
         public const string 设置_拖入无效内容 = "工具箱:设置_拖入无效内容";
     }

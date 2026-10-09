@@ -92,6 +92,7 @@
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                                 <u:PathPicker
                                     Grid.Column="0"
+                                    IsEnabled="{Binding 若订阅壁纸可改}"
                                     UsePickerType="OpenFolder"
                                     Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
                                     x:Name="订阅壁纸选择器"
@@ -110,9 +111,18 @@
                                 </u:PathPicker>
                                 <Button
                                     Grid.Column="1"
+                                    IsEnabled="{Binding 若订阅壁纸可改}"
                                     Command="{Binding 自动识别创意工坊目录Command}"
                                     Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_自动识别}}" />
                             </Grid>
+                            <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding 若订阅壁纸锁定}">
+                                <PathIcon
+                                    Width="14" Height="14"
+                                    VerticalAlignment="Center"
+                                    Data="{DynamicResource SemiIconLock}"
+                                    Foreground="{DynamicResource SemiColorWarning}" />
+                                <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_路径锁定}}" />
+                            </StackPanel>
                             <TextBlock
                                 Foreground="{DynamicResource SemiColorDanger}"
                                 IsVisible="{Binding 若订阅目录缺失}"
@@ -124,6 +134,7 @@
                             <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_本地备份标题}}" />
                             <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_本地备份说明}}" />
                             <u:PathPicker
+                                IsEnabled="{Binding 若本地备份可改}"
                                 UsePickerType="OpenFolder"
                                 Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
                                 x:Name="本地备份选择器"
@@ -139,6 +150,14 @@
                                     </StackPanel>
                                 </u:PathPicker.ButtonContent>
                             </u:PathPicker>
+                            <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding 若本地备份锁定}">
+                                <PathIcon
+                                    Width="14" Height="14"
+                                    VerticalAlignment="Center"
+                                    Data="{DynamicResource SemiIconLock}"
+                                    Foreground="{DynamicResource SemiColorWarning}" />
+                                <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_路径锁定}}" />
+                            </StackPanel>
                             <TextBlock
                                 Foreground="{DynamicResource SemiColorDanger}"
                                 IsVisible="{Binding 若本地备份目录缺失}"
@@ -152,6 +171,7 @@
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                                 <u:PathPicker
                                     Grid.Column="0"
+                                    IsEnabled="{Binding 若官方备份可改}"
                                     UsePickerType="OpenFolder"
                                     Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
                                     x:Name="官方备份选择器"
@@ -170,9 +190,18 @@
                                 </u:PathPicker>
                                 <Button
                                     Grid.Column="1"
+                                    IsEnabled="{Binding 若官方备份可改}"
                                     Command="{Binding 自动识别官方备份目录Command}"
                                     Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_自动识别}}" />
                             </Grid>
+                            <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding 若官方备份锁定}">
+                                <PathIcon
+                                    Width="14" Height="14"
+                                    VerticalAlignment="Center"
+                                    Data="{DynamicResource SemiIconLock}"
+                                    Foreground="{DynamicResource SemiColorWarning}" />
+                                <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_路径锁定}}" />
+                            </StackPanel>
                             <TextBlock
                                 Foreground="{DynamicResource SemiColorDanger}"
                                 IsVisible="{Binding 若官方备份目录缺失}"
@@ -184,6 +213,7 @@
                             <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_解包标题}}" />
                             <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_解包说明}}" />
                             <u:PathPicker
+                                IsEnabled="{Binding 若解包可改}"
                                 UsePickerType="OpenFolder"
                                 Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
                                 x:Name="解包选择器"
@@ -199,6 +229,14 @@
                                     </StackPanel>
                                 </u:PathPicker.ButtonContent>
                             </u:PathPicker>
+                            <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding 若解包锁定}">
+                                <PathIcon
+                                    Width="14" Height="14"
+                                    VerticalAlignment="Center"
+                                    Data="{DynamicResource SemiIconLock}"
+                                    Foreground="{DynamicResource SemiColorWarning}" />
+                                <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_路径锁定}}" />
+                            </StackPanel>
                             <TextBlock
                                 Foreground="{DynamicResource SemiColorDanger}"
                                 IsVisible="{Binding 若解包目录缺失}"

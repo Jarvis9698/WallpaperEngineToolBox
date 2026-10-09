@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using NLog;
+using _壁纸引擎工具箱.数据结构;
 using _壁纸引擎工具箱.扩展.界面;
 using _壁纸引擎工具箱.本地化文本;
 using _壁纸引擎工具箱.核心;
@@ -33,6 +35,7 @@ internal sealed partial class 设置视图模型 : ObservableObject
         // 外部入口（标题栏的主题/语言按钮、关闭询问层固化关窗行为）改动后，同步面板里的选中项
         本地化管理器.当语言更新后事件.订阅(当语言更新时);
         主题管理器.当主题更新后事件.订阅(当主题更新时);
+        仓库路径锁.当锁定变化.订阅(当路径锁变化);
     }
 
     /// <summary>
@@ -122,7 +125,7 @@ internal sealed partial class 设置视图模型 : ObservableObject
     public string 订阅壁纸目录
     {
         get => 当前设置.订阅壁纸目录;
-        set => 写入路径(value, () => 当前设置.订阅壁纸目录, 路径值 => 当前设置.订阅壁纸目录 = 路径值,
+        set => 写入路径(value, 枚举_壁纸仓库.订阅, () => 当前设置.订阅壁纸目录, 路径值 => 当前设置.订阅壁纸目录 = 路径值,
             nameof(订阅壁纸目录), nameof(若订阅目录缺失));
     }
 
@@ -130,7 +133,7 @@ internal sealed partial class 设置视图模型 : ObservableObject
     public string 本地备份目录
     {
         get => 当前设置.本地备份目录;
-        set => 写入路径(value, () => 当前设置.本地备份目录, 路径值 => 当前设置.本地备份目录 = 路径值,
+        set => 写入路径(value, 枚举_壁纸仓库.本地备份, () => 当前设置.本地备份目录, 路径值 => 当前设置.本地备份目录 = 路径值,
             nameof(本地备份目录), nameof(若本地备份目录缺失));
     }
 
@@ -138,7 +141,7 @@ internal sealed partial class 设置视图模型 : ObservableObject
     public string 官方备份目录
     {
         get => 当前设置.官方备份目录;
-        set => 写入路径(value, () => 当前设置.官方备份目录, 路径值 => 当前设置.官方备份目录 = 路径值,
+        set => 写入路径(value, 枚举_壁纸仓库.官方备份, () => 当前设置.官方备份目录, 路径值 => 当前设置.官方备份目录 = 路径值,
             nameof(官方备份目录), nameof(若官方备份目录缺失));
     }
 
@@ -146,7 +149,7 @@ internal sealed partial class 设置视图模型 : ObservableObject
     public string 解包目录
     {
         get => 当前设置.解包目录;
-        set => 写入路径(value, () => 当前设置.解包目录, 路径值 => 当前设置.解包目录 = 路径值,
+        set => 写入路径(value, 枚举_壁纸仓库.解包, () => 当前设置.解包目录, 路径值 => 当前设置.解包目录 = 路径值,
             nameof(解包目录), nameof(若解包目录缺失));
     }
 
@@ -162,6 +165,58 @@ internal sealed partial class 设置视图模型 : ObservableObject
     /// <summary>解包目录不存在</summary>
     public bool 若解包目录缺失 => 判断目录缺失(解包目录);
 
+    /// <summary>订阅壁纸仓库正在读取（锁住该行）</summary>
+    public bool 若订阅壁纸锁定 => 仓库路径锁.若锁定(枚举_壁纸仓库.订阅);
+
+    /// <summary>本地备份仓库正在读取</summary>
+    public bool 若本地备份锁定 => 仓库路径锁.若锁定(枚举_壁纸仓库.本地备份);
+
+    /// <summary>官方备份仓库正在读取</summary>
+    public bool 若官方备份锁定 => 仓库路径锁.若锁定(枚举_壁纸仓库.官方备份);
+
+    /// <summary>解包仓库正在读取</summary>
+    public bool 若解包锁定 => 仓库路径锁.若锁定(枚举_壁纸仓库.解包);
+
+    /// <summary>订阅壁纸目录可修改（未锁定）</summary>
+    public bool 若订阅壁纸可改 => !若订阅壁纸锁定;
+
+    /// <summary>本地备份目录可修改（未锁定）</summary>
+    public bool 若本地备份可改 => !若本地备份锁定;
+
+    /// <summary>官方备份目录可修改（未锁定）</summary>
+    public bool 若官方备份可改 => !若官方备份锁定;
+
+    /// <summary>解包目录可修改（未锁定）</summary>
+    public bool 若解包可改 => !若解包锁定;
+
+    /// <summary>
+    /// 仓库锁定状态变化：切回 UI 线程刷新锁定态（锁定可能由后台线程的加载器发起）
+    /// </summary>
+    private void 当路径锁变化(枚举_壁纸仓库 仓库)
+    {
+        日志.调试($"仓库<{仓库}>的路径锁状态变化。");
+
+        if (Dispatcher.UIThread.CheckAccess())
+            刷新锁定状态();
+        else
+            Dispatcher.UIThread.Post(刷新锁定状态);
+    }
+
+    /// <summary>
+    /// 通知界面重读四个目录的锁定态与可编辑态
+    /// </summary>
+    private void 刷新锁定状态()
+    {
+        OnPropertyChanged(nameof(若订阅壁纸锁定));
+        OnPropertyChanged(nameof(若本地备份锁定));
+        OnPropertyChanged(nameof(若官方备份锁定));
+        OnPropertyChanged(nameof(若解包锁定));
+        OnPropertyChanged(nameof(若订阅壁纸可改));
+        OnPropertyChanged(nameof(若本地备份可改));
+        OnPropertyChanged(nameof(若官方备份可改));
+        OnPropertyChanged(nameof(若解包可改));
+    }
+
     /// <summary>
     /// 自动识别创意工坊目录（订阅壁纸，Wallpaper Engine 的 myprojects），并写入设置
     /// </summary>
@@ -169,6 +224,7 @@ internal sealed partial class 设置视图模型 : ObservableObject
     private void 自动识别创意工坊目录()
     {
         识别并写入目录(
+            枚举_壁纸仓库.订阅,
             壁纸引擎定位.定位创意工坊目录,
             目录 => 订阅壁纸目录 = 目录,
             本地化键_工具箱.设置_识别成功_订阅标题,
@@ -182,6 +238,7 @@ internal sealed partial class 设置视图模型 : ObservableObject
     private void 自动识别官方备份目录()
     {
         识别并写入目录(
+            枚举_壁纸仓库.官方备份,
             定位并创建官方备份目录,
             目录 => 官方备份目录 = 目录,
             本地化键_工具箱.设置_识别成功标题,
@@ -191,13 +248,20 @@ internal sealed partial class 设置视图模型 : ObservableObject
     /// <summary>
     /// 识别目录并写入设置：成功弹提示；识别不到 / 读取出错时弹对应通知
     /// </summary>
+    /// <param name="仓库">要识别的仓库（被锁住时直接拒绝）</param>
     /// <param name="定位">定位委托（取不到返回 null）</param>
     /// <param name="应用">写入设置（走统一写入链路，即改即存）</param>
     /// <param name="成功标题键">成功通知的标题词条键</param>
     /// <param name="失败内容键">失败通知的内容词条键</param>
-    private void 识别并写入目录(Func<string?> 定位, Action<string> 应用, string 成功标题键, string 失败内容键)
+    private void 识别并写入目录(枚举_壁纸仓库 仓库, Func<string?> 定位, Action<string> 应用, string 成功标题键, string 失败内容键)
     {
         string 标题 = 本地化管理器.获取本地化文本(本地化键_工具箱.设置_识别失败标题);
+
+        if (仓库路径锁.若锁定(仓库))
+        {
+            窗口通知.警告_高亮(标题, 本地化管理器.获取本地化文本(本地化键_工具箱.设置_路径锁定));
+            return;
+        }
 
         try
         {
@@ -233,10 +297,16 @@ internal sealed partial class 设置视图模型 : ObservableObject
     }
 
     /// <summary>
-    /// 写入路径：写回本地设置、通知界面并保存（值未变化时不做任何事）
+    /// 写入路径：写回本地设置、通知界面并保存（值未变化、或该仓库正被锁住时不做任何事）
     /// </summary>
-    private void 写入路径(string? 新路径, Func<string> 读取, Action<string> 写入, string 路径属性名, string 缺失属性名)
+    private void 写入路径(string? 新路径, 枚举_壁纸仓库 仓库, Func<string> 读取, Action<string> 写入, string 路径属性名, string 缺失属性名)
     {
+        if (仓库路径锁.若锁定(仓库))
+        {
+            日志.警告($"仓库<{仓库}>正在读取，已忽略对<{路径属性名}>的修改。");
+            return;
+        }
+
         string 路径值 = 新路径 ?? string.Empty;
         if (读取() == 路径值)
             return;
