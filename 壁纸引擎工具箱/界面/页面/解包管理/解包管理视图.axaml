@@ -1,0 +1,45 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱.界面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="450"
+    x:Class="_壁纸引擎工具箱.界面.解包管理视图"
+    x:DataType="local:解包管理视图模型"
+    x:CompileBindings="True"
+    >
+    <Grid Margin="20" RowDefinitions="Auto,*" RowSpacing="16">
+        <StackPanel Grid.Row="0" Spacing="8">
+            <TextBlock FontSize="20" FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.解包管理_标题}}" />
+            <TextBlock TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.解包管理_说明}}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Spacing="12">
+            <Border
+                Background="{DynamicResource SemiColorFill0}"
+                CornerRadius="8"
+                Padding="16">
+                <StackPanel Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PathIcon
+                            Width="16" Height="16"
+                            VerticalAlignment="Center"
+                            Data="{DynamicResource SemiIconInfoCircle}"
+                            Foreground="{DynamicResource SemiColorPrimary}" />
+                        <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.页面_建设中标题}}" />
+                    </StackPanel>
+                    <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.页面_建设中说明}}" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.页面_计划标题}}" />
+            <StackPanel Spacing="6">
+                <TextBlock TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.解包管理_计划_1}}" />
+                <TextBlock TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.解包管理_计划_2}}" />
+                <TextBlock TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.解包管理_计划_3}}" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>
