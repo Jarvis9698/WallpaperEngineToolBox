@@ -18,7 +18,7 @@
         </Style>
     </UserControl.Styles>
 
-    <Grid Margin="20" RowDefinitions="Auto,*" RowSpacing="16">
+    <Grid Margin="20,5" RowDefinitions="Auto,*" RowSpacing="16">
         <StackPanel Grid.Row="0" Spacing="8">
             <TextBlock FontSize="20" FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_标题}}" />
             <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_说明}}" TextWrapping="Wrap" />
