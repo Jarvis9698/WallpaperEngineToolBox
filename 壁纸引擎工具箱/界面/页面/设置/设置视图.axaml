@@ -89,7 +89,7 @@
             <!-- 面板二：壁纸路径设置（四个核心目录） -->
             <TabItem Header="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_路径面板}}">
                 <ScrollViewer>
-                    <StackPanel Margin="4,16,4,4" Spacing="16" Grid.IsSharedSizeScope="True">
+                    <StackPanel Margin="4,16,4,4" Spacing="16">
                         <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_拖入提示}}" />
 
                         <!-- 订阅壁纸目录 -->
@@ -98,11 +98,7 @@
                             Header="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_订阅壁纸标题}}">
                             <StackPanel Spacing="8">
                                 <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_订阅壁纸说明}}" />
-                            <Grid ColumnSpacing="8">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="识别按钮列" />
-                                </Grid.ColumnDefinitions>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                                 <u:PathPicker
                                     Grid.Column="0"
                                     IsEnabled="{Binding 若订阅壁纸可改}"
@@ -143,61 +139,13 @@
                             </StackPanel>
                         </u:UrsaGroupBox>
 
-                        <!-- 本地备份目录 -->
-                        <u:UrsaGroupBox
-                            x:Name="本地备份分组"
-                            Header="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_本地备份标题}}">
-                            <StackPanel Spacing="8">
-                                <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_本地备份说明}}" />
-                            <Grid ColumnSpacing="8">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="识别按钮列" />
-                                </Grid.ColumnDefinitions>
-                                <u:PathPicker
-                                    IsEnabled="{Binding 若本地备份可改}"
-                                    UsePickerType="OpenFolder"
-                                    Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
-                                    x:Name="本地备份选择器"
-                                    SuggestedStartPath="{Binding 本地备份目录}"
-                                    SelectedPathsText="{Binding 本地备份目录, Mode=TwoWay}"                                >
-                                    <u:PathPicker.ButtonContent>
-                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <PathIcon
-                                                Width="14" Height="14"
-                                                VerticalAlignment="Center"
-                                                Data="{DynamicResource SemiIconFolder}" />
-                                            <TextBlock VerticalAlignment="Center" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}" />
-                                        </StackPanel>
-                                    </u:PathPicker.ButtonContent>
-                                </u:PathPicker>
-                            </Grid>
-                            <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding 若本地备份锁定}">
-                                <PathIcon
-                                    Width="14" Height="14"
-                                    VerticalAlignment="Center"
-                                    Data="{DynamicResource SemiIconLock}"
-                                    Foreground="{DynamicResource SemiColorWarning}" />
-                                <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_路径锁定}}" />
-                            </StackPanel>
-                            <TextBlock
-                                Foreground="{DynamicResource SemiColorDanger}"
-                                IsVisible="{Binding 若本地备份目录缺失}"
-                                Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_路径缺失}}" />
-                            </StackPanel>
-                        </u:UrsaGroupBox>
-
                         <!-- 官方备份目录（多一个「自动识别」） -->
                         <u:UrsaGroupBox
                             x:Name="官方备份分组"
                             Header="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_官方备份标题}}">
                             <StackPanel Spacing="8">
                                 <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_官方备份说明}}" />
-                            <Grid ColumnSpacing="8">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="识别按钮列" />
-                                </Grid.ColumnDefinitions>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                                 <u:PathPicker
                                     Grid.Column="0"
                                     IsEnabled="{Binding 若官方备份可改}"
@@ -238,35 +186,67 @@
                             </StackPanel>
                         </u:UrsaGroupBox>
 
+                        <!-- 本地备份目录 -->
+                        <u:UrsaGroupBox
+                            x:Name="本地备份分组"
+                            Header="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_本地备份标题}}">
+                            <StackPanel Spacing="8">
+                                <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_本地备份说明}}" />
+                            <u:PathPicker
+                                IsEnabled="{Binding 若本地备份可改}"
+                                UsePickerType="OpenFolder"
+                                Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
+                                x:Name="本地备份选择器"
+                                SuggestedStartPath="{Binding 本地备份目录}"
+                                SelectedPathsText="{Binding 本地备份目录, Mode=TwoWay}"                                >
+                                <u:PathPicker.ButtonContent>
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <PathIcon
+                                            Width="14" Height="14"
+                                            VerticalAlignment="Center"
+                                            Data="{DynamicResource SemiIconFolder}" />
+                                        <TextBlock VerticalAlignment="Center" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}" />
+                                    </StackPanel>
+                                </u:PathPicker.ButtonContent>
+                            </u:PathPicker>
+                            <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding 若本地备份锁定}">
+                                <PathIcon
+                                    Width="14" Height="14"
+                                    VerticalAlignment="Center"
+                                    Data="{DynamicResource SemiIconLock}"
+                                    Foreground="{DynamicResource SemiColorWarning}" />
+                                <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_路径锁定}}" />
+                            </StackPanel>
+                            <TextBlock
+                                Foreground="{DynamicResource SemiColorDanger}"
+                                IsVisible="{Binding 若本地备份目录缺失}"
+                                Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_路径缺失}}" />
+                            </StackPanel>
+                        </u:UrsaGroupBox>
+
                         <!-- 解包目录 -->
                         <u:UrsaGroupBox
                             x:Name="解包分组"
                             Header="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_解包标题}}">
                             <StackPanel Spacing="8">
                                 <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_解包说明}}" />
-                            <Grid ColumnSpacing="8">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="识别按钮列" />
-                                </Grid.ColumnDefinitions>
-                                <u:PathPicker
-                                    IsEnabled="{Binding 若解包可改}"
-                                    UsePickerType="OpenFolder"
-                                    Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
-                                    x:Name="解包选择器"
-                                    SuggestedStartPath="{Binding 解包目录}"
-                                    SelectedPathsText="{Binding 解包目录, Mode=TwoWay}"                                >
-                                    <u:PathPicker.ButtonContent>
-                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <PathIcon
-                                                Width="14" Height="14"
-                                                VerticalAlignment="Center"
-                                                Data="{DynamicResource SemiIconFolder}" />
-                                            <TextBlock VerticalAlignment="Center" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}" />
-                                        </StackPanel>
-                                    </u:PathPicker.ButtonContent>
-                                </u:PathPicker>
-                            </Grid>
+                            <u:PathPicker
+                                IsEnabled="{Binding 若解包可改}"
+                                UsePickerType="OpenFolder"
+                                Title="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录标题}}"
+                                x:Name="解包选择器"
+                                SuggestedStartPath="{Binding 解包目录}"
+                                SelectedPathsText="{Binding 解包目录, Mode=TwoWay}"                                >
+                                <u:PathPicker.ButtonContent>
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <PathIcon
+                                            Width="14" Height="14"
+                                            VerticalAlignment="Center"
+                                            Data="{DynamicResource SemiIconFolder}" />
+                                        <TextBlock VerticalAlignment="Center" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_选择目录}}" />
+                                    </StackPanel>
+                                </u:PathPicker.ButtonContent>
+                            </u:PathPicker>
                             <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding 若解包锁定}">
                                 <PathIcon
                                     Width="14" Height="14"
