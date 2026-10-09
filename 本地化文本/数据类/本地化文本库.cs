@@ -35,13 +35,23 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(89)
+                ["工具箱"] = () => new Dictionary<string, string>(99)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
                     ["工具箱:主页_标题"] = "欢迎使用壁纸引擎工具箱",
                     ["工具箱:主页_简介"] = "一个给 Wallpaper Engine 用户的小工具：管理订阅壁纸、备份与同步、比对差异、解包 scene 资源。",
                     ["工具箱:主页_版本"] = "当前版本：{0}",
+                    ["工具箱:分级_大众级"] = "大众级",
+                    ["工具箱:分级_限制级"] = "13+",
+                    ["工具箱:分级_成人级"] = "18+",
+                    ["工具箱:排序_无排序"] = "无排序",
+                    ["工具箱:排序_名称升序"] = "名称 ↑",
+                    ["工具箱:排序_名称降序"] = "名称 ↓",
+                    ["工具箱:排序_大小升序"] = "大小 ↑",
+                    ["工具箱:排序_大小降序"] = "大小 ↓",
+                    ["工具箱:排序_更新时间升序"] = "时间 ↑",
+                    ["工具箱:排序_更新时间降序"] = "时间 ↓",
                     ["工具箱:主页_功能标题"] = "功能一览",
                     ["工具箱:主页_功能_浏览"] = "· 壁纸管理：订阅 / 本地备份 / 官方备份 / 解包 四个仓库各有独立管理页，预览状态下的筛选、排序与批量操作",
                     ["工具箱:主页_功能_差异"] = "· 差异变更：比对 订阅 + 官方备份 与 本地备份 的差异，批量同步或回滚",
@@ -329,13 +339,23 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(89)
+                ["工具箱"] = () => new Dictionary<string, string>(99)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
                     ["工具箱:主页_标题"] = "Welcome to Wallpaper Engine Toolbox",
                     ["工具箱:主页_简介"] = "A small toolbox for Wallpaper Engine users: manage subscribed wallpapers, back up and sync, compare changes and unpack scene resources.",
                     ["工具箱:主页_版本"] = "Version: {0}",
+                    ["工具箱:分级_大众级"] = "Everyone",
+                    ["工具箱:分级_限制级"] = "13+",
+                    ["工具箱:分级_成人级"] = "18+",
+                    ["工具箱:排序_无排序"] = "Default",
+                    ["工具箱:排序_名称升序"] = "Name ↑",
+                    ["工具箱:排序_名称降序"] = "Name ↓",
+                    ["工具箱:排序_大小升序"] = "Size ↑",
+                    ["工具箱:排序_大小降序"] = "Size ↓",
+                    ["工具箱:排序_更新时间升序"] = "Updated ↑",
+                    ["工具箱:排序_更新时间降序"] = "Updated ↓",
                     ["工具箱:主页_功能标题"] = "Features",
                     ["工具箱:主页_功能_浏览"] = "· Wallpaper management: each of the four folders (subscribed, local backup, official backup, unpacked) has its own page with filters, sorting and bulk actions on top of the preview",
                     ["工具箱:主页_功能_差异"] = "· Diff and change: compare subscribed + official backups against the local backup, then sync or roll back in bulk",
@@ -623,13 +643,23 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(89)
+                ["工具箱"] = () => new Dictionary<string, string>(99)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
                     ["工具箱:主页_标题"] = "壁紙エンジンツールボックスへようこそ",
                     ["工具箱:主页_简介"] = "Wallpaper Engine ユーザー向けの小さなツールです。購読壁紙の管理、バックアップと同期、差分の比較、scene リソースの展開を行います。",
                     ["工具箱:主页_版本"] = "バージョン：{0}",
+                    ["工具箱:分级_大众级"] = "全年齢",
+                    ["工具箱:分级_限制级"] = "13+",
+                    ["工具箱:分级_成人级"] = "18+",
+                    ["工具箱:排序_无排序"] = "既定",
+                    ["工具箱:排序_名称升序"] = "名前 ↑",
+                    ["工具箱:排序_名称降序"] = "名前 ↓",
+                    ["工具箱:排序_大小升序"] = "サイズ ↑",
+                    ["工具箱:排序_大小降序"] = "サイズ ↓",
+                    ["工具箱:排序_更新时间升序"] = "更新日時 ↑",
+                    ["工具箱:排序_更新时间降序"] = "更新日時 ↓",
                     ["工具箱:主页_功能标题"] = "機能一覧",
                     ["工具箱:主页_功能_浏览"] = "· 壁紙管理：購読・ローカルバックアップ・公式バックアップ・展開先の 4 つのリポジトリに専用ページがあり、プレビューしながら絞り込み・並べ替え・一括操作ができます",
                     ["工具箱:主页_功能_差异"] = "· 差分と変更：購読＋公式バックアップとローカルバックアップを比較し、一括で同期またはロールバック",
