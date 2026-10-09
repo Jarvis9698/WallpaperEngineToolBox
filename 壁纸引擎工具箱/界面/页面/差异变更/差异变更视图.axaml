@@ -5,12 +5,11 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:local="clr-namespace:_壁纸引擎工具箱.界面"
     xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
-    mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="450"
+    mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="560"
     x:Class="_壁纸引擎工具箱.界面.差异变更视图"
     x:DataType="local:差异变更视图模型"
     x:CompileBindings="True"
-    >
-    <Grid Margin="20" RowDefinitions="Auto,*" RowSpacing="16">
+    >    <Grid Margin="20" RowDefinitions="Auto,Auto,*" RowSpacing="16">
         <StackPanel Grid.Row="0" Spacing="8">
             <TextBlock FontSize="20" FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异变更_标题}}" />
             <TextBlock TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异变更_说明}}" />
@@ -41,5 +40,29 @@
                 <TextBlock TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异变更_计划_3}}" />
             </StackPanel>
         </StackPanel>
+
+        <TabControl Grid.Row="2">
+            <TabItem Header="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异_新增}}">
+                <TextBlock
+                    Margin="4,16,4,4"
+                    Opacity="0.75"
+                    TextWrapping="Wrap"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.页面_分页占位}}" />
+            </TabItem>
+            <TabItem Header="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异_变更}}">
+                <TextBlock
+                    Margin="4,16,4,4"
+                    Opacity="0.75"
+                    TextWrapping="Wrap"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.页面_分页占位}}" />
+            </TabItem>
+            <TabItem Header="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异_已删除}}">
+                <TextBlock
+                    Margin="4,16,4,4"
+                    Opacity="0.75"
+                    TextWrapping="Wrap"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.页面_分页占位}}" />
+            </TabItem>
+        </TabControl>
     </Grid>
 </UserControl>
