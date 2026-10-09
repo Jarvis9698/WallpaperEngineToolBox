@@ -82,6 +82,24 @@
                             </ComboBox>
                             <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_关窗说明}}" />
                         </StackPanel>
+
+                        <!-- 加载线程数 -->
+                        <StackPanel Spacing="6">
+                            <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_线程数}}" />
+                            <ComboBox
+                                MinWidth="240"
+                                HorizontalAlignment="Left"
+                                ItemsSource="{Binding 加载线程数选项}"
+                                SelectedItem="{Binding 选中加载线程数, Mode=TwoWay}"
+                                >
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{ReflectionBinding 标题^}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_线程数说明}}" />
+                        </StackPanel>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>

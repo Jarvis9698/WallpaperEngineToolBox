@@ -46,6 +46,7 @@ internal sealed partial class 设置视图模型 : ObservableObject
         OnPropertyChanged(nameof(选中语言));
         OnPropertyChanged(nameof(选中主题));
         OnPropertyChanged(nameof(选中关窗行为));
+        OnPropertyChanged(nameof(选中加载线程数));
     }
 
     #region 客户端设置
@@ -104,6 +105,32 @@ internal sealed partial class 设置视图模型 : ObservableObject
         {
             if (value is not null && value.值 != 当前设置.关窗行为)
                 本地设置管理器.设置关窗行为(value.值);
+        }
+    }
+
+    /// <summary>加载线程数选项（自动 = 0，取 min(4, CPU 核数)；其余 1~16）</summary>
+    public IReadOnlyList<设置选项<int>> 加载线程数选项 { get; } =
+    [
+        new(本地化管理器.可观察文本(本地化键_工具箱.设置_线程数_自动), 0),
+        new(本地化管理器.可观察文本(() => "1"), 1),
+        new(本地化管理器.可观察文本(() => "2"), 2),
+        new(本地化管理器.可观察文本(() => "4"), 4),
+        new(本地化管理器.可观察文本(() => "8"), 8),
+        new(本地化管理器.可观察文本(() => "16"), 16),
+    ];
+
+    /// <summary>加载线程数（改动即保存；设置文件里是别的值时显示"自动"，不强行改文件）</summary>
+    public 设置选项<int> 选中加载线程数
+    {
+        get => 加载线程数选项.FirstOrDefault(选项 => 选项.值 == 当前设置.加载线程数) ?? 加载线程数选项[0];
+        set
+        {
+            if (value is null || value.值 == 当前设置.加载线程数)
+                return;
+
+            当前设置.加载线程数 = value.值;
+            OnPropertyChanged(nameof(选中加载线程数));
+            _ = 保存_异步();
         }
     }
 

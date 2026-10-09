@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(99)
+                ["工具箱"] = () => new Dictionary<string, string>(102)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -129,6 +129,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_路径面板"] = "壁纸路径设置",
                     ["工具箱:设置_语言"] = "语言",
                     ["工具箱:设置_语言说明"] = "界面语言；切换后立即生效并保存。",
+                    ["工具箱:设置_线程数"] = "加载线程数",
+                    ["工具箱:设置_线程数说明"] = "壁纸加载时的并行线程数；磁盘是共享资源，调大不一定更快。",
+                    ["工具箱:设置_线程数_自动"] = "自动",
                     ["工具箱:设置_主题"] = "主题",
                     ["工具箱:设置_主题说明"] = "跟随系统，或固定为浅色 / 深色；切换即保存。",
                     ["工具箱:设置_关窗说明"] = "关闭主窗口时的行为；选「隐藏到托盘」后可从任务栏图标唤回。",
@@ -339,7 +342,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(99)
+                ["工具箱"] = () => new Dictionary<string, string>(102)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -433,6 +436,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_路径面板"] = "Wallpaper folders",
                     ["工具箱:设置_语言"] = "Language",
                     ["工具箱:设置_语言说明"] = "UI language, applied and saved right away.",
+                    ["工具箱:设置_线程数"] = "Loading threads",
+                    ["工具箱:设置_线程数说明"] = "Parallel threads used while loading wallpapers; the disk is shared, so more threads is not always faster.",
+                    ["工具箱:设置_线程数_自动"] = "Auto",
                     ["工具箱:设置_主题"] = "Theme",
                     ["工具箱:设置_主题说明"] = "Follow the system, or force light / dark; changes are saved immediately.",
                     ["工具箱:设置_关窗说明"] = "Behavior when the main window is closed; with “Hide to tray” you can bring it back from the tray icon.",
@@ -643,7 +649,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(99)
+                ["工具箱"] = () => new Dictionary<string, string>(102)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -737,6 +743,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_路径面板"] = "壁紙フォルダー",
                     ["工具箱:设置_语言"] = "言語",
                     ["工具箱:设置_语言说明"] = "表示言語。切り替えると即時反映され保存されます。",
+                    ["工具箱:设置_线程数"] = "読み込みスレッド数",
+                    ["工具箱:设置_线程数说明"] = "壁紙読み込み時の並列スレッド数。ディスクを共有するため、増やせば速くなるとは限りません。",
+                    ["工具箱:设置_线程数_自动"] = "自動",
                     ["工具箱:设置_主题"] = "テーマ",
                     ["工具箱:设置_主题说明"] = "システムに従うか、ライト／ダークを固定します。切り替えは即時保存されます。",
                     ["工具箱:设置_关窗说明"] = "メインウィンドウを閉じたときの動作。「トレイに隠す」を選ぶとタスクトレイから戻せます。",
