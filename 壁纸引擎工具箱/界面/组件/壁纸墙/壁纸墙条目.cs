@@ -57,7 +57,7 @@ internal sealed partial class 壁纸墙条目 : ObservableObject
         框架是否选中 = 是否勾选;
     }
 
-    /// <summary>是否选中（详情面板显示的对象；左键切换，全局唯一）</summary>
+    /// <summary>是否选中（详情面板显示的对象；左键切换，全局唯一。卡片不再据此上色——2026-10-10 定稿「A+D」，见《页面/壁纸墙组件》）</summary>
     [ObservableProperty]
     private bool _是否选中;
 
