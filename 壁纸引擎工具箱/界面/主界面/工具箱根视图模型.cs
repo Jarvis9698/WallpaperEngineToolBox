@@ -28,6 +28,10 @@ internal partial class 工具箱根视图模型 : ObservableObject
     [ObservableProperty]
     private bool _若在设置页;
 
+    /// <summary>导航栏是否向左收纳（只显示图标；不落盘，重启回到展开）</summary>
+    [ObservableProperty]
+    private bool _若导航收纳;
+
     /// <summary>左侧导航的页条目集（不含设置页）</summary>
     public ObservableCollection<页条目> 页条目集 { get; } = new();
 

@@ -119,6 +119,8 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 解包壁纸管理_计划_2 = "工具箱:解包壁纸管理_计划_2";
         /// <summary>「工具箱:解包壁纸管理_计划_3」= · 批量勾选后：删除（产物已解包，不再提供「解包」按钮）</summary>
         public const string 解包壁纸管理_计划_3 = "工具箱:解包壁纸管理_计划_3";
+        /// <summary>「工具箱:导航_收纳」= 收纳 / 展开导航</summary>
+        public const string 导航_收纳 = "工具箱:导航_收纳";
         /// <summary>「工具箱:导航_设置」= 设置</summary>
         public const string 导航_设置 = "工具箱:导航_设置";
         /// <summary>「工具箱:设置_标题」= 设置</summary>
