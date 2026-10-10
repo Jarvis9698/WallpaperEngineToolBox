@@ -24,7 +24,6 @@
     </Content>
     <Content Include="资源\图标\应用图标.ico" />
     <AvaloniaResource Include="资源\图标\应用图标.png" />
-    <AvaloniaResource Include="资源\示例图\**" />
     <AvaloniaResource Include="资源\图标\应用图标.ico" />
   </ItemGroup>
 

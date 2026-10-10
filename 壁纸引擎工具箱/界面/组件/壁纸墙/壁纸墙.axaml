@@ -96,34 +96,36 @@
                                 <ItemsPanelTemplate>
                                     <u:VirtualizingUniformGrid
                                         Columns="{Binding 列数}"
-                                        ItemWidth="176"
-                                        ItemHeight="134"
+                                        ItemWidth="170"
+                                        ItemHeight="156"
                                         UniformItemHeight="True"
                                         CacheLength="0.5" />
                                 </ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="local:壁纸墙条目">
-                                    <Grid Margin="6" AttachedToVisualTree="当卡片进入视口">
+                                    <Grid Margin="3" AttachedToVisualTree="当卡片进入视口">
                                         <Button
                                             Classes="壁纸卡片"
                                             VerticalAlignment="Top"
                                             PointerPressed="当卡片按下">
                                             <Grid RowDefinitions="Auto,Auto" RowSpacing="6">
                                                 <Border
-                                                    Width="150" Height="86"
+                                                    Width="152" Height="114"
                                                     CornerRadius="6"
                                                     ClipToBounds="True"
                                                     Background="{DynamicResource SemiColorFill1}">
                                                     <Image Source="{Binding 缩略图}" Stretch="UniformToFill" />
                                                 </Border>
+                                                <!-- 太长就省略号（TextTrimming 是布局层的现代做法，不用按字节截断）；完整名称放悬停提示 -->
                                                 <TextBlock
                                                     Grid.Row="1"
-                                                    Width="150"
+                                                    Width="152"
                                                     FontSize="12"
                                                     TextAlignment="Center"
                                                     TextTrimming="CharacterEllipsis"
-                                                    Text="{Binding 名称}" />
+                                                    Text="{Binding 名称}"
+                                                    ToolTip.Tip="{Binding 名称}" />
                                             </Grid>
                                         </Button>
                                         <!-- 详情选中：主色描边（左键选中项；比卡片略外扩，与勾选黄框可同时可见） -->

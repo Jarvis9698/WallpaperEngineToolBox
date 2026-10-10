@@ -38,8 +38,8 @@ public partial class 壁纸墙 : UserControl
         模型?.离开页面();
     }
 
-    /// <summary>卡片宽（含外边距，与 XAML 里的 ItemWidth 保持一致）</summary>
-    private const double 卡片宽 = 176;
+    /// <summary>卡片格宽（与 XAML 里的 ItemWidth 保持一致）</summary>
+    private const double 卡片宽 = 170;
 
     /// <summary>墙尺寸变化：按可用宽度算列数（列数必须是正数，Ursa 网格会校验）</summary>
     private void 当墙尺寸变化(object? 发送者, SizeChangedEventArgs 事件参数)
