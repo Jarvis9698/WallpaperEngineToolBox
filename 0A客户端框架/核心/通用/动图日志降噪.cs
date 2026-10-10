@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Avalonia.Logging;
 using NLog;
 using Logger = NLog.Logger;
@@ -9,6 +9,7 @@ namespace _壁纸引擎工具箱.核心;
 /// 动图日志降噪：静音《Avalonia.Labs.Gif》在合成层的已知异常洪水，其余日志原样透传
 /// <para>现象：动图控件每次挂载，合成层会以接近 GIF 帧率的频率连续抛 InvalidGifStreamException（示例图约 12 次/秒、持续约 1 秒后停止）——上游缺陷，见《组件/图文按钮》「已知问题」</para>
 /// <para>不静音的话，IDE 会把每条异常连同堆栈写进调试输出，在编辑器里启动直接卡爆；本类累计条数并按 10 秒节流汇总，避免刷屏</para>
+/// <para>汇总用**调试**级（不是警告）：壁纸墙这类虚拟化列表会反复挂载卡片、每次挂载都触发一轮上游异常；若记警告，运行日志会长期带噪声、掩盖真正的告警（需要看条数时把日志级别开到调试）</para>
 /// </summary>
 internal sealed class 动图日志降噪 : ILogSink
 {
@@ -61,7 +62,7 @@ internal sealed class 动图日志降噪 : ILogSink
         if (上次汇总时刻 == 0 || 现在 - 上次汇总时刻 >= 汇总间隔毫秒)
         {
             上次汇总时刻 = 现在;
-            日志.警告($"已静音 {已静音条数} 条动图解码异常（Avalonia.Labs.Gif 上游缺陷，详见《组件/图文按钮》「已知问题」）。");
+            日志.调试($"已静音 {已静音条数} 条动图解码异常（Avalonia.Labs.Gif 上游缺陷，详见《组件/图文按钮》「已知问题」）。");
         }
 
         return true;

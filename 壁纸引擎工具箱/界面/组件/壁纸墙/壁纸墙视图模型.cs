@@ -239,6 +239,16 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     [RelayCommand]
     private static void 去设置() => 界面导航.请求打开设置();
 
+    /// <summary>
+    /// 卡片的勾选状态被外部改掉后（《图文按钮》选择模式的点击、或容器托管）：同步已选计数与范围锚点
+    /// </summary>
+    /// <param name="条目">发生变化的卡片</param>
+    public void 卡片勾选已变化(壁纸墙条目 条目)
+    {
+        _上次勾选下标 = 条目.下标;
+        刷新计数();
+    }
+
     /// <summary>左键：选中该项并在详情面板显示它</summary>
     /// <param name="条目">被点中的卡片</param>
     public void 单击卡片(壁纸墙条目 条目)

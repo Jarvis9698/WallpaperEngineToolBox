@@ -61,17 +61,6 @@
                     <StackPanel Orientation="Horizontal" Spacing="16">
                         <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 合计文本^}" />
                         <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 已选文本^}" />
-                        <ProgressBar
-                            Width="140" Height="6"
-                            VerticalAlignment="Center"
-                            IsVisible="{Binding 若加载中}"
-                            Minimum="0" Maximum="100"
-                            Value="{Binding 进度值}" />
-                        <TextBlock
-                            VerticalAlignment="Center"
-                            IsVisible="{Binding 若加载中}"
-                            Opacity="0.75"
-                            Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_加载中}}" />
                     </StackPanel>
 
                     <TextBlock
@@ -105,54 +94,28 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="local:壁纸墙条目">
                                     <Grid Margin="3" AttachedToVisualTree="当卡片进入视口">
-                                        <Button
-                                            Classes="壁纸卡片"
+                                        <!-- 用框架《图文按钮》的选择模式：主色描边 + 浅底 + 右下角勾选角标（角标底色可换）；文本超宽由它自己省略号 -->
+                                        <扩展:图文按钮
+                                            图片="{Binding 缩略图}"
+                                            文本="{Binding 名称}"
+                                            图片形状="圆角矩形"
+                                            图片圆角="6"
+                                            图片宽度="152"
+                                            图片高度="114"
+                                            启用选择="True"
+                                            是否选中="{Binding 是否勾选, Mode=TwoWay}"
                                             VerticalAlignment="Top"
-                                            PointerPressed="当卡片按下">
-                                            <Grid RowDefinitions="Auto,Auto" RowSpacing="6">
-                                                <Border
-                                                    Width="152" Height="114"
-                                                    CornerRadius="6"
-                                                    ClipToBounds="True"
-                                                    Background="{DynamicResource SemiColorFill1}">
-                                                    <Image Source="{Binding 缩略图}" Stretch="UniformToFill" />
-                                                </Border>
-                                                <!-- 太长就省略号（TextTrimming 是布局层的现代做法，不用按字节截断）；完整名称放悬停提示 -->
-                                                <TextBlock
-                                                    Grid.Row="1"
-                                                    Width="152"
-                                                    FontSize="12"
-                                                    TextAlignment="Center"
-                                                    TextTrimming="CharacterEllipsis"
-                                                    Text="{Binding 名称}"
-                                                    ToolTip.Tip="{Binding 名称}" />
-                                            </Grid>
-                                        </Button>
-                                        <!-- 详情选中：主色描边（左键选中项；比卡片略外扩，与勾选黄框可同时可见） -->
+                                            ToolTip.Tip="{Binding 名称}"
+                                            Click="当卡片单击"
+                                            PointerPressed="当卡片按下" />
+                                        <!-- 详情选中：绿色外扩框（与勾选的主色描边区分开；左键选中的那张） -->
                                         <Border
                                             Margin="-3"
                                             BorderThickness="2"
-                                            CornerRadius="8"
-                                            IsHitTestVisible="False"
-                                            BorderBrush="{DynamicResource SemiColorPrimary}"
-                                            IsVisible="{Binding 是否选中}" />
-                                        <!-- 勾选角标：黄底黑勾（照旧版） -->
-                                        <Border
-                                            Width="20" Height="20"
-                                            Margin="0,-5,-5,0"
                                             CornerRadius="10"
-                                            HorizontalAlignment="Right"
-                                            VerticalAlignment="Top"
                                             IsHitTestVisible="False"
-                                            Background="{DynamicResource SemiColorWarning}"
-                                            IsVisible="{Binding 是否勾选}">
-                                            <TextBlock
-                                                HorizontalAlignment="Center"
-                                                VerticalAlignment="Center"
-                                                FontSize="12"
-                                                Foreground="Black"
-                                                Text="✔" />
-                                        </Border>
+                                            BorderBrush="{DynamicResource SemiColorSuccess}"
+                                            IsVisible="{Binding 是否选中}" />
                                     </Grid>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>

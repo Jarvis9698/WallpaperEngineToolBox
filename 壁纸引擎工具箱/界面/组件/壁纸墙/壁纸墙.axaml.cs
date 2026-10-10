@@ -51,6 +51,18 @@ public partial class 壁纸墙 : UserControl
         视图模型.列数 = Math.Max(1, (int)(可用宽 / 卡片宽));
     }
 
+    /// <summary>
+    /// 左键单击卡片：《图文按钮》的选择模式会先切换《是否选中》（= 勾选），这里再同步计数与范围锚点，并把它设为详情
+    /// </summary>
+    private void 当卡片单击(object? 发送者, RoutedEventArgs 事件参数)
+    {
+        if ((发送者 as Control)?.DataContext is not 壁纸墙条目 条目 || 模型 is not { } 视图模型)
+            return;
+
+        视图模型.卡片勾选已变化(条目);
+        视图模型.单击卡片(条目);
+    }
+
     /// <summary>卡片进入视口：请求它的缩略图（并顺带预热相邻若干张）</summary>
     private void 当卡片进入视口(object? 发送者, VisualTreeAttachmentEventArgs 事件参数)
     {
