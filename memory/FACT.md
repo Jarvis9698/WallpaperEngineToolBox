@@ -92,3 +92,8 @@
 14. **验证动图（GIF）必须真机屏幕抓拍**：被别的窗口遮住时，窗口的渲染循环不推进——离屏 `RenderTargetBitmap` 连拍出的帧完全一致，会把"其实在播"误判成"没动"（2026-10-10 踩到）。做法：应用侧把 `Window.Position` + `ClientSize` 写成 ASCII 文件（`rect.txt`），脚本先 `SetForegroundWindow`/让窗口置顶，再 `Graphics.CopyFromScreen` 连抓两帧比对哈希；构建输出也放到 ASCII 目录（`D:\.temp\build_out`）避免脚本里出现中文路径
 15. **PowerShell 5.1 按 ANSI 读 .ps1**：脚本里写中文路径会变乱码（表现为 `Start-Process` 找不到 exe、抓拍存到乱码文件名、`Get-FileHash` 报路径不存在）。脚本内只用 ASCII 路径；要访问中文名文件就用通配符取（`Get-ChildItem 'D:\.temp\build_out\*.exe'`）
 16. **RenderTargetBitmap 截不到 Ursa 弹窗的稳定帧**：覆盖式对话框（Ursa OverlayDialog）的入场动画在离屏渲染里会停在中间帧（面板空、按钮露在框外）；要看对话框真实长相，用真机屏幕抓拍（`GetWindowRect` + `PIL.ImageGrab`，抓前先激活窗口）——2026-10-10 核 3-3 确认框时验证
+17. **Ursa 的 `NavMenu.CanToggle` 在 Header 里的按钮上不生效**：它把切换挂在 `PointerPressed` 上（`input.AddHandler(PointerPressedEvent, OnElementToggle)`），但放在 `NavMenu.Header` `ContentPresenter` 里的按钮实测收不到（真实鼠标点击只触发 `Click`，NavMenu 的 `IsHorizontalCollapsed` 不动）。改用视图代码后置处理 `Click` 显式翻转（2026-10-10 卡片/导航那轮踩到）
+18. **本地设置写盘不是串行的**：框架 `工具.写入Json文件_异步` 是「写同目录临时文件 + `File.Move` 原子替换」，两次保存重叠时后完成的那次可能把**旧值**盖回去（表现为"改了但下次启动还是旧状态"）。改动频繁的字段要把保存用 `SemaphoreSlim` 串行化（`工具箱根视图模型.保存收纳状态_异步` 是样板）
+19. **Avalonia XAML 编译有增量缓存**：删掉代码后置里的某个事件处理器后，普通增量构建仍报 0 错误，只有 `dotnet build -t:Rebuild` 才会重新解析并报 `AVLN3000: Unable to find suitable setter or adder for property Click`。改 XAML/处理器后要跑一次 Rebuild 才能确信（2026-10-10 踩到两次假绿）
+20. **离屏自渲染里 GIF 卡的缩略图可能空白**：动图卡的 `GifImage` 首帧在离屏渲染里可能还没解出来（同第 14 条同源），别当成加载失败；要看动图效果用真机屏幕抓拍
+
