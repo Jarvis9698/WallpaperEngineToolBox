@@ -6,6 +6,7 @@
     xmlns:local="clr-namespace:_壁纸引擎工具箱.界面"
     xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
     xmlns:扩展="using:_壁纸引擎工具箱.扩展.界面"
+    xmlns:gif="clr-namespace:Avalonia.Labs.Gif;assembly=Avalonia.Labs.Gif"
     xmlns:u="https://irihi.tech/ursa"
     mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="560"
     x:Class="_壁纸引擎工具箱.界面.壁纸墙"
@@ -86,7 +87,7 @@
                                     <u:VirtualizingUniformGrid
                                         Columns="{Binding 列数}"
                                         ItemWidth="170"
-                                        ItemHeight="156"
+                                        ItemHeight="194"
                                         UniformItemHeight="True"
                                         CacheLength="0.5" />
                                 </ItemsPanelTemplate>
@@ -101,7 +102,7 @@
                                             图片形状="圆角矩形"
                                             图片圆角="6"
                                             图片宽度="152"
-                                            图片高度="114"
+                                            图片高度="152"
                                             启用选择="True"
                                             是否选中="{Binding 框架是否选中, Mode=TwoWay}"
                                             选中效果="仅背景"
@@ -161,12 +162,15 @@
 
                 <StackPanel Spacing="8" IsVisible="{Binding 若已选详情}">
                     <Border
-                        Width="196" Height="110"
+                        Width="180" Height="180"
                         HorizontalAlignment="Left"
                         Background="{DynamicResource SemiColorFill1}"
                         ClipToBounds="True"
                         CornerRadius="6">
-                        <Image Source="{Binding 详情缩略图}" Stretch="UniformToFill" />
+                        <Panel>
+                            <Image Source="{Binding 详情缩略图}" Stretch="UniformToFill" IsVisible="{Binding !若详情有动图}" />
+                            <gif:GifImage Source="{Binding 详情动图源}" Stretch="UniformToFill" IsVisible="{Binding 若详情有动图}" />
+                        </Panel>
                     </Border>
                     <TextBlock FontWeight="SemiBold" Text="{Binding 当前详情条目.名称}" TextWrapping="Wrap" />
                     <TextBlock Opacity="0.75" Text="{Binding 当前详情条目.大小文本}" />

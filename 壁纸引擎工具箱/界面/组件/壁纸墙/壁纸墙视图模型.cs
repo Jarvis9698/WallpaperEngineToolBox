@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia.Labs.Gif;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -122,9 +123,16 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     [ObservableProperty]
     private 壁纸墙条目? _当前详情条目;
 
-    /// <summary>详情面板的预览图</summary>
+    /// <summary>详情面板的静态预览图（GIF 时为空，改用《动图源》）</summary>
     [ObservableProperty]
     private Bitmap? _详情缩略图;
+
+    /// <summary>详情面板的动图源（壁纸的 preview.gif；为空表示用静态图）</summary>
+    [ObservableProperty]
+    private IGifSource? _详情动图源;
+
+    /// <summary>详情面板当前是不是动图</summary>
+    public bool 若详情有动图 => 详情动图源 is not null;
 
     /// <summary>加载进度（0~100，来自加载器的进度事件）</summary>
     [ObservableProperty]
@@ -381,6 +389,19 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         try
         {
             详情缩略图 = null;
+            详情动图源 = null;
+
+            string 预览路径 = 条目.数据.预览图完整路径;
+
+            // GIF 走《Avalonia.Labs.Gif》的动图源（详情面板是常驻元素，动图能正常播；虚拟化墙体里的卡片只显示首帧，见《页面/壁纸墙组件》）
+            if (预览路径.EndsWith(".gif", StringComparison.OrdinalIgnoreCase) && File.Exists(预览路径))
+            {
+                if (ReferenceEquals(当前详情条目, 条目))
+                    详情动图源 = new 文件动图源(预览路径);
+
+                return;
+            }
+
             Bitmap? 图 = await 缩略图加载器.实例.取缩略图_异步(条目.数据, 详情目标宽, _本页取消?.Token ?? default);
 
             if (ReferenceEquals(当前详情条目, 条目))
@@ -422,6 +443,7 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
 
         当前详情条目 = null;
         详情缩略图 = null;
+        详情动图源 = null;
         条目集.Clear();
 
         int 下标 = 0;
@@ -489,6 +511,8 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     partial void On含成人级Changed(bool value) => 重建条目();
 
     partial void On选中排序Changed(枚举_排序类型 value) => 重建条目();
+
+    partial void On详情动图源Changed(IGifSource? value) => OnPropertyChanged(nameof(若详情有动图));
 
     partial void On当前详情条目Changed(壁纸墙条目? value)
     {
