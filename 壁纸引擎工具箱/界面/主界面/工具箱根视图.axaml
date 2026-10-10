@@ -62,13 +62,32 @@
                 x:Name="导航菜单"
                 ExpandWidth="204"
                 CollapseWidth="40"
-                Classes="enable_animation"
                 IsHorizontalCollapsed="{Binding 若导航收纳, Mode=TwoWay}"
                 ItemsSource="{Binding 页条目集}"
                 SelectedItem="{Binding 当前页条目, Mode=TwoWay}"
                 HeaderBinding="{ReflectionBinding 标题^}"
                 IconBinding="{ReflectionBinding 图标}"
                 >
+                <!-- 收纳动画只动宽度：Ursa 的 enable_animation 是《宽 + 高》一起动，
+                     而 NavMenu 被父级拉伸时高度是 749.6、动画期间高度被设成内容高度（约 380），
+                     整栏会被重新摆放（看着像内容上下窜）。这里改用宽度过渡，长度/缓动对齐 Ursa（0.3s CubicEaseInOut） -->
+                <u:NavMenu.Transitions>
+                    <Transitions>
+                        <DoubleTransition Property="Width" Duration="0:0:0.3" Easing="CubicEaseInOut" />
+                    </Transitions>
+                </u:NavMenu.Transitions>
+
+                <!-- 条目高度两种状态保持一致：Ursa 收纳态给图标加了《0,8》边距、条目从 ~40 变 ~52，
+                     不收边距时切换瞬间下方条目会整体往下窜 -->
+                <u:NavMenu.Styles>
+                    <Style Selector="u|NavMenuItem /template/ Border#PART_Border">
+                        <Setter Property="Height" Value="40" />
+                    </Style>
+                    <Style Selector="u|NavMenuItem:horizontal-collapsed /template/ ContentPresenter#PART_IconPresenter">
+                        <Setter Property="Margin" Value="0" />
+                    </Style>
+                </u:NavMenu.Styles>
+
                 <u:NavMenu.Header>
                     <StackPanel Orientation="Horizontal" Spacing="4" Margin="4,4,4,10">
                         <Button

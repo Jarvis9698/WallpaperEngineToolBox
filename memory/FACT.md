@@ -97,3 +97,6 @@
 19. **Avalonia XAML 编译有增量缓存**：删掉代码后置里的某个事件处理器后，普通增量构建仍报 0 错误，只有 `dotnet build -t:Rebuild` 才会重新解析并报 `AVLN3000: Unable to find suitable setter or adder for property Click`。改 XAML/处理器后要跑一次 Rebuild 才能确信（2026-10-10 踩到两次假绿）
 20. **离屏自渲染里 GIF 卡的缩略图可能空白**：动图卡的 `GifImage` 首帧在离屏渲染里可能还没解出来（同第 14 条同源），别当成加载失败；要看动图效果用真机屏幕抓拍
 
+21. **Ursa 的 `Classes="enable_animation"` 会把导航整栏上下推**：它的 `NavMenuSizeAnimations` 用 `SizeAnimationHelper` 同时动画 NavMenu 的 **Width 和 Height**；动画期间 Height 被设成「内容高度」（约 346），而 NavMenu 本来被父级拉伸到窗口高度（约 750），于是整栏在父级里被重新摆放（实测 `Bounds.Y` 从 4.8 一路飘到 393.6）。加上两态期望高度本来就不同（收纳态 Ursa 给图标加 `0,8` 边距，条目 40 → 52，六条目差 72px），观感就是"内容上下窜"。改法：去掉该类，自己在 NavMenu 上挂 `DoubleTransition Property="Width"`（0.3s CubicEaseInOut），并在 `NavMenu.Styles` 里把 `Border#PART_Border` 高度钉成 40、去掉收纳态图标的 `0,8` 边距，做到两态条目等高（2026-10-10 踩到并修复）
+22. **快速连拍屏幕会把界面拍成"残影"**：连续 `CopyFromScreen` 抓同一窗口时，抓到的可能是合成器里过期的帧（表现为条目高亮框宽出一大截、图标错位），而应用自渲染的同一时刻画面是正常的。判断界面问题优先用应用侧 `RenderTargetBitmap` 渲染图 + 几何数据（`Bounds`/`DesiredSize`）核对，屏幕抓拍只用于确认"动图/动画是否在动"
+
