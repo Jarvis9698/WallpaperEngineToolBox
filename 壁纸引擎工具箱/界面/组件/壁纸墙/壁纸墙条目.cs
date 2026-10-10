@@ -1,0 +1,53 @@
+using Avalonia.Media.Imaging;
+using CommunityToolkit.Mvvm.ComponentModel;
+using _壁纸引擎工具箱.数据结构;
+
+namespace _壁纸引擎工具箱.界面;
+
+/// <summary>
+/// 壁纸墙里的一张卡片：壁纸数据 + 勾选 / 选中状态 + 缩略图
+/// <para>缩略图由《缩略图加载器》按需解码（卡片进入视口才请求），未就绪时为 null（界面显示占位块）</para>
+/// </summary>
+internal sealed partial class 壁纸墙条目 : ObservableObject
+{
+    /// <summary>
+    /// 构造：绑定壁纸数据与它在《取视图》结果里的下标
+    /// </summary>
+    /// <param name="数据">壁纸数据</param>
+    /// <param name="下标">在视图结果里的下标（Shift / Ctrl 右键范围勾选用）</param>
+    public 壁纸墙条目(壁纸 数据, int 下标)
+    {
+        this.数据 = 数据;
+        this.下标 = 下标;
+    }
+
+    /// <summary>壁纸数据</summary>
+    public 壁纸 数据 { get; }
+
+    /// <summary>在视图结果里的下标</summary>
+    public int 下标 { get; }
+
+    /// <summary>卡片文本（名称为空时退化为标识）</summary>
+    public string 名称 => string.IsNullOrWhiteSpace(数据.名称) ? 数据.标识 : 数据.名称;
+
+    /// <summary>目录大小文本（详情面板用）</summary>
+    public string 大小文本 => 数据.获取大小文本();
+
+    /// <summary>分级词条键（详情面板用）</summary>
+    public string 分级词条键 => 年龄分级常量.转换为词条键(数据.年龄分级);
+
+    /// <summary>类型文本（缺失时显示占位符）</summary>
+    public string 类型文本 => string.IsNullOrWhiteSpace(数据.类型) ? "—" : 数据.类型;
+
+    /// <summary>是否勾选（批量操作的对象；右键切换）</summary>
+    [ObservableProperty]
+    private bool _是否勾选;
+
+    /// <summary>是否选中（详情面板显示的对象；左键切换，全局唯一）</summary>
+    [ObservableProperty]
+    private bool _是否选中;
+
+    /// <summary>缩略图（解码完回填；null = 未就绪或没有预览图）</summary>
+    [ObservableProperty]
+    private Bitmap? _缩略图;
+}

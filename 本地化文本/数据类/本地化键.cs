@@ -227,6 +227,36 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 设置_长路径已复制 = "工具箱:设置_长路径已复制";
         /// <summary>「工具箱:设置_长路径复制失败」= 复制失败，请手动选中命令文本复制</summary>
         public const string 设置_长路径复制失败 = "工具箱:设置_长路径复制失败";
+        /// <summary>「工具箱:壁纸墙_全选」= 全选</summary>
+        public const string 壁纸墙_全选 = "工具箱:壁纸墙_全选";
+        /// <summary>「工具箱:壁纸墙_重新读取」= 重新读取</summary>
+        public const string 壁纸墙_重新读取 = "工具箱:壁纸墙_重新读取";
+        /// <summary>「工具箱:壁纸墙_排序」= 排序</summary>
+        public const string 壁纸墙_排序 = "工具箱:壁纸墙_排序";
+        /// <summary>「工具箱:壁纸墙_合计」= 合计：{0}</summary>
+        public const string 壁纸墙_合计 = "工具箱:壁纸墙_合计";
+        /// <summary>「工具箱:壁纸墙_已选」= 已选 {0} 个</summary>
+        public const string 壁纸墙_已选 = "工具箱:壁纸墙_已选";
+        /// <summary>「工具箱:壁纸墙_加载中」= 正在读取…</summary>
+        public const string 壁纸墙_加载中 = "工具箱:壁纸墙_加载中";
+        /// <summary>「工具箱:壁纸墙_加载失败」= 读取失败，请查看日志。</summary>
+        public const string 壁纸墙_加载失败 = "工具箱:壁纸墙_加载失败";
+        /// <summary>「工具箱:壁纸墙_未配置」= 还没有配置这个目录。</summary>
+        public const string 壁纸墙_未配置 = "工具箱:壁纸墙_未配置";
+        /// <summary>「工具箱:壁纸墙_空目录」= 这个目录里还没有壁纸。</summary>
+        public const string 壁纸墙_空目录 = "工具箱:壁纸墙_空目录";
+        /// <summary>「工具箱:壁纸墙_去设置」= 去设置</summary>
+        public const string 壁纸墙_去设置 = "工具箱:壁纸墙_去设置";
+        /// <summary>「工具箱:壁纸墙_详情_未选择」= 未选择壁纸</summary>
+        public const string 壁纸墙_详情_未选择 = "工具箱:壁纸墙_详情_未选择";
+        /// <summary>「工具箱:壁纸墙_详情_类型」= 壁纸类型：{0}</summary>
+        public const string 壁纸墙_详情_类型 = "工具箱:壁纸墙_详情_类型";
+        /// <summary>「工具箱:壁纸墙_目录不存在标题」= 打开目录失败</summary>
+        public const string 壁纸墙_目录不存在标题 = "工具箱:壁纸墙_目录不存在标题";
+        /// <summary>「工具箱:壁纸墙_目录不存在内容」= 目录不存在或已被移动：{0}</summary>
+        public const string 壁纸墙_目录不存在内容 = "工具箱:壁纸墙_目录不存在内容";
+        /// <summary>「工具箱:壁纸墙_提示」= 左键选择，右键勾选，Shift+右键范围勾选，Ctrl+右键范围取消，双击打开目录。</summary>
+        public const string 壁纸墙_提示 = "工具箱:壁纸墙_提示";
     }
 
     /// <summary>字典「框架」的词条键：成员值即完整键「框架:文本标识」</summary>

@@ -1,0 +1,213 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱.界面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    xmlns:扩展="using:_壁纸引擎工具箱.扩展.界面"
+    xmlns:u="https://irihi.tech/ursa"
+    mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="560"
+    x:Class="_壁纸引擎工具箱.界面.壁纸墙"
+    x:DataType="local:壁纸墙视图模型"
+    x:CompileBindings="True"
+    >
+    <UserControl.Styles>
+        <!-- 卡片：轻量自绘（不用《图文按钮》——它的模板会无条件挂 GifImage，虚拟化墙体反复挂载会触发上游动图解码异常洪水） -->
+        <Style Selector="Button.壁纸卡片">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="6" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.壁纸卡片 /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="CornerRadius" Value="8" />
+        </Style>
+        <Style Selector="Button.壁纸卡片:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SemiColorFill1}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid ColumnDefinitions="*,240" ColumnSpacing="12" Margin="20,5">
+        <Grid Grid.Column="0" RowDefinitions="Auto,*" RowSpacing="8">
+
+            <!-- 工具条：分级三开关 / 排序 / 全选 / 重新读取 + 进度与计数 -->
+            <Border
+                Grid.Row="0"
+                Padding="12,10"
+                Background="{DynamicResource SemiColorFill0}"
+                CornerRadius="8">
+                <StackPanel Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="16">
+                        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                            <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_大众级}}" IsChecked="{Binding 含大众级}" />
+                            <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_限制级}}" IsChecked="{Binding 含限制级}" />
+                            <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_成人级}}" IsChecked="{Binding 含成人级}" />
+                        </StackPanel>
+                        <Border Width="1" Margin="0,4" Background="{DynamicResource SemiColorBorder}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <TextBlock VerticalAlignment="Center" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_排序}}" />
+                            <扩展:选项下拉框
+                                MinWidth="128"
+                                ItemsSource="{Binding 排序选项}"
+                                选中值="{Binding 选中排序}" />
+                        </StackPanel>
+                        <Button Command="{Binding 全选Command}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_全选}}" />
+                        <Button Command="{Binding 重新读取_异步Command}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_重新读取}}" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="16">
+                        <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 合计文本^}" />
+                        <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 已选文本^}" />
+                        <ProgressBar
+                            Width="140" Height="6"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding 若加载中}"
+                            Minimum="0" Maximum="100"
+                            Value="{Binding 进度值}" />
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding 若加载中}"
+                            Opacity="0.75"
+                            Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_加载中}}" />
+                    </StackPanel>
+
+                    <TextBlock
+                        FontSize="12"
+                        Opacity="0.6"
+                        TextWrapping="Wrap"
+                        Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_提示}}" />
+                </StackPanel>
+            </Border>
+
+            <!-- 卡片墙（虚拟化换行网格）/ 空态 -->
+            <Border
+                Grid.Row="1"
+                Background="{DynamicResource SemiColorFill0}"
+                BorderBrush="{DynamicResource SemiColorBorder}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <Panel>
+                    <ScrollViewer Padding="6" IsVisible="{Binding 若显示墙}" SizeChanged="当墙尺寸变化">
+                        <ItemsControl ItemsSource="{Binding 条目集}" VerticalAlignment="Top">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <u:VirtualizingUniformGrid
+                                        Columns="{Binding 列数}"
+                                        ItemWidth="176"
+                                        ItemHeight="134"
+                                        UniformItemHeight="True"
+                                        CacheLength="0.5" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="local:壁纸墙条目">
+                                    <Grid Margin="6" AttachedToVisualTree="当卡片进入视口">
+                                        <Button
+                                            Classes="壁纸卡片"
+                                            VerticalAlignment="Top"
+                                            PointerPressed="当卡片按下">
+                                            <Grid RowDefinitions="Auto,Auto" RowSpacing="6">
+                                                <Border
+                                                    Width="150" Height="86"
+                                                    CornerRadius="6"
+                                                    ClipToBounds="True"
+                                                    Background="{DynamicResource SemiColorFill1}">
+                                                    <Image Source="{Binding 缩略图}" Stretch="UniformToFill" />
+                                                </Border>
+                                                <TextBlock
+                                                    Grid.Row="1"
+                                                    Width="150"
+                                                    FontSize="12"
+                                                    TextAlignment="Center"
+                                                    TextTrimming="CharacterEllipsis"
+                                                    Text="{Binding 名称}" />
+                                            </Grid>
+                                        </Button>
+                                        <!-- 详情选中：主色描边（左键选中项；比卡片略外扩，与勾选黄框可同时可见） -->
+                                        <Border
+                                            Margin="-3"
+                                            BorderThickness="2"
+                                            CornerRadius="8"
+                                            IsHitTestVisible="False"
+                                            BorderBrush="{DynamicResource SemiColorPrimary}"
+                                            IsVisible="{Binding 是否选中}" />
+                                        <!-- 勾选角标：黄底黑勾（照旧版） -->
+                                        <Border
+                                            Width="20" Height="20"
+                                            Margin="0,-5,-5,0"
+                                            CornerRadius="10"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Top"
+                                            IsHitTestVisible="False"
+                                            Background="{DynamicResource SemiColorWarning}"
+                                            IsVisible="{Binding 是否勾选}">
+                                            <TextBlock
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                FontSize="12"
+                                                Foreground="Black"
+                                                Text="✔" />
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <StackPanel
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="12"
+                        IsVisible="{Binding 若显示空态}">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            MaxWidth="420"
+                            Opacity="0.75"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap"
+                            Text="{Binding 空态文本^}" />
+                        <Button
+                            HorizontalAlignment="Center"
+                            Command="{Binding 去设置Command}"
+                            Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_去设置}}"
+                            IsVisible="{Binding 若空态需去设置}" />
+                    </StackPanel>
+                </Panel>
+            </Border>
+        </Grid>
+
+        <!-- 详情面板 -->
+        <Border
+            Grid.Column="1"
+            Padding="12"
+            Background="{DynamicResource SemiColorFill0}"
+            BorderBrush="{DynamicResource SemiColorBorder}"
+            BorderThickness="1"
+            CornerRadius="8">
+            <StackPanel Spacing="10">
+                <TextBlock
+                    Opacity="0.75"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_详情_未选择}}"
+                    TextWrapping="Wrap"
+                    IsVisible="{Binding !若已选详情}" />
+
+                <StackPanel Spacing="8" IsVisible="{Binding 若已选详情}">
+                    <Border
+                        Width="196" Height="110"
+                        HorizontalAlignment="Left"
+                        Background="{DynamicResource SemiColorFill1}"
+                        ClipToBounds="True"
+                        CornerRadius="6">
+                        <Image Source="{Binding 详情缩略图}" Stretch="UniformToFill" />
+                    </Border>
+                    <TextBlock FontWeight="SemiBold" Text="{Binding 当前详情条目.名称}" TextWrapping="Wrap" />
+                    <TextBlock Opacity="0.75" Text="{Binding 当前详情条目.大小文本}" />
+                    <TextBlock Opacity="0.75" Text="{Binding 详情分级文本^}" />
+                    <TextBlock Opacity="0.75" Text="{Binding 详情类型文本^}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -110,3 +110,18 @@
 工具箱:设置_长路径已开启,已开启系统长路径支持（LongPathsEnabled = 1）,Windows long path support is enabled (LongPathsEnabled = 1),長いパスのサポートは有効です（LongPathsEnabled = 1）,
 工具箱:设置_长路径已复制,开启命令已复制到剪贴板,The command is on your clipboard,コマンドをクリップボードにコピーしました,
 工具箱:设置_长路径复制失败,复制失败，请手动选中命令文本复制,Could not copy — select the command text manually,コピーできませんでした。コマンドを手動で選択してコピーしてください,
+工具箱:壁纸墙_全选,全选,Select all,すべて選択,壁纸墙·工具条
+工具箱:壁纸墙_重新读取,重新读取,Reload,再読み込み,
+工具箱:壁纸墙_排序,排序,Sort,並べ替え,
+工具箱:壁纸墙_合计,合计：{0},Total: {0},合計：{0},
+工具箱:壁纸墙_已选,已选 {0} 个,{0} selected,選択中 {0},
+工具箱:壁纸墙_加载中,正在读取…,Loading…,読み込み中…,
+工具箱:壁纸墙_加载失败,读取失败，请查看日志。,Loading failed - see the log.,読み込みに失敗しました。ログをご確認ください。,
+工具箱:壁纸墙_未配置,还没有配置这个目录。,This folder is not configured yet.,このフォルダーはまだ設定されていません。,
+工具箱:壁纸墙_空目录,这个目录里还没有壁纸。,No wallpapers in this folder yet.,このフォルダーにはまだ壁紙がありません。,
+工具箱:壁纸墙_去设置,去设置,Open settings,設定を開く,
+工具箱:壁纸墙_详情_未选择,未选择壁纸,No wallpaper selected,壁紙が選択されていません,
+工具箱:壁纸墙_详情_类型,壁纸类型：{0},Type: {0},種類：{0},
+工具箱:壁纸墙_目录不存在标题,打开目录失败,Cannot open the folder,フォルダーを開けません,
+工具箱:壁纸墙_目录不存在内容,目录不存在或已被移动：{0},The folder does not exist or has been moved: {0},フォルダーが存在しないか、移動されています：{0},
+工具箱:壁纸墙_提示,左键选择，右键勾选，Shift+右键范围勾选，Ctrl+右键范围取消，双击打开目录。,"Left-click selects, right-click checks, Shift+right-click checks a range, Ctrl+right-click unchecks a range, double-click opens the folder.",左クリックで選択、右クリックでチェック、Shift＋右クリックで範囲チェック、Ctrl＋右クリックで範囲解除、ダブルクリックでフォルダーを開きます。,旧版 Tips 原文照搬

@@ -84,4 +84,5 @@
 8. **Avalonia 12 拖放 API 与旧版不同**：`DragEventArgs.Data` / `IDataObject` 已换成 `DataTransfer`（`IDataTransfer`）；取拖入文件用 `事件参数.DataTransfer.TryGetFiles()`（`Avalonia.Input` 的扩展方法，返回 `IStorageItem[]`），再用 `Avalonia.Platform.Storage` 的 `TryGetLocalPath()` 取本地路径；挂事件用 `DragDrop.SetAllowDrop(控件, true)` + `DragDrop.AddDropHandler(控件, 处理器)`（`DragDrop` 的**静态方法**，不是扩展方法）
 9. **程序化写文件时小心反斜杠被吃掉**：用模板字符串往源码里写 Windows 路径，单个 `\` 会被当转义吃掉（曾把 `@"Software\Valve\Steam"` 写成 `@"SoftwareValveSteam"`，注册表读取静默失败、自动识别直接返回"未找到"）。写完立刻回读源码确认转义
 10. **截图验证要先切页签**：`TabControl` 未选中的页签不参与渲染，验证第二个面板时临时加 `SelectedIndex="1"`，看完连同临时截图代码一起 `git checkout` 还原
-11. **程序化改表格时小心转义**：往 `本地化文本/表格/*.csv` 批量追加行时，换行若写成**字面**的 `\n`（两个字符）会把多行并成一行，导表报「第 N 行有 29 列，表头为 5 列」；写**真换行**、改完跑一次 `dotnet build` 让导表校验兜住（本轮 2-7 就踩过一次，见提交 aec23c4 前后）
+11. **框架《图文按钮》的模板无条件挂 GifImage**：虚拟化墙体反复挂载/回收卡片会反复触发 Avalonia.Labs.Gif 的上游解码异常洪水（框架《动图日志降噪》会汇总成 WARN，日志不再干净）——壁纸墙因此改为轻量自绘卡片（见《开发文档/页面/壁纸墙组件》）；要用《图文按钮》请放在常驻卡片上，别放虚拟化列表里
+12. **程序化改表格时小心转义**：往 `本地化文本/表格/*.csv` 批量追加行时，换行若写成**字面**的 `\n`（两个字符）会把多行并成一行，导表报「第 N 行有 29 列，表头为 5 列」；写**真换行**、改完跑一次 `dotnet build` 让导表校验兜住（本轮 2-7 就踩过一次，见提交 aec23c4 前后）

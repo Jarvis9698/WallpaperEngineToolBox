@@ -1,0 +1,460 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using Avalonia.Media.Imaging;
+using Avalonia.Threading;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using NLog;
+using _壁纸引擎工具箱.核心;
+using _壁纸引擎工具箱.核心.本地化系统;
+using _壁纸引擎工具箱.核心.界面;
+using _壁纸引擎工具箱.扩展.界面;
+using _壁纸引擎工具箱.本地化文本;
+using _壁纸引擎工具箱.数据结构;
+
+namespace _壁纸引擎工具箱.界面;
+
+/// <summary>
+/// 壁纸墙视图模型：一个仓库的壁纸墙（工具条 + 卡片墙 + 详情面板），三个管理页共用
+/// <para>数据来自《壁纸管理器》对应仓库的《壁纸加载器》；筛选与排序走《壁纸取用条件》（纯函数，不碰界面）</para>
+/// <para>交互照旧版：左键选择、右键勾选、Shift+右键范围勾选、Ctrl+右键范围取消、双击打开目录；
+/// 「全选」按「已选数 == 总数」翻转；筛选 / 排序 / 重新读取后清空勾选</para>
+/// <para>缩略图按需解码：卡片进入视口才请求，进入页面时预热首屏（见《功能/缩略图加载器》）</para>
+/// </summary>
+internal sealed partial class 壁纸墙视图模型 : ObservableObject
+{
+    private static readonly Logger 日志 = LogManager.GetCurrentClassLogger();
+
+    /// <summary>进入页面时预热的张数（首屏）</summary>
+    private const int 首屏预热张数 = 24;
+
+    /// <summary>卡片进入视口后顺带预热的相邻张数（近似「视口上下各一屏」）</summary>
+    private const int 相邻预热张数 = 12;
+
+    /// <summary>详情面板的预览图目标宽</summary>
+    private const int 详情目标宽 = 180;
+
+    private readonly 壁纸加载器 _加载器;
+    private readonly 可观察文本 _合计文本;
+    private readonly 可观察文本 _已选文本;
+    private readonly 可观察文本 _空态文本;
+    private readonly 可观察文本 _详情类型文本;
+    private readonly 可观察文本 _详情分级文本;
+
+    private int _上次勾选下标 = -1;
+    private CancellationTokenSource? _本页取消;
+
+    /// <summary>
+    /// 构造：绑定仓库（加载器由《壁纸管理器》提供）
+    /// </summary>
+    /// <param name="仓库">本墙对应的仓库</param>
+    public 壁纸墙视图模型(枚举_壁纸仓库 仓库)
+    {
+        this.仓库 = 仓库;
+        _加载器 = 壁纸管理器.实例.取加载器(仓库);
+
+        _合计文本 = new 可观察文本(() => 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_合计, 条目集.Count));
+        _已选文本 = new 可观察文本(() => 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_已选, 已选数));
+        _空态文本 = new 可观察文本(取空态文本);
+        _详情类型文本 = new 可观察文本(() => 当前详情条目 is null ? "" : 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_详情_类型, 当前详情条目.类型文本));
+        _详情分级文本 = new 可观察文本(() => 当前详情条目 is null ? "" : 本地化管理器.获取本地化文本(当前详情条目.分级词条键));
+
+        壁纸管理器.实例.当仓库内容变化.订阅(当仓库内容变化);
+        _加载器.当状态变化.订阅(当加载状态变化);
+        _加载器.当进度变化.订阅(当进度变化);
+    }
+
+    /// <summary>本墙对应的仓库</summary>
+    public 枚举_壁纸仓库 仓库 { get; }
+
+    /// <summary>卡片集（内容 = 过滤 + 排序后的视图结果）</summary>
+    public ObservableCollection<壁纸墙条目> 条目集 { get; } = new();
+
+    /// <summary>排序选项（框架《可选项》，标题随语言刷新）</summary>
+    public IReadOnlyList<可选项<枚举_排序类型>> 排序选项 { get; } = 枚举选项.构建<枚举_排序类型>(排序常量.转换为词条键);
+
+    /// <summary>合计文本（控件标题随语言刷新）</summary>
+    public IObservable<string?> 合计文本 => _合计文本;
+
+    /// <summary>已选文本</summary>
+    public IObservable<string?> 已选文本 => _已选文本;
+
+    /// <summary>空态文本（未配置目录 / 空目录 / 加载失败）</summary>
+    public IObservable<string?> 空态文本 => _空态文本;
+
+    /// <summary>详情面板：壁纸类型行</summary>
+    public IObservable<string?> 详情类型文本 => _详情类型文本;
+
+    /// <summary>详情面板：分级行</summary>
+    public IObservable<string?> 详情分级文本 => _详情分级文本;
+
+    /// <summary>分级开关：含大众级</summary>
+    [ObservableProperty]
+    private bool _含大众级 = true;
+
+    /// <summary>分级开关：含 13+</summary>
+    [ObservableProperty]
+    private bool _含限制级 = true;
+
+    /// <summary>分级开关：含 18+</summary>
+    [ObservableProperty]
+    private bool _含成人级 = true;
+
+    /// <summary>卡片墙的列数（由视图按可用宽度算好写回；Ursa 的虚拟化网格要求固定列数且必须为正）</summary>
+    [ObservableProperty]
+    private int _列数 = 4;
+
+    /// <summary>当前排序类型</summary>
+    [ObservableProperty]
+    private 枚举_排序类型 _选中排序 = 枚举_排序类型.无排序;
+
+    /// <summary>当前详情条目（详情面板显示的对象）</summary>
+    [ObservableProperty]
+    private 壁纸墙条目? _当前详情条目;
+
+    /// <summary>详情面板的预览图</summary>
+    [ObservableProperty]
+    private Bitmap? _详情缩略图;
+
+    /// <summary>加载进度（0~100，来自加载器的进度事件）</summary>
+    [ObservableProperty]
+    private double _进度值;
+
+    /// <summary>是否正在读取</summary>
+    [ObservableProperty]
+    private bool _若加载中;
+
+    /// <summary>是否显示卡片墙</summary>
+    [ObservableProperty]
+    private bool _若显示墙;
+
+    /// <summary>是否显示空态</summary>
+    [ObservableProperty]
+    private bool _若显示空态;
+
+    /// <summary>空态里是否给「去设置」入口（目录没配或不存在时给）</summary>
+    [ObservableProperty]
+    private bool _若空态需去设置;
+
+    /// <summary>是否已选中某个壁纸（详情面板切换用）</summary>
+    public bool 若已选详情 => 当前详情条目 is not null;
+
+    /// <summary>已勾选数量</summary>
+    public int 已选数 => 条目集.Count(条目 => 条目.是否勾选);
+
+    /// <summary>
+    /// 进入页面：确保加载器已读（幂等）→ 重建列表 → 预热首屏
+    /// <para>由壁纸墙视图的 Loaded 调用；离开页面时调 <see cref="离开页面"/> 停掉预热</para>
+    /// </summary>
+    public async Task 进入页面_异步()
+    {
+        _本页取消?.Cancel();
+        _本页取消?.Dispose();
+        _本页取消 = new CancellationTokenSource();
+
+        刷新状态();
+        await _加载器.加载_异步(_本页取消.Token);
+        重建条目();
+        _ = 预热首屏_异步(_本页取消.Token);
+    }
+
+    /// <summary>离开页面：停掉仍在跑的预热与预览图请求</summary>
+    public void 离开页面()
+    {
+        _本页取消?.Cancel();
+    }
+
+    /// <summary>重新读取（取消当前读取 → 清空 → 重读），完成后重建列表并预热首屏</summary>
+    [RelayCommand]
+    private async Task 重新读取_异步()
+    {
+        CancellationToken 令牌 = _本页取消?.Token ?? default;
+
+        刷新状态();
+        await _加载器.重新加载_异步(令牌);
+        重建条目();
+        _ = 预热首屏_异步(令牌);
+    }
+
+    /// <summary>全选 / 取消全选：按「已选数 == 总数」翻转（照旧版）</summary>
+    [RelayCommand]
+    private void 全选()
+    {
+        bool 目标 = 已选数 < 条目集.Count;
+
+        foreach (壁纸墙条目 条目 in 条目集)
+            条目.是否勾选 = 目标;
+
+        _上次勾选下标 = -1;
+        刷新计数();
+    }
+
+    /// <summary>空态里的「去设置」入口（请求外壳切到设置页）</summary>
+    [RelayCommand]
+    private static void 去设置() => 界面导航.请求打开设置();
+
+    /// <summary>左键：选中该项并在详情面板显示它</summary>
+    /// <param name="条目">被点中的卡片</param>
+    public void 单击卡片(壁纸墙条目 条目)
+    {
+        if (ReferenceEquals(当前详情条目, 条目))
+            return;
+
+        if (当前详情条目 is not null)
+            当前详情条目.是否选中 = false;
+
+        当前详情条目 = 条目;
+        条目.是否选中 = true;
+        _ = 加载详情图_异步(条目);
+    }
+
+    /// <summary>
+    /// 右键：勾选 / 取消（照旧版）——Shift 从上次下标范围勾选、Ctrl 范围取消，其余为单项反转
+    /// </summary>
+    /// <param name="条目">被右键的卡片</param>
+    /// <param name="含Shift">是否按住 Shift</param>
+    /// <param name="含Ctrl">是否按住 Ctrl</param>
+    public void 右键卡片(壁纸墙条目 条目, bool 含Shift, bool 含Ctrl)
+    {
+        if (含Shift && _上次勾选下标 >= 0)
+        {
+            范围勾选(_上次勾选下标, 条目.下标, true);
+        }
+        else if (含Ctrl && _上次勾选下标 >= 0)
+        {
+            范围勾选(_上次勾选下标, 条目.下标, false);
+        }
+        else
+        {
+            条目.是否勾选 = !条目.是否勾选;
+            _上次勾选下标 = 条目.下标;
+        }
+
+        刷新计数();
+    }
+
+    /// <summary>双击：在资源管理器里打开该壁纸目录（目录不存在时给可操作提示）</summary>
+    /// <param name="条目">目标卡片</param>
+    public void 打开目录(壁纸墙条目 条目)
+    {
+        string 目录 = 条目.数据.目录路径;
+
+        try
+        {
+            if (!Directory.Exists(目录))
+            {
+                窗口通知.警告_高亮(
+                    本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_目录不存在标题),
+                    本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_目录不存在内容, 目录));
+                return;
+            }
+
+            Process.Start(new ProcessStartInfo { FileName = 目录, UseShellExecute = true });
+        }
+        catch (Exception 异常)
+        {
+            日志.警告($"打开壁纸目录失败（已忽略）。目录<{目录}>，异常信息如下:\n{异常.Message}");
+        }
+    }
+
+    /// <summary>卡片进入视口：请求它的缩略图，并顺带预热相邻的若干张</summary>
+    /// <param name="条目">进入视口的卡片</param>
+    public void 卡片进入视口(壁纸墙条目 条目)
+    {
+        _ = 取缩略图_异步(条目);
+        _ = 预热相邻_异步(条目.下标);
+    }
+
+    private void 范围勾选(int 起点, int 终点, bool 勾选)
+    {
+        int 起始 = Math.Max(0, Math.Min(起点, 终点));
+        int 结束 = Math.Min(条目集.Count - 1, Math.Max(起点, 终点));
+
+        for (int 下标 = 起始; 下标 <= 结束; 下标++)
+            条目集[下标].是否勾选 = 勾选;
+    }
+
+    private async Task 取缩略图_异步(壁纸墙条目 条目)
+    {
+        if (条目.缩略图 is not null)
+            return;
+
+        try
+        {
+            Bitmap? 图 = await 缩略图加载器.实例.取缩略图_异步(条目.数据, 令牌: _本页取消?.Token ?? default);
+            if (图 is not null)
+                条目.缩略图 = 图;
+        }
+        catch (OperationCanceledException)
+        {
+            // 页面已切走，忽略
+        }
+        catch (Exception 异常)
+        {
+            日志.调试($"取缩略图失败（已忽略）。壁纸<{条目.数据.标识}>，异常信息如下:\n{异常.Message}");
+        }
+    }
+
+    private async Task 加载详情图_异步(壁纸墙条目 条目)
+    {
+        try
+        {
+            详情缩略图 = null;
+            Bitmap? 图 = await 缩略图加载器.实例.取缩略图_异步(条目.数据, 详情目标宽, _本页取消?.Token ?? default);
+
+            if (ReferenceEquals(当前详情条目, 条目))
+                详情缩略图 = 图;
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception 异常)
+        {
+            日志.调试($"取详情预览图失败（已忽略）。壁纸<{条目.数据.标识}>，异常信息如下:\n{异常.Message}");
+        }
+    }
+
+    private Task 预热首屏_异步(CancellationToken 令牌)
+    {
+        return 预热_异步(条目集.Take(首屏预热张数), 令牌);
+    }
+
+    private Task 预热相邻_异步(int 下标)
+    {
+        return 预热_异步(条目集.Skip(下标 + 1).Take(相邻预热张数), _本页取消?.Token ?? default);
+    }
+
+    private static Task 预热_异步(IEnumerable<壁纸墙条目> 目标, CancellationToken 令牌)
+    {
+        List<壁纸> 列表 = 目标.Select(条目 => 条目.数据).ToList();
+        return 列表.Count == 0 ? Task.CompletedTask : 缩略图加载器.实例.预热_异步(列表, 令牌: 令牌);
+    }
+
+    /// <summary>按当前开关与排序重建卡片集（勾选与范围锚点清空；详情尽可能保留）</summary>
+    private void 重建条目()
+    {
+        IReadOnlyList<壁纸> 视图 = _加载器.取视图(new 壁纸取用条件(含大众级, 含限制级, 含成人级, 选中排序));
+        string 详情标识 = 当前详情条目?.数据.标识 ?? "";
+
+        if (当前详情条目 is not null)
+            当前详情条目.是否选中 = false;
+
+        当前详情条目 = null;
+        详情缩略图 = null;
+        条目集.Clear();
+
+        int 下标 = 0;
+        foreach (壁纸 数据 in 视图)
+        {
+            壁纸墙条目 条目 = new(数据, 下标++);
+
+            if (详情标识.Length > 0 && 数据.标识 == 详情标识)
+            {
+                条目.是否选中 = true;
+                当前详情条目 = 条目;
+            }
+
+            条目集.Add(条目);
+        }
+
+        _上次勾选下标 = -1;
+        刷新计数();
+        刷新状态();
+
+        if (当前详情条目 is not null)
+            _ = 加载详情图_异步(当前详情条目);
+    }
+
+    private void 刷新计数()
+    {
+        OnPropertyChanged(nameof(已选数));
+        _已选文本.刷新();
+        _合计文本.刷新();
+    }
+
+    private void 刷新状态()
+    {
+        bool 若目录可用 = 目录可用();
+
+        若加载中 = _加载器.状态 == 枚举_加载状态.加载中;
+        若显示墙 = 条目集.Count > 0;
+        若显示空态 = !若加载中 && 条目集.Count == 0;
+        若空态需去设置 = 若显示空态 && !若目录可用 && _加载器.状态 != 枚举_加载状态.加载中;
+
+        _空态文本.刷新();
+        _合计文本.刷新();
+        _已选文本.刷新();
+    }
+
+    private bool 目录可用()
+    {
+        return !string.IsNullOrWhiteSpace(_加载器.目录) && Directory.Exists(_加载器.目录);
+    }
+
+    private string 取空态文本()
+    {
+        if (_加载器.状态 == 枚举_加载状态.失败)
+            return 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_加载失败);
+
+        return 目录可用()
+            ? 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_空目录)
+            : 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_未配置);
+    }
+
+    partial void On含大众级Changed(bool value) => 重建条目();
+
+    partial void On含限制级Changed(bool value) => 重建条目();
+
+    partial void On含成人级Changed(bool value) => 重建条目();
+
+    partial void On选中排序Changed(枚举_排序类型 value) => 重建条目();
+
+    partial void On当前详情条目Changed(壁纸墙条目? value)
+    {
+        OnPropertyChanged(nameof(若已选详情));
+        _详情类型文本.刷新();
+        _详情分级文本.刷新();
+    }
+
+    private void 当仓库内容变化(枚举_壁纸仓库 变化仓库)
+    {
+        if (变化仓库 != 仓库)
+            return;
+
+        切回界面线程(重建条目);
+    }
+
+    private void 当加载状态变化(枚举_加载状态 状态)
+    {
+        切回界面线程(() =>
+        {
+            if (状态 == 枚举_加载状态.已加载)
+                重建条目();
+            else
+                刷新状态();
+        });
+    }
+
+    private void 当进度变化((int 已完成, int 总数) 进度)
+    {
+        切回界面线程(() =>
+        {
+            进度值 = 进度.总数 <= 0 ? 0 : 进度.已完成 * 100.0 / 进度.总数;
+            若加载中 = _加载器.状态 == 枚举_加载状态.加载中;
+        });
+    }
+
+    private static void 切回界面线程(Action 动作)
+    {
+        if (Dispatcher.UIThread.CheckAccess())
+            动作();
+        else
+            Dispatcher.UIThread.Post(动作);
+    }
+}
