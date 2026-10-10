@@ -342,6 +342,10 @@ internal sealed partial class 设置视图模型 : ObservableObject
         OnPropertyChanged(路径属性名);
         OnPropertyChanged(缺失属性名);
 
+        // 让《壁纸管理器》按新路径重挂该仓库：目录真的变了才取消旧任务并清空数据，
+        // 改动前已加载过的仓库会被重新加载，未加载过的维持懒加载
+        壁纸管理器.实例.同步路径();
+
         _ = 保存_异步();
     }
 
