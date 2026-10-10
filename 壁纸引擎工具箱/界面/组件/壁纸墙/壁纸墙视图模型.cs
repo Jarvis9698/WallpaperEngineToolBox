@@ -229,7 +229,10 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         bool 目标 = 已选数 < 条目集.Count;
 
         foreach (壁纸墙条目 条目 in 条目集)
+        {
             条目.是否勾选 = 目标;
+            条目.同步选择视觉();
+        }
 
         _上次勾选下标 = -1;
         刷新计数();
@@ -238,16 +241,6 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     /// <summary>空态里的「去设置」入口（请求外壳切到设置页）</summary>
     [RelayCommand]
     private static void 去设置() => 界面导航.请求打开设置();
-
-    /// <summary>
-    /// 卡片的勾选状态被外部改掉后（《图文按钮》选择模式的点击、或容器托管）：同步已选计数与范围锚点
-    /// </summary>
-    /// <param name="条目">发生变化的卡片</param>
-    public void 卡片勾选已变化(壁纸墙条目 条目)
-    {
-        _上次勾选下标 = 条目.下标;
-        刷新计数();
-    }
 
     /// <summary>左键：选中该项并在详情面板显示它</summary>
     /// <param name="条目">被点中的卡片</param>
@@ -286,6 +279,9 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
             _上次勾选下标 = 条目.下标;
         }
 
+        foreach (壁纸墙条目 项 in 条目集)
+            项.同步选择视觉();
+
         刷新计数();
     }
 
@@ -306,6 +302,7 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
             }
 
             Process.Start(new ProcessStartInfo { FileName = 目录, UseShellExecute = true });
+            日志.记录($"已请求打开壁纸目录：<{目录}>");
         }
         catch (Exception 异常)
         {

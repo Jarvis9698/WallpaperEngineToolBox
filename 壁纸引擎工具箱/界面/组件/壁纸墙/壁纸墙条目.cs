@@ -43,6 +43,20 @@ internal sealed partial class 壁纸墙条目 : ObservableObject
     [ObservableProperty]
     private bool _是否勾选;
 
+    /// <summary>
+    /// 给《图文按钮》选择模式用的**影子**选中态：由《是否勾选》同步而来
+    /// <para>为什么分开：选择模式会在点击时自己翻这个值——左键只该查看，不能真勾上；
+    /// 把它单独放一份，翻错了只要重新同步一次就恢复，不会污染真实勾选</para>
+    /// </summary>
+    [ObservableProperty]
+    private bool _框架是否选中;
+
+    /// <summary>把《是否勾选》同步到卡片的选择视觉（勾选状态任何变化后都要调一次）</summary>
+    public void 同步选择视觉()
+    {
+        框架是否选中 = 是否勾选;
+    }
+
     /// <summary>是否选中（详情面板显示的对象；左键切换，全局唯一）</summary>
     [ObservableProperty]
     private bool _是否选中;

@@ -93,7 +93,7 @@
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="local:壁纸墙条目">
-                                    <Grid Margin="3" AttachedToVisualTree="当卡片进入视口">
+                                    <Grid Margin="3" AttachedToVisualTree="当卡片进入视口" DetachedFromVisualTree="当卡片离开视口">
                                         <!-- 用框架《图文按钮》的选择模式：主色描边 + 浅底 + 右下角勾选角标（角标底色可换）；文本超宽由它自己省略号 -->
                                         <扩展:图文按钮
                                             图片="{Binding 缩略图}"
@@ -103,18 +103,18 @@
                                             图片宽度="152"
                                             图片高度="114"
                                             启用选择="True"
-                                            是否选中="{Binding 是否勾选, Mode=TwoWay}"
+                                            是否选中="{Binding 框架是否选中, Mode=TwoWay}"
+                                            选中效果="仅背景"
                                             VerticalAlignment="Top"
                                             ToolTip.Tip="{Binding 名称}"
-                                            Click="当卡片单击"
-                                            PointerPressed="当卡片按下" />
-                                        <!-- 详情选中：绿色外扩框（与勾选的主色描边区分开；左键选中的那张） -->
+                                            Click="当卡片单击" />
+                                        <!-- 详情选中：绿色半透明底（不用边框；与勾选的主色底区分开） -->
                                         <Border
-                                            Margin="-3"
-                                            BorderThickness="2"
-                                            CornerRadius="10"
+                                            Margin="0"
+                                            CornerRadius="8"
                                             IsHitTestVisible="False"
-                                            BorderBrush="{DynamicResource SemiColorSuccess}"
+                                            Background="{DynamicResource SemiColorSuccess}"
+                                            Opacity="0.18"
                                             IsVisible="{Binding 是否选中}" />
                                     </Grid>
                                 </DataTemplate>
