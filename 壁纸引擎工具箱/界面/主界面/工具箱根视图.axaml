@@ -161,14 +161,8 @@
                     </u:NavMenu.IconTemplate>
             </u:NavMenu>
         </Border>
-        <ContentControl
-            Grid.Column="1"
-            Margin="0"
-            Content="{Binding 当前页面视图模型}"
-            >
-            <ContentControl.ContentTemplate>
-                <ui:视图定位器 />
-            </ContentControl.ContentTemplate>
-        </ContentControl>
+        <!-- 内容区：页面视图由代码后置缓存（同一个视图模型只建一次视图，切页只切可见性），
+             页面组件自己监听《IsEffectivelyVisible》变化来做进入 / 离开处理 -->
+        <Panel Grid.Column="1" x:Name="页面宿主" />
     </Grid>
 </UserControl>

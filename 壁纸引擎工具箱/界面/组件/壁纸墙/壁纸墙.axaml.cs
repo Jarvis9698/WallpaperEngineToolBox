@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -15,7 +16,7 @@ namespace _壁纸引擎工具箱.界面;
 /// <para>交互：**左键单击查看**（选中到详情面板，并撤销《图文按钮》选择模式的勾选切换）、**右键勾选**（Shift 范围勾选 / Ctrl 范围取消）、
 /// **双击打开壁纸目录**；卡片进入视口才请求缩略图，进入页面时由《壁纸墙视图模型》预热首屏</para>
 /// </summary>
-public partial class 壁纸墙 : UserControl
+public partial class 壁纸墙 : UserControl, 接口_页面生命周期
 {
     private static readonly Logger 日志 = LogManager.GetCurrentClassLogger();
 
@@ -43,21 +44,11 @@ public partial class 壁纸墙 : UserControl
         视图模型.列数 = Math.Max(1, (int)(可用宽 / 卡片宽));
     }
 
-    /// <inheritdoc />
-    protected override void OnLoaded(RoutedEventArgs 事件参数)
-    {
-        base.OnLoaded(事件参数);
+    /// <summary>页面被显示：确保加载并重建（幂等）</summary>
+    public Task 当页面显示_异步() => 模型 is { } 视图模型 ? 视图模型.进入页面_异步() : Task.CompletedTask;
 
-        if (模型 is { } 视图模型)
-            _ = 视图模型.进入页面_异步();
-    }
-
-    /// <inheritdoc />
-    protected override void OnUnloaded(RoutedEventArgs 事件参数)
-    {
-        base.OnUnloaded(事件参数);
-        模型?.离开页面();
-    }
+    /// <summary>页面被隐藏：停掉预热与预览图请求</summary>
+    public void 当页面隐藏() => 模型?.离开页面();
 
     /// <summary>
     /// 卡片进入视口：请求缩略图、预热相邻若干张；并给卡片挂上**隧道**的指针按下处理器

@@ -62,6 +62,9 @@ public sealed class 壁纸加载器
     /// <summary>上一次加载跳过的目录数（无清单 / 坏清单）</summary>
     public int 跳过数 { get; private set; }
 
+    /// <summary>数据版本号：每次灌入完成 +1（视图侧据此判断"要不要重建列表"，避免页面来回切换时重复重建）</summary>
+    public int 数据版本 { get; private set; }
+
     /// <summary>
     /// 设置目录：目录变化会取消当前加载、清空数据并回到"未加载"
     /// </summary>
@@ -299,6 +302,7 @@ public sealed class 壁纸加载器
             壁纸集.加载异常回调.退订(当灌入异常);
         }
 
+        数据版本++;
         置状态(枚举_加载状态.已加载, 限定代次: 代次);
     }
 
