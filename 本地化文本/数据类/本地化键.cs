@@ -251,6 +251,12 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 壁纸墙_加载弹窗标题 = "工具箱:壁纸墙_加载弹窗标题";
         /// <summary>「工具箱:壁纸墙_加载弹窗内容」= 正在读取「{0}」目录，请稍候…</summary>
         public const string 壁纸墙_加载弹窗内容 = "工具箱:壁纸墙_加载弹窗内容";
+        /// <summary>「工具箱:操作_进度内容」= 正在处理 {0} / {1}…</summary>
+        public const string 操作_进度内容 = "工具箱:操作_进度内容";
+        /// <summary>「工具箱:操作_完成内容」= 成功 {0} 个，失败 {1} 个</summary>
+        public const string 操作_完成内容 = "工具箱:操作_完成内容";
+        /// <summary>「工具箱:操作_取消内容」= 已取消：完成 {0} / 共 {1}</summary>
+        public const string 操作_取消内容 = "工具箱:操作_取消内容";
     }
 
     /// <summary>字典「框架」的词条键：成员值即完整键「框架:文本标识」</summary>
