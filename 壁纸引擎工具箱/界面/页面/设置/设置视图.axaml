@@ -110,6 +110,43 @@
                     <StackPanel Margin="4,16,4,4" Spacing="16">
                         <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_拖入提示}}" />
 
+                        <!-- 长路径支持：系统未开启时给可操作引导（本页只读检测，不代替用户改注册表） -->
+                        <Border
+                            IsVisible="{Binding 若长路径未开启}"
+                            Background="{DynamicResource SemiColorFill0}"
+                            BorderBrush="{DynamicResource SemiColorWarning}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="16">
+                            <StackPanel Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <PathIcon
+                                        Width="16" Height="16"
+                                        VerticalAlignment="Center"
+                                        Data="{DynamicResource SemiIconInfoCircle}"
+                                        Foreground="{DynamicResource SemiColorWarning}" />
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        FontWeight="SemiBold"
+                                        Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_长路径标题}}" />
+                                </StackPanel>
+                                <TextBlock Opacity="0.85" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_长路径未开启}}" />
+                                <TextBlock Opacity="0.85" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_长路径开启步骤}}" />
+                                <TextBox FontFamily="Consolas" IsReadOnly="True" Text="{Binding 长路径开启命令}" />
+                                <Button
+                                    HorizontalAlignment="Left"
+                                    Click="复制长路径开启命令"
+                                    Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_长路径复制按钮}}" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- 已开启：只留一行说明，不占版面 -->
+                        <TextBlock
+                            IsVisible="{Binding 若长路径就绪}"
+                            Opacity="0.75"
+                            TextWrapping="Wrap"
+                            Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_长路径已开启}}" />
+
                         <!-- 订阅壁纸目录 -->
                         <u:UrsaGroupBox
                             x:Name="订阅分组"
