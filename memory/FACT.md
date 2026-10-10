@@ -52,7 +52,7 @@
 - 静态指针（实测可用，不依赖任何进程）：`HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Steam App 431960` 的 `InstallLocation`（本机只在 **64 位注册表视图**里）；`HKLM\SYSTEM\CurrentControlSet\Services\Wallpaper Engine Service` 的 `ImagePath` = `"C:\WINDOWS\SysWOW64\wallpaperservice32.exe" -p "…\wallpaper_engine\wallpaper64.exe"` —— 服务程序所在目录是系统目录（32 位机器拷到 SysWOW64、64 位机器在 system32），**不能取它所在目录**，要解析 `-p` 后的引号片段
 - 定位链路（`壁纸引擎工具箱/核心/工具/壁纸引擎定位.cs`）：记忆（设置里已配的备份目录反推）→ Steam 卸载项 → 服务命令行 → Steam 库清单 → 运行进程，**按开销从低到高、命中即停**；每个候选都要过校验（目录存在 + 含 `wallpaper64.exe` / `wallpaper32.exe` / `bin\wallpaperui.exe` 之一），不合格自动降级，命中时记 INFO 日志（含来源名）
 - **本机（E 盘工作机，2026-10-10 实测）**：Steam 在 `D:\Steam`（`libraryfolders.vdf` 里两个库：`D:\Steam`、`E:\SteamLibrary`），WE 装在第二库 `E:\SteamLibrary\steamapps\common\wallpaper_engine`；卸载项 `InstallLocation` 与服务 `ImagePath` 的 `-p` 均指向它
-- **订阅壁纸的真实存放处是 Steam 工坊内容目录**：`<Steam 库>\steamapps\workshop\content\431960`；`projects\myprojects` 是「我的项目」（自建项目），两者都可能为空——`壁纸引擎定位.定位订阅壁纸目录()` 已按「工坊优先、回落 myprojects」实现（2026-10-10）
+- **订阅壁纸的真实存放处是 Steam 工坊内容目录**：`<Steam 库>\steamapps\workshop\content\431960`；`projects\myprojects` 是「我的项目」（自建项目），两者都可能为空——`壁纸引擎定位.定位订阅壁纸目录()` **只认工坊内容目录**（2026-10-10 用户决策：识别不到宁可空着，绝不回落到 myprojects）
 - 本机 `projects\myprojects` 与 `projects\backup` **都是空的**；工坊内容目录有 **408 项 / 14 GB**（实测读取 403 条、跳过 5、83 ms、零告警） —— 阶段二/三的功能实测前需先放入测试数据（拷几个真实壁纸目录进去即可）
 
 ## 三、参考源码（按需查阅）

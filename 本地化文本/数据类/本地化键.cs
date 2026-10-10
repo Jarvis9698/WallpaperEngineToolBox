@@ -81,7 +81,7 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 导航_订阅壁纸管理 = "工具箱:导航_订阅壁纸管理";
         /// <summary>「工具箱:订阅壁纸管理_标题」= 订阅壁纸管理</summary>
         public const string 订阅壁纸管理_标题 = "工具箱:订阅壁纸管理_标题";
-        /// <summary>「工具箱:订阅壁纸管理_说明」= 创意工坊订阅壁纸的浏览与管理（Steam 创意工坊内容目录；「我的项目」myprojects 也可）。</summary>
+        /// <summary>「工具箱:订阅壁纸管理_说明」= 创意工坊订阅壁纸的浏览与管理（Steam 创意工坊内容目录）。</summary>
         public const string 订阅壁纸管理_说明 = "工具箱:订阅壁纸管理_说明";
         /// <summary>「工具箱:导航_本地备份管理」= 本地备份管理</summary>
         public const string 导航_本地备份管理 = "工具箱:导航_本地备份管理";
@@ -133,11 +133,11 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 设置_自动识别 = "工具箱:设置_自动识别";
         /// <summary>「工具箱:设置_订阅壁纸标题」= 订阅壁纸目录</summary>
         public const string 设置_订阅壁纸标题 = "工具箱:设置_订阅壁纸标题";
-        /// <summary>「工具箱:设置_订阅壁纸说明」= 创意工坊订阅壁纸的存放目录（Steam 的 workshop\content\431960，即创意工坊内容目录）；「自动识别」优先定位它，找不到时回落「我的项目」myprojects。</summary>
+        /// <summary>「工具箱:设置_订阅壁纸说明」= 创意工坊订阅壁纸的存放目录（Steam 的 steamapps\workshop\content\431960）。</summary>
         public const string 设置_订阅壁纸说明 = "工具箱:设置_订阅壁纸说明";
         /// <summary>「工具箱:设置_识别成功_订阅标题」= 已识别创意工坊目录</summary>
         public const string 设置_识别成功_订阅标题 = "工具箱:设置_识别成功_订阅标题";
-        /// <summary>「工具箱:设置_识别失败_订阅」= 没能定位订阅壁纸目录（Steam 创意工坊内容目录与「我的项目」都没找到）；先确认 Steam 与壁纸引擎装得完整，或用「选择目录」手动指定。</summary>
+        /// <summary>「工具箱:设置_识别失败_订阅」= 没能定位创意工坊内容目录（Steam 的 workshop\content\431960）；先确认 Steam 与壁纸引擎装得完整、且至少订阅过一张壁纸，或用「选择目录」手动指定。</summary>
         public const string 设置_识别失败_订阅 = "工具箱:设置_识别失败_订阅";
         /// <summary>「工具箱:设置_本地备份标题」= 本地备份目录</summary>
         public const string 设置_本地备份标题 = "工具箱:设置_本地备份标题";

@@ -36,7 +36,7 @@
 工具箱:差异_已删除,已删除,Removed,削除済み,
 工具箱:导航_订阅壁纸管理,订阅壁纸管理,Subscribed wallpapers,購読壁紙の管理,
 工具箱:订阅壁纸管理_标题,订阅壁纸管理,Subscribed wallpapers,購読壁紙の管理,
-工具箱:订阅壁纸管理_说明,创意工坊订阅壁纸的浏览与管理（Steam 创意工坊内容目录；「我的项目」myprojects 也可）。,Browsing and managing Workshop-subscribed wallpapers (Steam's Workshop content folder; myprojects works too).,ワークショップで購読した壁紙の閲覧と管理（Steam のワークショップコンテンツフォルダー。myprojects でも可）。,2026-10-10 措辞修正
+工具箱:订阅壁纸管理_说明,创意工坊订阅壁纸的浏览与管理（Steam 创意工坊内容目录）。,Browsing and managing Workshop-subscribed wallpapers (Steam's Workshop content folder).,ワークショップで購読した壁紙の閲覧と管理（Steam のワークショップコンテンツフォルダー）。,2026-10-10 只认创意工坊
 工具箱:导航_本地备份管理,本地备份管理,Local backup,ローカルバックアップの管理,
 工具箱:本地备份管理_标题,本地备份管理,Local backup,ローカルバックアップの管理,
 工具箱:本地备份管理_说明,自建备份仓库的浏览与管理；差异变更已独立成一页。,Browsing and managing your own backup folder; diff and changes live on their own page now.,自作バックアップの閲覧と管理。差分と変更は独立したページになりました。,
@@ -62,9 +62,9 @@
 工具箱:设置_选择目录标题,选择目录,Choose a folder,フォルダーを選択,
 工具箱:设置_自动识别,自动识别,Auto-detect,自動検出,
 工具箱:设置_订阅壁纸标题,订阅壁纸目录,Subscribed wallpapers,購読壁紙フォルダー,
-工具箱:设置_订阅壁纸说明,创意工坊订阅壁纸的存放目录（Steam 的 workshop\content\431960，即创意工坊内容目录）；「自动识别」优先定位它，找不到时回落「我的项目」myprojects。,"Folder holding wallpapers subscribed from the Workshop (Steam's workshop\content\431960). Auto-detect prefers it and falls back to myprojects (your own projects).",ワークショップで購読した壁紙のフォルダー（Steam の workshop\content\431960）。「自動検出」はこちらを優先し、見つからない場合は myprojects（マイプロジェクト）にフォールバックします。,2026-10-10 改为工坊内容目录优先
+工具箱:设置_订阅壁纸说明,创意工坊订阅壁纸的存放目录（Steam 的 steamapps\workshop\content\431960）。,"Folder holding wallpapers subscribed from the Workshop (Steam's steamapps\workshop\content\431960).",ワークショップで購読した壁紙のフォルダー（Steam の steamapps\workshop\content\431960）。,2026-10-10 只认创意工坊
 工具箱:设置_识别成功_订阅标题,已识别创意工坊目录,Workshop folder detected,ワークショップフォルダーを検出しました,
-工具箱:设置_识别失败_订阅,没能定位订阅壁纸目录（Steam 创意工坊内容目录与「我的项目」都没找到）；先确认 Steam 与壁纸引擎装得完整，或用「选择目录」手动指定。,"Could not locate the subscribed wallpapers folder (neither the Workshop content folder nor myprojects was found). Make sure Steam and Wallpaper Engine are installed, or pick the folder manually.",購読壁紙のフォルダー（ワークショップコンテンツフォルダーと myprojects のいずれも）を特定できませんでした。Steam と壁紙エンジンのインストールを確認するか、手動で選択してください。,2026-10-10 措辞修正
+工具箱:设置_识别失败_订阅,没能定位创意工坊内容目录（Steam 的 workshop\content\431960）；先确认 Steam 与壁纸引擎装得完整、且至少订阅过一张壁纸，或用「选择目录」手动指定。,"Could not locate the Workshop content folder (steamapps\workshop\content\431960). Make sure Steam and Wallpaper Engine are installed and that you have at least one subscription, or pick the folder manually.",ワークショップコンテンツフォルダー（steamapps\workshop\content\431960）を特定できませんでした。Steam と壁紙エンジンのインストール、および 1 件以上の購読を確認するか、手動で選択してください。,2026-10-10 只认创意工坊
 工具箱:设置_本地备份标题,本地备份目录,Local backup,ローカルバックアップ,
 工具箱:设置_本地备份说明,自行保存的壁纸备份目录，用于差异比对与还原。,Your own wallpaper backup folder — used for diffing and restoring.,自分で保存した壁紙バックアップのフォルダー。差分比較と復元に使います。,
 工具箱:设置_官方备份标题,官方备份目录,Official backup,公式バックアップ,

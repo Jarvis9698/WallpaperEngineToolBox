@@ -64,7 +64,7 @@ public static class 壁纸引擎定位
     /// <summary>
     /// 定位订阅壁纸目录：**优先 Steam 工坊内容目录**（<c>&lt;Steam 库&gt;\steamapps\workshop\content\431960</c>，这才是 Steam 实际下载订阅壁纸的地方），
     /// 找不到时回落《定位创意工坊目录》（<c>&lt;安装目录&gt;\projects\myprojects</c>，即「我的项目」）
-    /// <para>两个来源都不存在时返回 null（例如全新安装、还没订阅过任何壁纸）</para>
+    /// <para>**只认创意工坊内容目录**：订阅壁纸就是创意工坊的壁纸，识别不到就返回 null（宁可空着，也不把「我的项目」myprojects 当订阅目录）</para>
     /// </summary>
     public static string? 定位订阅壁纸目录()
     {
@@ -78,7 +78,7 @@ public static class 壁纸引擎定位
             }
         }
 
-        return 定位创意工坊目录();
+        return null;
     }
 
     /// <summary>
@@ -109,20 +109,6 @@ public static class 壁纸引擎定位
         }
     }
 
-    /// <summary>
-    /// 定位创意工坊目录（订阅壁纸，安装目录\projects\myprojects）
-    /// <para>校验只到"安装目录下的 projects 存在"这一层：用户还没订阅过壁纸时 myprojects 尚未创建，
-    /// 但路径仍然是正确路径，是否提示目录不存在交给设置页的缺失提示</para>
-    /// </summary>
-    public static string? 定位创意工坊目录()
-    {
-        string? 安装目录 = 定位安装目录();
-        if (安装目录 is null)
-            return null;
-
-        string 项目目录 = Path.Combine(安装目录, "projects");
-        return Directory.Exists(项目目录) ? Path.Combine(项目目录, "myprojects") : null;
-    }
 
     /// <summary>
     /// 依次尝试各来源：第一个通过《校验安装目录》的胜出，并记一条日志（便于排查到底是谁命中的）
