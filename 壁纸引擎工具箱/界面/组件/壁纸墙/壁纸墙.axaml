@@ -76,8 +76,8 @@
                                 <ItemsPanelTemplate>
                                     <u:VirtualizingUniformGrid
                                         Columns="{Binding 列数}"
-                                        ItemWidth="117"
-                                        ItemHeight="143"
+                                        ItemWidth="122"
+                                        ItemHeight="148"
                                         UniformItemHeight="True"
                                         CacheLength="0.5" />
                                 </ItemsPanelTemplate>
@@ -93,8 +93,8 @@
                                             文本="{Binding 名称}"
                                             图片形状="圆角矩形"
                                             图片圆角="6"
-                                            图片宽度="101"
-                                            图片高度="101"
+                                            图片宽度="106"
+                                            图片高度="106"
                                             启用选择="True"
                                             是否选中="{Binding 框架是否选中, Mode=TwoWay}"
                                             选中效果="仅背景"
