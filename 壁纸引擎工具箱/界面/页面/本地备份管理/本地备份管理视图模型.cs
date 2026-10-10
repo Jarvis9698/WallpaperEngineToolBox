@@ -10,7 +10,7 @@ namespace _壁纸引擎工具箱.界面;
 
 /// <summary>
 /// 本地备份管理视图模型：自建备份仓库（差异变更已独立成一页）
-/// <para>浏览 / 筛选 / 排序 / 勾选由共享的《壁纸墙》提供（数据源 = 本地备份 仓库）；批量操作按钮在阶段三接入</para>
+/// <para>浏览 / 筛选 / 排序 / 勾选由共享的《壁纸墙》提供（数据源 = 本地备份 仓库）；「删除」（3-3）与「添加到官方备份」（3-4）已接线</para>
 /// </summary>
 [视图定位器注册视图(typeof(本地备份管理视图))]
 internal sealed partial class 本地备份管理视图模型 : ObservableObject
@@ -27,5 +27,16 @@ internal sealed partial class 本地备份管理视图模型 : ObservableObject
             return;
 
         await 删除操作.删除_异步(壁纸墙.仓库, 目标);
+    }
+
+    /// <summary>添加到官方备份：逐个复制到官方备份目录，同名旧备份先移入回收站（阶段三 3-4）</summary>
+    [RelayCommand]
+    private async Task 添加到官方备份_异步()
+    {
+        IReadOnlyList<壁纸> 目标 = 壁纸墙.取已勾选数据();
+        if (目标.Count == 0)
+            return;
+
+        await 备份操作.添加_异步(壁纸墙.仓库, 目标);
     }
 }

@@ -10,7 +10,7 @@ namespace _壁纸引擎工具箱.界面;
 
 /// <summary>
 /// 官方备份管理视图模型：Wallpaper Engine 的 projects\backup 仓库
-/// <para>浏览 / 筛选 / 排序 / 勾选由共享的《壁纸墙》提供（数据源 = 官方备份 仓库）；批量操作按钮在阶段三接入</para>
+/// <para>浏览 / 筛选 / 排序 / 勾选由共享的《壁纸墙》提供（数据源 = 官方备份 仓库）；「删除」（3-3）已接线（本页不含「添加到官方备份」——它自己就是目标）</para>
 /// </summary>
 [视图定位器注册视图(typeof(官方备份管理视图))]
 internal sealed partial class 官方备份管理视图模型 : ObservableObject

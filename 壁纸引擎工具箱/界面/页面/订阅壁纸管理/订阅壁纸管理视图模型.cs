@@ -9,8 +9,8 @@ using _壁纸引擎工具箱.数据结构;
 namespace _壁纸引擎工具箱.界面;
 
 /// <summary>
-/// 订阅壁纸管理视图模型：创意工坊订阅壁纸仓库（Wallpaper Engine 的 myprojects）
-/// <para>浏览 / 筛选 / 排序 / 勾选由共享的《壁纸墙》提供（数据源 = 订阅 仓库）；批量操作按钮在阶段三接入</para>
+/// 订阅壁纸管理视图模型：创意工坊订阅壁纸仓库（Steam 工坊 431960 内容目录）
+/// <para>浏览 / 筛选 / 排序 / 勾选由共享的《壁纸墙》提供（数据源 = 订阅 仓库）；「删除」（3-3）与「添加到官方备份」（3-4）已接线</para>
 /// </summary>
 [视图定位器注册视图(typeof(订阅壁纸管理视图))]
 internal sealed partial class 订阅壁纸管理视图模型 : ObservableObject
@@ -27,5 +27,16 @@ internal sealed partial class 订阅壁纸管理视图模型 : ObservableObject
             return;
 
         await 删除操作.删除_异步(壁纸墙.仓库, 目标);
+    }
+
+    /// <summary>添加到官方备份：逐个复制到官方备份目录，同名旧备份先移入回收站（阶段三 3-4）</summary>
+    [RelayCommand]
+    private async Task 添加到官方备份_异步()
+    {
+        IReadOnlyList<壁纸> 目标 = 壁纸墙.取已勾选数据();
+        if (目标.Count == 0)
+            return;
+
+        await 备份操作.添加_异步(壁纸墙.仓库, 目标);
     }
 }
