@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(124)
+                ["工具箱"] = () => new Dictionary<string, string>(119)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -74,21 +74,12 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:导航_订阅壁纸管理"] = "订阅壁纸管理",
                     ["工具箱:订阅壁纸管理_标题"] = "订阅壁纸管理",
                     ["工具箱:订阅壁纸管理_说明"] = "创意工坊订阅壁纸的浏览与管理（Wallpaper Engine 的 myprojects）。",
-                    ["工具箱:订阅壁纸管理_计划_1"] = "· 壁纸墙：缩略图 + 名称，右侧详情面板（预览图 / 分级 / 大小 / 类型）",
-                    ["工具箱:订阅壁纸管理_计划_2"] = "· 年龄分级筛选（大众级 / 13+ / 18+）与排序（名称 / 大小 / 修改时间）",
-                    ["工具箱:订阅壁纸管理_计划_3"] = "· 批量勾选后：解包 / 删除 / 添加到官方备份",
                     ["工具箱:导航_本地备份管理"] = "本地备份管理",
                     ["工具箱:本地备份管理_标题"] = "本地备份管理",
                     ["工具箱:本地备份管理_说明"] = "自建备份仓库的浏览与管理；差异变更已独立成一页。",
-                    ["工具箱:本地备份管理_计划_1"] = "· 壁纸墙：缩略图 + 名称，右侧详情面板",
-                    ["工具箱:本地备份管理_计划_2"] = "· 年龄分级筛选与排序",
-                    ["工具箱:本地备份管理_计划_3"] = "· 批量勾选后：解包 / 删除 / 添加到官方备份",
                     ["工具箱:导航_官方备份管理"] = "官方备份管理",
                     ["工具箱:官方备份管理_标题"] = "官方备份管理",
                     ["工具箱:官方备份管理_说明"] = "Wallpaper Engine 的 projects\\backup 目录的浏览与管理。",
-                    ["工具箱:官方备份管理_计划_1"] = "· 壁纸墙：缩略图 + 名称，右侧详情面板",
-                    ["工具箱:官方备份管理_计划_2"] = "· 年龄分级筛选与排序",
-                    ["工具箱:官方备份管理_计划_3"] = "· 批量勾选后：解包 / 删除（不含「添加到官方备份」——它自己就是目标）",
                     ["工具箱:导航_差异变更"] = "差异变更",
                     ["工具箱:差异变更_标题"] = "差异变更",
                     ["工具箱:差异变更_说明"] = "比对 订阅 + 官方备份 与 本地备份 的差异，并批量同步或撤销更改（从旧版的本地备份子标签页独立出来）。",
@@ -161,6 +152,10 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:壁纸墙_目录不存在标题"] = "打开目录失败",
                     ["工具箱:壁纸墙_目录不存在内容"] = "目录不存在或已被移动：{0}",
                     ["工具箱:壁纸墙_提示"] = "左键选择，右键勾选，Shift+右键范围勾选，Ctrl+右键范围取消，双击打开目录。",
+                    ["工具箱:操作_解包"] = "解包",
+                    ["工具箱:操作_删除"] = "删除",
+                    ["工具箱:操作_添加到官方备份"] = "添加到官方备份",
+                    ["工具箱:管理页_操作待接入"] = "操作功能将在阶段三接入；当前页面可浏览、筛选、排序与勾选。",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {
@@ -364,7 +359,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(124)
+                ["工具箱"] = () => new Dictionary<string, string>(119)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -403,21 +398,12 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:导航_订阅壁纸管理"] = "Subscribed wallpapers",
                     ["工具箱:订阅壁纸管理_标题"] = "Subscribed wallpapers",
                     ["工具箱:订阅壁纸管理_说明"] = "Browsing and managing Workshop-subscribed wallpapers (Wallpaper Engine's myprojects).",
-                    ["工具箱:订阅壁纸管理_计划_1"] = "· Wallpaper wall with thumbnails and a detail panel (preview / rating / size / type)",
-                    ["工具箱:订阅壁纸管理_计划_2"] = "· Age-rating filters and sorting by name / size / modified time",
-                    ["工具箱:订阅壁纸管理_计划_3"] = "· After selecting: unpack / delete / copy to the official backup",
                     ["工具箱:导航_本地备份管理"] = "Local backup",
                     ["工具箱:本地备份管理_标题"] = "Local backup",
                     ["工具箱:本地备份管理_说明"] = "Browsing and managing your own backup folder; diff and changes live on their own page now.",
-                    ["工具箱:本地备份管理_计划_1"] = "· Wallpaper wall with thumbnails and a detail panel",
-                    ["工具箱:本地备份管理_计划_2"] = "· Age-rating filters and sorting",
-                    ["工具箱:本地备份管理_计划_3"] = "· After selecting: unpack / delete / copy to the official backup",
                     ["工具箱:导航_官方备份管理"] = "Official backup",
                     ["工具箱:官方备份管理_标题"] = "Official backup",
                     ["工具箱:官方备份管理_说明"] = "Browsing and managing Wallpaper Engine's projects\\backup folder.",
-                    ["工具箱:官方备份管理_计划_1"] = "· Wallpaper wall with thumbnails and a detail panel",
-                    ["工具箱:官方备份管理_计划_2"] = "· Age-rating filters and sorting",
-                    ["工具箱:官方备份管理_计划_3"] = "· After selecting: unpack / delete (no copy to official backup — this folder is the target)",
                     ["工具箱:导航_差异变更"] = "Diff & changes",
                     ["工具箱:差异变更_标题"] = "Diff & changes",
                     ["工具箱:差异变更_说明"] = "Compares subscribed + official backups against the local backup and syncs or rolls back in bulk (hoisted out of the old local-backup sub-tab).",
@@ -490,6 +476,10 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:壁纸墙_目录不存在标题"] = "Cannot open the folder",
                     ["工具箱:壁纸墙_目录不存在内容"] = "The folder does not exist or has been moved: {0}",
                     ["工具箱:壁纸墙_提示"] = "Left-click selects, right-click checks, Shift+right-click checks a range, Ctrl+right-click unchecks a range, double-click opens the folder.",
+                    ["工具箱:操作_解包"] = "Unpack",
+                    ["工具箱:操作_删除"] = "Delete",
+                    ["工具箱:操作_添加到官方备份"] = "Copy to official backup",
+                    ["工具箱:管理页_操作待接入"] = "Bulk actions arrive in stage 3; for now you can browse, filter, sort and check wallpapers.",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {
@@ -693,7 +683,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(124)
+                ["工具箱"] = () => new Dictionary<string, string>(119)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -732,21 +722,12 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:导航_订阅壁纸管理"] = "購読壁紙の管理",
                     ["工具箱:订阅壁纸管理_标题"] = "購読壁紙の管理",
                     ["工具箱:订阅壁纸管理_说明"] = "ワークショップで購読した壁紙の閲覧と管理（Wallpaper Engine の myprojects）。",
-                    ["工具箱:订阅壁纸管理_计划_1"] = "· 壁紙ウォール（サムネイル）と詳細パネル（プレビュー／区分／サイズ／種類）",
-                    ["工具箱:订阅壁纸管理_计划_2"] = "· 年齢区分の絞り込みと並べ替え（名前／サイズ／更新日時）",
-                    ["工具箱:订阅壁纸管理_计划_3"] = "· 選択後の操作：展開／削除／公式バックアップへコピー",
                     ["工具箱:导航_本地备份管理"] = "ローカルバックアップの管理",
                     ["工具箱:本地备份管理_标题"] = "ローカルバックアップの管理",
                     ["工具箱:本地备份管理_说明"] = "自作バックアップの閲覧と管理。差分と変更は独立したページになりました。",
-                    ["工具箱:本地备份管理_计划_1"] = "· 壁紙ウォール（サムネイル）と詳細パネル",
-                    ["工具箱:本地备份管理_计划_2"] = "· 年齢区分の絞り込みと並べ替え",
-                    ["工具箱:本地备份管理_计划_3"] = "· 選択後の操作：展開／削除／公式バックアップへコピー",
                     ["工具箱:导航_官方备份管理"] = "公式バックアップの管理",
                     ["工具箱:官方备份管理_标题"] = "公式バックアップの管理",
                     ["工具箱:官方备份管理_说明"] = "Wallpaper Engine の projects\\backup フォルダーの閲覧と管理。",
-                    ["工具箱:官方备份管理_计划_1"] = "· 壁紙ウォール（サムネイル）と詳細パネル",
-                    ["工具箱:官方备份管理_计划_2"] = "· 年齢区分の絞り込みと並べ替え",
-                    ["工具箱:官方备份管理_计划_3"] = "· 選択後の操作：展開／削除（「公式バックアップへコピー」は無し。ここがコピー先のため）",
                     ["工具箱:导航_差异变更"] = "差分と変更",
                     ["工具箱:差异变更_标题"] = "差分と変更",
                     ["工具箱:差异变更_说明"] = "購読＋公式バックアップとローカルバックアップを比較し、一括で同期またはロールバックします（旧版のサブタブから独立）。",
@@ -819,6 +800,10 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:壁纸墙_目录不存在标题"] = "フォルダーを開けません",
                     ["工具箱:壁纸墙_目录不存在内容"] = "フォルダーが存在しないか、移動されています：{0}",
                     ["工具箱:壁纸墙_提示"] = "左クリックで選択、右クリックでチェック、Shift＋右クリックで範囲チェック、Ctrl＋右クリックで範囲解除、ダブルクリックでフォルダーを開きます。",
+                    ["工具箱:操作_解包"] = "展開",
+                    ["工具箱:操作_删除"] = "削除",
+                    ["工具箱:操作_添加到官方备份"] = "公式バックアップへコピー",
+                    ["工具箱:管理页_操作待接入"] = "一括操作はフェーズ 3 で追加します。現在は閲覧・絞り込み・並べ替え・チェックができます。",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {

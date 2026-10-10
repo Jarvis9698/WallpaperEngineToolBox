@@ -83,36 +83,18 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 订阅壁纸管理_标题 = "工具箱:订阅壁纸管理_标题";
         /// <summary>「工具箱:订阅壁纸管理_说明」= 创意工坊订阅壁纸的浏览与管理（Wallpaper Engine 的 myprojects）。</summary>
         public const string 订阅壁纸管理_说明 = "工具箱:订阅壁纸管理_说明";
-        /// <summary>「工具箱:订阅壁纸管理_计划_1」= · 壁纸墙：缩略图 + 名称，右侧详情面板（预览图 / 分级 / 大小 / 类型）</summary>
-        public const string 订阅壁纸管理_计划_1 = "工具箱:订阅壁纸管理_计划_1";
-        /// <summary>「工具箱:订阅壁纸管理_计划_2」= · 年龄分级筛选（大众级 / 13+ / 18+）与排序（名称 / 大小 / 修改时间）</summary>
-        public const string 订阅壁纸管理_计划_2 = "工具箱:订阅壁纸管理_计划_2";
-        /// <summary>「工具箱:订阅壁纸管理_计划_3」= · 批量勾选后：解包 / 删除 / 添加到官方备份</summary>
-        public const string 订阅壁纸管理_计划_3 = "工具箱:订阅壁纸管理_计划_3";
         /// <summary>「工具箱:导航_本地备份管理」= 本地备份管理</summary>
         public const string 导航_本地备份管理 = "工具箱:导航_本地备份管理";
         /// <summary>「工具箱:本地备份管理_标题」= 本地备份管理</summary>
         public const string 本地备份管理_标题 = "工具箱:本地备份管理_标题";
         /// <summary>「工具箱:本地备份管理_说明」= 自建备份仓库的浏览与管理；差异变更已独立成一页。</summary>
         public const string 本地备份管理_说明 = "工具箱:本地备份管理_说明";
-        /// <summary>「工具箱:本地备份管理_计划_1」= · 壁纸墙：缩略图 + 名称，右侧详情面板</summary>
-        public const string 本地备份管理_计划_1 = "工具箱:本地备份管理_计划_1";
-        /// <summary>「工具箱:本地备份管理_计划_2」= · 年龄分级筛选与排序</summary>
-        public const string 本地备份管理_计划_2 = "工具箱:本地备份管理_计划_2";
-        /// <summary>「工具箱:本地备份管理_计划_3」= · 批量勾选后：解包 / 删除 / 添加到官方备份</summary>
-        public const string 本地备份管理_计划_3 = "工具箱:本地备份管理_计划_3";
         /// <summary>「工具箱:导航_官方备份管理」= 官方备份管理</summary>
         public const string 导航_官方备份管理 = "工具箱:导航_官方备份管理";
         /// <summary>「工具箱:官方备份管理_标题」= 官方备份管理</summary>
         public const string 官方备份管理_标题 = "工具箱:官方备份管理_标题";
         /// <summary>「工具箱:官方备份管理_说明」= Wallpaper Engine 的 projects\backup 目录的浏览与管理。</summary>
         public const string 官方备份管理_说明 = "工具箱:官方备份管理_说明";
-        /// <summary>「工具箱:官方备份管理_计划_1」= · 壁纸墙：缩略图 + 名称，右侧详情面板</summary>
-        public const string 官方备份管理_计划_1 = "工具箱:官方备份管理_计划_1";
-        /// <summary>「工具箱:官方备份管理_计划_2」= · 年龄分级筛选与排序</summary>
-        public const string 官方备份管理_计划_2 = "工具箱:官方备份管理_计划_2";
-        /// <summary>「工具箱:官方备份管理_计划_3」= · 批量勾选后：解包 / 删除（不含「添加到官方备份」——它自己就是目标）</summary>
-        public const string 官方备份管理_计划_3 = "工具箱:官方备份管理_计划_3";
         /// <summary>「工具箱:导航_差异变更」= 差异变更</summary>
         public const string 导航_差异变更 = "工具箱:导航_差异变更";
         /// <summary>「工具箱:差异变更_标题」= 差异变更</summary>
@@ -257,6 +239,14 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 壁纸墙_目录不存在内容 = "工具箱:壁纸墙_目录不存在内容";
         /// <summary>「工具箱:壁纸墙_提示」= 左键选择，右键勾选，Shift+右键范围勾选，Ctrl+右键范围取消，双击打开目录。</summary>
         public const string 壁纸墙_提示 = "工具箱:壁纸墙_提示";
+        /// <summary>「工具箱:操作_解包」= 解包</summary>
+        public const string 操作_解包 = "工具箱:操作_解包";
+        /// <summary>「工具箱:操作_删除」= 删除</summary>
+        public const string 操作_删除 = "工具箱:操作_删除";
+        /// <summary>「工具箱:操作_添加到官方备份」= 添加到官方备份</summary>
+        public const string 操作_添加到官方备份 = "工具箱:操作_添加到官方备份";
+        /// <summary>「工具箱:管理页_操作待接入」= 操作功能将在阶段三接入；当前页面可浏览、筛选、排序与勾选。</summary>
+        public const string 管理页_操作待接入 = "工具箱:管理页_操作待接入";
     }
 
     /// <summary>字典「框架」的词条键：成员值即完整键「框架:文本标识」</summary>

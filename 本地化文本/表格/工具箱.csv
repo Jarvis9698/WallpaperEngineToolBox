@@ -37,21 +37,12 @@
 工具箱:导航_订阅壁纸管理,订阅壁纸管理,Subscribed wallpapers,購読壁紙の管理,
 工具箱:订阅壁纸管理_标题,订阅壁纸管理,Subscribed wallpapers,購読壁紙の管理,
 工具箱:订阅壁纸管理_说明,创意工坊订阅壁纸的浏览与管理（Wallpaper Engine 的 myprojects）。,Browsing and managing Workshop-subscribed wallpapers (Wallpaper Engine's myprojects).,ワークショップで購読した壁紙の閲覧と管理（Wallpaper Engine の myprojects）。,
-工具箱:订阅壁纸管理_计划_1,· 壁纸墙：缩略图 + 名称，右侧详情面板（预览图 / 分级 / 大小 / 类型）,· Wallpaper wall with thumbnails and a detail panel (preview / rating / size / type),· 壁紙ウォール（サムネイル）と詳細パネル（プレビュー／区分／サイズ／種類）,
-工具箱:订阅壁纸管理_计划_2,· 年龄分级筛选（大众级 / 13+ / 18+）与排序（名称 / 大小 / 修改时间）,· Age-rating filters and sorting by name / size / modified time,· 年齢区分の絞り込みと並べ替え（名前／サイズ／更新日時）,
-工具箱:订阅壁纸管理_计划_3,· 批量勾选后：解包 / 删除 / 添加到官方备份,· After selecting: unpack / delete / copy to the official backup,· 選択後の操作：展開／削除／公式バックアップへコピー,
 工具箱:导航_本地备份管理,本地备份管理,Local backup,ローカルバックアップの管理,
 工具箱:本地备份管理_标题,本地备份管理,Local backup,ローカルバックアップの管理,
 工具箱:本地备份管理_说明,自建备份仓库的浏览与管理；差异变更已独立成一页。,Browsing and managing your own backup folder; diff and changes live on their own page now.,自作バックアップの閲覧と管理。差分と変更は独立したページになりました。,
-工具箱:本地备份管理_计划_1,· 壁纸墙：缩略图 + 名称，右侧详情面板,· Wallpaper wall with thumbnails and a detail panel,· 壁紙ウォール（サムネイル）と詳細パネル,
-工具箱:本地备份管理_计划_2,· 年龄分级筛选与排序,· Age-rating filters and sorting,· 年齢区分の絞り込みと並べ替え,
-工具箱:本地备份管理_计划_3,· 批量勾选后：解包 / 删除 / 添加到官方备份,· After selecting: unpack / delete / copy to the official backup,· 選択後の操作：展開／削除／公式バックアップへコピー,
 工具箱:导航_官方备份管理,官方备份管理,Official backup,公式バックアップの管理,
 工具箱:官方备份管理_标题,官方备份管理,Official backup,公式バックアップの管理,
 工具箱:官方备份管理_说明,Wallpaper Engine 的 projects\backup 目录的浏览与管理。,Browsing and managing Wallpaper Engine's projects\backup folder.,Wallpaper Engine の projects\backup フォルダーの閲覧と管理。,
-工具箱:官方备份管理_计划_1,· 壁纸墙：缩略图 + 名称，右侧详情面板,· Wallpaper wall with thumbnails and a detail panel,· 壁紙ウォール（サムネイル）と詳細パネル,
-工具箱:官方备份管理_计划_2,· 年龄分级筛选与排序,· Age-rating filters and sorting,· 年齢区分の絞り込みと並べ替え,
-工具箱:官方备份管理_计划_3,· 批量勾选后：解包 / 删除（不含「添加到官方备份」——它自己就是目标）,· After selecting: unpack / delete (no "copy to official backup" — this folder is the target),· 選択後の操作：展開／削除（「公式バックアップへコピー」は無し。ここがコピー先のため）,
 工具箱:导航_差异变更,差异变更,Diff & changes,差分と変更,
 工具箱:差异变更_标题,差异变更,Diff & changes,差分と変更,
 工具箱:差异变更_说明,比对 订阅 + 官方备份 与 本地备份 的差异，并批量同步或撤销更改（从旧版的本地备份子标签页独立出来）。,Compares subscribed + official backups against the local backup and syncs or rolls back in bulk (hoisted out of the old local-backup sub-tab).,購読＋公式バックアップとローカルバックアップを比較し、一括で同期またはロールバックします（旧版のサブタブから独立）。,
@@ -102,7 +93,6 @@
 工具箱:设置_拖入无效标题,无法使用拖入的内容,Cannot use the dropped item,ドロップされた項目は使用できません,
 工具箱:设置_路径锁定,仓库读取中，此路径暂不可修改,This folder is locked while its library is being read,読み込み中はこのフォルダーを変更できません,
 工具箱:设置_拖入无效内容,请把目录（或目录里的任意文件）拖到路径框上。,"Drop a folder (or any file inside it) onto the path box.",フォルダー（またはその中の任意のファイル）をパス欄にドロップしてください。,
-
 工具箱:设置_长路径标题,长路径支持,Long path support,長いパスのサポート,设置页·路径面板：系统未开启时的提示块标题
 工具箱:设置_长路径未开启,系统未开启长路径支持：壁纸目录层级较深时，复制 / 删除 / 解包等操作可能报「路径太长」。,"Long path support is off: copying, deleting or unpacking deep wallpaper folders may fail with a path-too-long error.",長いパスのサポートが無効です。壁紙フォルダーの階層が深いと、コピー／削除／展開で「パスが長すぎます」エラーになることがあります。,
 工具箱:设置_长路径开启步骤,以管理员身份运行下面这条命令后重启系统即可开启（本程序只检测，不会改动系统设置）：,"Run the command below as administrator and restart Windows to enable it (this app only checks, it never changes system settings):",管理者として次のコマンドを実行し、Windows を再起動すると有効になります（本アプリは検出のみで、システム設定は変更しません）：,
@@ -125,3 +115,7 @@
 工具箱:壁纸墙_目录不存在标题,打开目录失败,Cannot open the folder,フォルダーを開けません,
 工具箱:壁纸墙_目录不存在内容,目录不存在或已被移动：{0},The folder does not exist or has been moved: {0},フォルダーが存在しないか、移動されています：{0},
 工具箱:壁纸墙_提示,左键选择，右键勾选，Shift+右键范围勾选，Ctrl+右键范围取消，双击打开目录。,"Left-click selects, right-click checks, Shift+right-click checks a range, Ctrl+right-click unchecks a range, double-click opens the folder.",左クリックで選択、右クリックでチェック、Shift＋右クリックで範囲チェック、Ctrl＋右クリックで範囲解除、ダブルクリックでフォルダーを開きます。,旧版 Tips 原文照搬
+工具箱:操作_解包,解包,Unpack,展開,管理页·操作按钮（阶段三接入）
+工具箱:操作_删除,删除,Delete,削除,
+工具箱:操作_添加到官方备份,添加到官方备份,Copy to official backup,公式バックアップへコピー,
+工具箱:管理页_操作待接入,操作功能将在阶段三接入；当前页面可浏览、筛选、排序与勾选。,"Bulk actions arrive in stage 3; for now you can browse, filter, sort and check wallpapers.",一括操作はフェーズ 3 で追加します。現在は閲覧・絞り込み・並べ替え・チェックができます。,管理页·标题行提示
