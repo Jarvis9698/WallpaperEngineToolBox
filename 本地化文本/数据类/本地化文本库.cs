@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(119)
+                ["工具箱"] = () => new Dictionary<string, string>(121)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -73,7 +73,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:差异_已删除"] = "已删除",
                     ["工具箱:导航_订阅壁纸管理"] = "订阅壁纸管理",
                     ["工具箱:订阅壁纸管理_标题"] = "订阅壁纸管理",
-                    ["工具箱:订阅壁纸管理_说明"] = "创意工坊订阅壁纸的浏览与管理（Wallpaper Engine 的 myprojects）。",
+                    ["工具箱:订阅壁纸管理_说明"] = "创意工坊订阅壁纸的浏览与管理（Steam 创意工坊内容目录；「我的项目」myprojects 也可）。",
                     ["工具箱:导航_本地备份管理"] = "本地备份管理",
                     ["工具箱:本地备份管理_标题"] = "本地备份管理",
                     ["工具箱:本地备份管理_说明"] = "自建备份仓库的浏览与管理；差异变更已独立成一页。",
@@ -99,9 +99,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_选择目录标题"] = "选择目录",
                     ["工具箱:设置_自动识别"] = "自动识别",
                     ["工具箱:设置_订阅壁纸标题"] = "订阅壁纸目录",
-                    ["工具箱:设置_订阅壁纸说明"] = "创意工坊订阅壁纸的存放目录（Wallpaper Engine 的 myprojects）；「自动识别」从安装目录定位。",
+                    ["工具箱:设置_订阅壁纸说明"] = "创意工坊订阅壁纸的存放目录（Steam 的 workshop\\content\\431960，即创意工坊内容目录）；「自动识别」优先定位它，找不到时回落「我的项目」myprojects。",
                     ["工具箱:设置_识别成功_订阅标题"] = "已识别创意工坊目录",
-                    ["工具箱:设置_识别失败_订阅"] = "没能定位创意工坊目录（Wallpaper Engine 的 myprojects）；先确认壁纸引擎装得完整，或用「选择目录」手动指定。",
+                    ["工具箱:设置_识别失败_订阅"] = "没能定位订阅壁纸目录（Steam 创意工坊内容目录与「我的项目」都没找到）；先确认 Steam 与壁纸引擎装得完整，或用「选择目录」手动指定。",
                     ["工具箱:设置_本地备份标题"] = "本地备份目录",
                     ["工具箱:设置_本地备份说明"] = "自行保存的壁纸备份目录，用于差异比对与还原。",
                     ["工具箱:设置_官方备份标题"] = "官方备份目录",
@@ -156,6 +156,8 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_删除"] = "删除",
                     ["工具箱:操作_添加到官方备份"] = "添加到官方备份",
                     ["工具箱:管理页_操作待接入"] = "操作功能将在阶段三接入；当前页面可浏览、筛选、排序与勾选。",
+                    ["工具箱:壁纸墙_加载弹窗标题"] = "正在读取壁纸",
+                    ["工具箱:壁纸墙_加载弹窗内容"] = "正在读取「{0}」目录，请稍候…",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {
@@ -359,7 +361,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(119)
+                ["工具箱"] = () => new Dictionary<string, string>(121)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -397,7 +399,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:差异_已删除"] = "Removed",
                     ["工具箱:导航_订阅壁纸管理"] = "Subscribed wallpapers",
                     ["工具箱:订阅壁纸管理_标题"] = "Subscribed wallpapers",
-                    ["工具箱:订阅壁纸管理_说明"] = "Browsing and managing Workshop-subscribed wallpapers (Wallpaper Engine's myprojects).",
+                    ["工具箱:订阅壁纸管理_说明"] = "Browsing and managing Workshop-subscribed wallpapers (Steam's Workshop content folder; myprojects works too).",
                     ["工具箱:导航_本地备份管理"] = "Local backup",
                     ["工具箱:本地备份管理_标题"] = "Local backup",
                     ["工具箱:本地备份管理_说明"] = "Browsing and managing your own backup folder; diff and changes live on their own page now.",
@@ -423,9 +425,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_选择目录标题"] = "Choose a folder",
                     ["工具箱:设置_自动识别"] = "Auto-detect",
                     ["工具箱:设置_订阅壁纸标题"] = "Subscribed wallpapers",
-                    ["工具箱:设置_订阅壁纸说明"] = "Folder holding wallpapers subscribed from the Workshop (Wallpaper Engine's myprojects); Auto-detect derives it from the install folder.",
+                    ["工具箱:设置_订阅壁纸说明"] = "Folder holding wallpapers subscribed from the Workshop (Steam's workshop\\content\\431960). Auto-detect prefers it and falls back to myprojects (your own projects).",
                     ["工具箱:设置_识别成功_订阅标题"] = "Workshop folder detected",
-                    ["工具箱:设置_识别失败_订阅"] = "Could not locate the Workshop folder (Wallpaper Engine's myprojects): make sure Wallpaper Engine is installed properly, or pick the folder manually.",
+                    ["工具箱:设置_识别失败_订阅"] = "Could not locate the subscribed wallpapers folder (neither the Workshop content folder nor myprojects was found). Make sure Steam and Wallpaper Engine are installed, or pick the folder manually.",
                     ["工具箱:设置_本地备份标题"] = "Local backup",
                     ["工具箱:设置_本地备份说明"] = "Your own wallpaper backup folder — used for diffing and restoring.",
                     ["工具箱:设置_官方备份标题"] = "Official backup",
@@ -480,6 +482,8 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_删除"] = "Delete",
                     ["工具箱:操作_添加到官方备份"] = "Copy to official backup",
                     ["工具箱:管理页_操作待接入"] = "Bulk actions arrive in stage 3; for now you can browse, filter, sort and check wallpapers.",
+                    ["工具箱:壁纸墙_加载弹窗标题"] = "Loading wallpapers",
+                    ["工具箱:壁纸墙_加载弹窗内容"] = "Reading the {0} folder, please wait…",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {
@@ -683,7 +687,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(119)
+                ["工具箱"] = () => new Dictionary<string, string>(121)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -721,7 +725,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:差异_已删除"] = "削除済み",
                     ["工具箱:导航_订阅壁纸管理"] = "購読壁紙の管理",
                     ["工具箱:订阅壁纸管理_标题"] = "購読壁紙の管理",
-                    ["工具箱:订阅壁纸管理_说明"] = "ワークショップで購読した壁紙の閲覧と管理（Wallpaper Engine の myprojects）。",
+                    ["工具箱:订阅壁纸管理_说明"] = "ワークショップで購読した壁紙の閲覧と管理（Steam のワークショップコンテンツフォルダー。myprojects でも可）。",
                     ["工具箱:导航_本地备份管理"] = "ローカルバックアップの管理",
                     ["工具箱:本地备份管理_标题"] = "ローカルバックアップの管理",
                     ["工具箱:本地备份管理_说明"] = "自作バックアップの閲覧と管理。差分と変更は独立したページになりました。",
@@ -747,9 +751,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_选择目录标题"] = "フォルダーを選択",
                     ["工具箱:设置_自动识别"] = "自動検出",
                     ["工具箱:设置_订阅壁纸标题"] = "購読壁紙フォルダー",
-                    ["工具箱:设置_订阅壁纸说明"] = "ワークショップで購読した壁紙のフォルダー（Wallpaper Engine の myprojects）。「自動検出」はインストール先から特定します。",
+                    ["工具箱:设置_订阅壁纸说明"] = "ワークショップで購読した壁紙のフォルダー（Steam の workshop\\content\\431960）。「自動検出」はこちらを優先し、見つからない場合は myprojects（マイプロジェクト）にフォールバックします。",
                     ["工具箱:设置_识别成功_订阅标题"] = "ワークショップフォルダーを検出しました",
-                    ["工具箱:设置_识别失败_订阅"] = "ワークショップフォルダー（Wallpaper Engine の myprojects）を特定できませんでした。壁紙エンジンのインストールを確認するか、手動で選択してください。",
+                    ["工具箱:设置_识别失败_订阅"] = "購読壁紙のフォルダー（ワークショップコンテンツフォルダーと myprojects のいずれも）を特定できませんでした。Steam と壁紙エンジンのインストールを確認するか、手動で選択してください。",
                     ["工具箱:设置_本地备份标题"] = "ローカルバックアップ",
                     ["工具箱:设置_本地备份说明"] = "自分で保存した壁紙バックアップのフォルダー。差分比較と復元に使います。",
                     ["工具箱:设置_官方备份标题"] = "公式バックアップ",
@@ -804,6 +808,8 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_删除"] = "削除",
                     ["工具箱:操作_添加到官方备份"] = "公式バックアップへコピー",
                     ["工具箱:管理页_操作待接入"] = "一括操作はフェーズ 3 で追加します。現在は閲覧・絞り込み・並べ替え・チェックができます。",
+                    ["工具箱:壁纸墙_加载弹窗标题"] = "壁紙を読み込み中",
+                    ["工具箱:壁纸墙_加载弹窗内容"] = "「{0}」フォルダーを読み込んでいます。しばらくお待ちください。",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {

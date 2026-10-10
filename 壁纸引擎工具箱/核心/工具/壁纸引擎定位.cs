@@ -62,6 +62,54 @@ public static class 壁纸引擎定位
     }
 
     /// <summary>
+    /// 定位订阅壁纸目录：**优先 Steam 工坊内容目录**（<c>&lt;Steam 库&gt;\steamapps\workshop\content\431960</c>，这才是 Steam 实际下载订阅壁纸的地方），
+    /// 找不到时回落《定位创意工坊目录》（<c>&lt;安装目录&gt;\projects\myprojects</c>，即「我的项目」）
+    /// <para>两个来源都不存在时返回 null（例如全新安装、还没订阅过任何壁纸）</para>
+    /// </summary>
+    public static string? 定位订阅壁纸目录()
+    {
+        foreach (string 库目录 in 枚举已知库目录())
+        {
+            string 工坊目录 = Path.Combine(库目录, "steamapps", "workshop", "content", 应用标识);
+            if (Directory.Exists(工坊目录))
+            {
+                日志.记录($"订阅壁纸目录已定位：来源<Steam 工坊内容目录>，目录<{工坊目录}>");
+                return 工坊目录;
+            }
+        }
+
+        return 定位创意工坊目录();
+    }
+
+    /// <summary>
+    /// 枚举已知的 Steam 库目录：Steam 注册表登记的库 + 由 Wallpaper Engine 安装目录反推出来的库（去重）
+    /// </summary>
+    private static IEnumerable<string> 枚举已知库目录()
+    {
+        var 已给 = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        if (取注册表字符串(RegistryHive.CurrentUser, RegistryView.Registry64, @"Software\Valve\Steam", "SteamPath") is string Steam目录
+            && Directory.Exists(Steam目录))
+        {
+            foreach (string 库目录 in 枚举库目录(Path.GetFullPath(Steam目录)))
+            {
+                if (已给.Add(库目录))
+                    yield return 库目录;
+            }
+        }
+
+        // 安装目录形如 <库>\steamapps\common\wallpaper_engine，上跳两级即库根
+        if (定位安装目录() is string 安装目录)
+        {
+            string? 公共目录 = Path.GetDirectoryName(Path.GetDirectoryName(安装目录));
+            string? 库根 = 公共目录 is null ? null : Path.GetDirectoryName(公共目录);
+
+            if (库根 is not null && Directory.Exists(库根) && 已给.Add(库根))
+                yield return 库根;
+        }
+    }
+
+    /// <summary>
     /// 定位创意工坊目录（订阅壁纸，安装目录\projects\myprojects）
     /// <para>校验只到"安装目录下的 projects 存在"这一层：用户还没订阅过壁纸时 myprojects 尚未创建，
     /// 但路径仍然是正确路径，是否提示目录不存在交给设置页的缺失提示</para>

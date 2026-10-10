@@ -40,12 +40,16 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     /// <summary>详情面板的预览图目标宽</summary>
     private const int 详情目标宽 = 180;
 
+    /// <summary>加载遮罩的宿主标识（与 壁纸墙.axaml 里 OverlayDialogHost 的 HostId 一致：只覆盖本组件，导航栏不受影响）</summary>
+    private const string 遮罩宿主 = "壁纸墙内容层级";
+
     private readonly 壁纸加载器 _加载器;
     private readonly 可观察文本 _合计文本;
     private readonly 可观察文本 _已选文本;
     private readonly 可观察文本 _空态文本;
     private readonly 可观察文本 _详情类型文本;
     private readonly 可观察文本 _详情分级文本;
+    private readonly 进度条对话框模型 _加载框 = new(宿主: 遮罩宿主);
 
     private int _上次勾选下标 = -1;
     private CancellationTokenSource? _本页取消;
@@ -98,13 +102,13 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     [ObservableProperty]
     private bool _含大众级 = true;
 
-    /// <summary>分级开关：含 13+</summary>
+    /// <summary>分级开关：含 13+（默认关，2026-10-10 用户决策：默认只看大众级）</summary>
     [ObservableProperty]
-    private bool _含限制级 = true;
+    private bool _含限制级;
 
-    /// <summary>分级开关：含 18+</summary>
+    /// <summary>分级开关：含 18+（默认关）</summary>
     [ObservableProperty]
-    private bool _含成人级 = true;
+    private bool _含成人级;
 
     /// <summary>卡片墙的列数（由视图按可用宽度算好写回；Ursa 的虚拟化网格要求固定列数且必须为正）</summary>
     [ObservableProperty]
@@ -159,7 +163,33 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         _本页取消 = new CancellationTokenSource();
 
         刷新状态();
-        await _加载器.加载_异步(_本页取消.Token);
+
+        // 读取期间用遮罩封住页面内容（导航栏在外，仍可切页）
+        if (_加载器.状态 == 枚举_加载状态.加载中)
+        {
+            开启加载框();
+            try
+            {
+                await 等待加载结束_异步(_本页取消.Token);
+            }
+            finally
+            {
+                关闭加载框();
+            }
+        }
+        else if (_加载器.状态 != 枚举_加载状态.已加载)
+        {
+            开启加载框();
+            try
+            {
+                await _加载器.加载_异步(_本页取消.Token);
+            }
+            finally
+            {
+                关闭加载框();
+            }
+        }
+
         重建条目();
         _ = 预热首屏_异步(_本页取消.Token);
     }
@@ -168,6 +198,7 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     public void 离开页面()
     {
         _本页取消?.Cancel();
+        关闭加载框();     // 遮罩只服务本页：切走后立刻收起，别挡住别的页面
     }
 
     /// <summary>重新读取（取消当前读取 → 清空 → 重读），完成后重建列表并预热首屏</summary>
@@ -177,7 +208,16 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         CancellationToken 令牌 = _本页取消?.Token ?? default;
 
         刷新状态();
-        await _加载器.重新加载_异步(令牌);
+        开启加载框();
+        try
+        {
+            await _加载器.重新加载_异步(令牌);
+        }
+        finally
+        {
+            关闭加载框();
+        }
+
         重建条目();
         _ = 预热首屏_异步(令牌);
     }
@@ -269,6 +309,34 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     {
         _ = 取缩略图_异步(条目);
         _ = 预热相邻_异步(条目.下标);
+    }
+
+    /// <summary>打开遮罩式加载指示（标题 + 「正在读取『仓库』目录」+ 真实进度）</summary>
+    private void 开启加载框()
+    {
+        _加载框.若显示进度 = true;
+        _加载框.进度 = 进度值;
+        _加载框.开启加载(
+            本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_加载弹窗标题),
+            本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_加载弹窗内容, 本地化管理器.获取本地化文本(壁纸仓库常量.转换为词条键(仓库))),
+            若为无限进度: false);
+    }
+
+    /// <summary>收起遮罩（没开时无副作用）</summary>
+    private void 关闭加载框()
+    {
+        if (_加载框.若正在加载)
+            _加载框.Close();
+    }
+
+    /// <summary>等加载器离开「加载中」（进入页面时若别的入口已在读，就在这里等）</summary>
+    private async Task 等待加载结束_异步(CancellationToken 令牌)
+    {
+        while (_加载器.状态 == 枚举_加载状态.加载中)
+        {
+            令牌.ThrowIfCancellationRequested();
+            await Task.Delay(120, 令牌);
+        }
     }
 
     private void 范围勾选(int 起点, int 终点, bool 勾选)
@@ -447,6 +515,12 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         {
             进度值 = 进度.总数 <= 0 ? 0 : 进度.已完成 * 100.0 / 进度.总数;
             若加载中 = _加载器.状态 == 枚举_加载状态.加载中;
+
+            if (_加载框.若正在加载)
+            {
+                _加载框.若显示进度 = true;
+                _加载框.进度 = 进度值;
+            }
         });
     }
 
