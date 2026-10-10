@@ -48,12 +48,6 @@
     <PackageReference Include="Semi.Avalonia" Version="12.1.0.1" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Compile Update="0A客户端框架\核心\界面\组件\通知文本块\通知文本块.axaml.cs">
-      <DependentUpon>通知文本块.axaml</DependentUpon>
-    </Compile>
-  </ItemGroup>
-
   <!-- 测试工程存在时才向它暴露内部类型：目录删掉即自动失效，发布产物不受影响（仓库自用件见《框架说明》测试一节） -->
   <ItemGroup Condition="Exists('工具\0A客户端框架测试\0A客户端框架测试.csproj')">
     <InternalsVisibleTo Include="0A客户端框架测试" />
