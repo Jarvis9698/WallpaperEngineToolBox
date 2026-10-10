@@ -2,14 +2,14 @@
 
 ## 一、项目关系
 
-- **老项目（原始版本，只读）**: `D:\@Project\.NET_Framework\WallpaperToolBox`
+- **老项目（原始版本，只读）**: `D:\@Project\.NET_Framework\WallpaperToolBox` —— **本机（E 盘工作机）未拷贝该源码**，行为参考暂以 `项目文档/项目/旧版文档/` 的 5 篇设计解读为准；拷进来后回填本行路径
   - WinForms + .NET Framework 4.7.2 + SunnyUI，版本 0.5.2.4，**只读不可改动**
   - 设计资料（类图/用例图/时序图）已归档到 `项目文档/项目/旧版文档/`，含 5 篇设计解读
-- **老项目拷贝**: `D:\.项目\WallpaperToolBox`（另含一次未完成的 Avalonia 11.2 迁移尝试）
-- **当前项目**: `D:\.项目\壁纸引擎工具箱`（版本 **0.6.0.0**，定义在 `壁纸引擎工具箱.csproj` 的 `AssemblyVersion`/`Version`）
-  - 框架基线 **0.1.0.2**（2026-10-09 增量升级；上游源码拷到 `D:\Desktop\0A客户端框架` 后按下面规则并入）
+- **老项目拷贝**: `D:\.项目\WallpaperToolBox`（原工作机；另含一次未完成的 Avalonia 11.2 迁移尝试）——本机未就位
+- **当前项目**: `E:\.Projects\WallpaperEngineToolBox`（版本 **0.6.0.0**，定义在 `壁纸引擎工具箱.csproj` 的 `AssemblyVersion`/`Version`；2026-10-10 自原工作机 `D:\.项目\壁纸引擎工具箱` 迁到本机 E 盘工作区）
+  - 框架基线 **0.1.0.2**（2026-10-09 增量升级；上游源码在本机 `E:\.Projects\0AClientFramework`，按下面规则并入）
   - 仓库路径锁（`核心/系统/仓库路径锁.cs`）：仓库读取/加载期间 `using (仓库路径锁.锁定(枚举_壁纸仓库.X)) { … }`，设置页据此禁用对应行；阶段二的加载器与批量操作都按这个约定接入
-  - 开发者文档：`项目文档/项目/开发文档/`（总览 · 页面×3 · 功能×4 · 数据模型）——**新增或改动页面 / 功能时同步补文档**（用户明确要求，给多开发者多设备协同与长期回归复习用）
+  - 开发者文档：`项目文档/项目/开发文档/`（总览 · 页面×4 · 功能×5 · 数据模型 · 后端设计）——**新增或改动页面 / 功能时同步补文档**（用户明确要求，给多开发者多设备协同与长期回归复习用）
   - 基于「0A客户端框架」（.NET 10 + Avalonia 12.1.3 + Semi.Avalonia + Ursa + NLog）
   - 工程已改名：`0A客户端框架` → `壁纸引擎工具箱`（框架内层目录仍叫 `0A客户端框架/`，是资源路径的一部分，**不要改**）
   - 远端：Gitee `Jarvis_9698/WallpaperEngineToolbox`，开发在 `开发` 分支
@@ -29,24 +29,38 @@
 | 内层目录名 `0A客户端框架/` | **保持不变**（资源路径的一部分） | 仓库根目录 |
 | `窗口:程序标题` 词条值 | 壁纸引擎工具箱 / Wallpaper Engine Toolbox / … | 本地化文本/表格/窗口.csv |
 
-> 升级步骤（已验证一次）：① 读上游 `项目文档/发布文档/<新版>/发布说明.md` 了解增量；② `diff -rq` 比对后，用"归一化改名再比对"剔掉改名噪声，得到真实的新增/改动清单；③ 新增文件按规则转换后拷入；④ 改动文件逐个看 diff，区分"上游改动"与"我们的本地改动"（如接入点、应用图标、程序标题）——只取上游部分；⑤ `项目文档/框架/` 整目录用上游 `项目文档/`（+ `AI文档/`）替换；⑥ 构建 + 跑应用看日志 + 跑 `工具/0A客户端框架测试`（21 用例）。
+> 升级步骤（已验证一次）：① 读上游 `项目文档/发布文档/<新版>/发布说明.md` 了解增量；② 用"归一化改名再比对"剔掉改名噪声，得到真实的新增/改动清单；③ 新增文件按规则转换后拷入；④ 改动文件逐个看 diff，区分"上游改动"与"我们的本地改动"——只取上游部分；⑤ `项目文档/框架/` 整目录用上游 `项目文档/`（+ `AI文档/`）替换；⑥ 构建 + 跑应用看日志 + 跑 `工具/0A客户端框架测试`（21 用例）。
+>
+> **比对基线**：`E:\.Projects\0AClientFramework`（独立 git 仓库）。注意其**检出可能落后于远端**（本机检出停在 `4384274`，真正的 0.1.0.2 末态是 `master`/`origin/master` 的 `8c10f62`）→ 用 `git -C E:\.Projects\0AClientFramework log --all --oneline -1` 取最新提交，`git archive <提交> | tar -x` 导出后再比对。归一化替换：`_0A客户端框架`→`_壁纸引擎工具箱`、`avares://0A客户端框架/`→`avares://壁纸引擎工具箱/`、`0AProjectIcon`→`应用图标`。
+>
+> **本地对框架的全部改动只有 3 个文件**（2026-10-10 与上游 `8c10f62` 逐一比对确认，升级时按此保留）：
+>
+> | 文件 | 本地改动 |
+> |---|---|
+> | `核心/通用/全局变量.cs` | `进程标识` / `产品名` → `壁纸引擎工具箱` |
+> | `核心/界面/窗口/主窗口视图模型.cs` | 接入点 `演示接入.获取演示根视图模型()` → `new 工具箱根视图模型()`（含 using `_壁纸引擎工具箱.界面`） |
+> | `核心/界面/任务栏图标/任务栏图标.cs` | 托盘图标资源 `0AProjectIcon_256.ico` → `应用图标.ico` |
+>
 
 ## 二、外部环境事实（Wallpaper Engine）
 
 - 主进程名随系统位数变化：**64 位系统是 `wallpaper64`，32 位是 `wallpaper32`**（旧版只认 wallpaper32，所以在 64 位机器上识别失败）；另有 `wallpaperservice32` 服务进程（会话 0，非管理员读不到路径）
 - Steam 应用标识 **431960**；官方备份目录 = `安装目录\projects\backup`（安装目录里就是 myprojects / defaultprojects / backup）
 - 不依赖进程定位安装目录的办法：`HKCU\Software\Valve\Steam` 的 `SteamPath` 拿到 Steam 目录 → 读 `steamapps\libraryfolders.vdf` 里所有 `"path"`（值里的 `\\` 要还原成 `\`）→ 每库里看 `appmanifest_431960.acf` 的 `installdir`（缺省 `wallpaper_engine`）→ `steamapps\common\<installdir>`
-- 静态指针（实测可用，不依赖任何进程）：`HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Steam App 431960` 的 `InstallLocation`（本机只在 **64 位注册表视图**里）；`HKLM\SYSTEM\CurrentControlSet\Services\Wallpaper Engine Service` 的 `ImagePath` = `"C:\WINDOWS\SysWOW64\wallpaperservice32.exe" -p "…\wallpaper_engine\wallpaper64.exe"` —— 服务程序被拷到 SysWOW64，**不能取它所在目录**，要解析 `-p` 后的引号片段
+- 静态指针（实测可用，不依赖任何进程）：`HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Steam App 431960` 的 `InstallLocation`（本机只在 **64 位注册表视图**里）；`HKLM\SYSTEM\CurrentControlSet\Services\Wallpaper Engine Service` 的 `ImagePath` = `"C:\WINDOWS\SysWOW64\wallpaperservice32.exe" -p "…\wallpaper_engine\wallpaper64.exe"` —— 服务程序所在目录是系统目录（32 位机器拷到 SysWOW64、64 位机器在 system32），**不能取它所在目录**，要解析 `-p` 后的引号片段
 - 定位链路（`壁纸引擎工具箱/核心/工具/壁纸引擎定位.cs`）：记忆（设置里已配的备份目录反推）→ Steam 卸载项 → 服务命令行 → Steam 库清单 → 运行进程，**按开销从低到高、命中即停**；每个候选都要过校验（目录存在 + 含 `wallpaper64.exe` / `wallpaper32.exe` / `bin\wallpaperui.exe` 之一），不合格自动降级，命中时记 INFO 日志（含来源名）
-- 本机示例：Steam 在 `D:\Game&Recreation\Steam`，WE 装在第二库 `E:\Steam\steamapps\common\wallpaper_engine`
+- **本机（E 盘工作机，2026-10-10 实测）**：Steam 在 `D:\Steam`（`libraryfolders.vdf` 里两个库：`D:\Steam`、`E:\SteamLibrary`），WE 装在第二库 `E:\SteamLibrary\steamapps\common\wallpaper_engine`；卸载项 `InstallLocation` 与服务 `ImagePath` 的 `-p` 均指向它
+- 本机 `projects\myprojects`（订阅）与 `projects\backup`（官方备份）**目前都是空的** —— 阶段二/三的功能实测前需先放入测试数据（拷几个真实壁纸目录进去即可）
 
 ## 三、参考源码（按需查阅）
 
 | 用途 | 路径 |
 |---|---|
-| Ursa 控件实现与官方 demo | `D:\Desktop\Ursa.Avalonia-main` |
-| Semi 主题令牌与控件样式 | `D:\Desktop\Semi.Avalonia-main` |
-| 老项目行为与素材 | `D:\@Project\.NET_Framework\WallpaperToolBox`（只读） |
+| Ursa 控件实现与官方 demo | `C:\Users\AZIT1\Desktop\Ursa.Avalonia-main`（本机就位） |
+| Semi 主题令牌与控件样式 | **本机未就位**（只有官方 Demo 产物 `C:\Users\AZIT1\Desktop\Semi.Avalonia.Demo.Desktop.win-x64`）；需要时补源码 |
+| 老项目行为与素材 | **本机未就位**（原 `D:\@Project\.NET_Framework\WallpaperToolBox`，只读） |
+| 上游框架源码（增量升级比对用） | `E:\.Projects\0AClientFramework`（0.1.0.2，独立 git 仓库，本机就位） |
+| 绿皮框架（Unity 源项目：本地化 / 管理器出处） | `E:\.Projects\WaghFramework`（本机就位） |
 
 ## 四、协作约定
 
@@ -63,7 +77,7 @@
 4. **导表校验会拦构建**：改 `本地化文本/表格/*.csv` 后列数/引号不对会让构建失败，报错在导表工具输出里（含行号）
 5. **内容自适应宽度 + 运行时改文案 = 会被裁切**：文本宽度由自身测量决定时，切语言后父级不重排子树会沿用旧宽度（曾出现 "Settings" 显示成 "Sett"）。写法：用 `Grid("Auto,*")` + 内容区 `Stretch`，让文本宽度由父级推导
 6. **构建 .slnx 时可能撞导表**：导表工具被并行构建占用会报 `CS2012`；单构建主工程或重试即可
-7. **构建输出在仓库根**：工程文件在仓库根，可执行文件与日志在 `bin/Debug/net10.0/`（`日志/` 为当天日志）。验证脚本放 `D:\.temp\wt_verify.sh`：ASCII 路径，避免 bash 命令行里的中文路径被截断后报"目录不存在"的假象
+7. **构建输出在仓库根**：工程文件在仓库根，可执行文件与日志在 `bin/Debug/net10.0/`（`日志/` 为当天日志）。验证脚本放 `E:\.Projects\_temp\wt_verify.sh`：ASCII 路径，避免 bash 命令行里的中文路径被截断后报"目录不存在"的假象
 8. **Avalonia 12 拖放 API 与旧版不同**：`DragEventArgs.Data` / `IDataObject` 已换成 `DataTransfer`（`IDataTransfer`）；取拖入文件用 `事件参数.DataTransfer.TryGetFiles()`（`Avalonia.Input` 的扩展方法，返回 `IStorageItem[]`），再用 `Avalonia.Platform.Storage` 的 `TryGetLocalPath()` 取本地路径；挂事件用 `DragDrop.SetAllowDrop(控件, true)` + `DragDrop.AddDropHandler(控件, 处理器)`（`DragDrop` 的**静态方法**，不是扩展方法）
 9. **程序化写文件时小心反斜杠被吃掉**：用模板字符串往源码里写 Windows 路径，单个 `\` 会被当转义吃掉（曾把 `@"Software\Valve\Steam"` 写成 `@"SoftwareValveSteam"`，注册表读取静默失败、自动识别直接返回"未找到"）。写完立刻回读源码确认转义
 10. **截图验证要先切页签**：`TabControl` 未选中的页签不参与渲染，验证第二个面板时临时加 `SelectedIndex="1"`，看完连同临时截图代码一起 `git checkout` 还原
