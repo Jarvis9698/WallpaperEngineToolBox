@@ -32,6 +32,20 @@
         <Style Selector="Button.底部入口.选中 TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource ListBoxItemSelectedForeground}" />
         </Style>
+        <!-- 导航收纳开关：与底部入口同款反馈（默认透明、悬停浅底、手型光标），让它在两种状态下都看得出是个按钮 -->
+        <Style Selector="Button.导航开关">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="6" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.导航开关:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ListBoxItemPointeroverBackground}" />
+        </Style>
+        <Style Selector="Button.导航开关:pointerover PathIcon">
+            <Setter Property="Foreground" Value="{DynamicResource SemiGrey8}" />
+        </Style>
     </UserControl.Styles>
     <Grid ColumnDefinitions="Auto,*">
         <!-- 侧栏容器：与 Ursa 官方 demo 一致，用《CardBorder》主题（不手写底色/描边/圆角） -->
@@ -41,8 +55,11 @@
             Padding="8,4"
             Theme="{DynamicResource CardBorder}"
             >
-            <!-- 导航可向左收纳：标题行左侧的按钮挂了 NavMenu.CanToggle，点它即收纳 / 展开（宽度在 ExpandWidth / CollapseWidth 上） -->
+            <!-- 导航可向左收纳：标题行左侧的《导航开关》按钮点一下即收纳 / 展开（宽度在 ExpandWidth / CollapseWidth 上）
+                 状态双向绑定到《若导航收纳》，由视图模型落盘到本地设置，重启保持
+                 注意：不能用 Ursa 的 NavMenu.CanToggle —— 它挂在 PointerPressed 上，放在 NavMenu.Header 里的按钮实测收不到（点击无反应），改由视图代码后置处理 Click -->
             <u:NavMenu
+                x:Name="导航菜单"
                 ExpandWidth="204"
                 CollapseWidth="40"
                 Classes="enable_animation"
@@ -55,11 +72,8 @@
                 <u:NavMenu.Header>
                     <StackPanel Orientation="Horizontal" Spacing="4" Margin="4,4,4,10">
                         <Button
-                            Padding="6"
-                            Background="Transparent"
-                            BorderThickness="0"
-                            Cursor="Hand"
-                            u:NavMenu.CanToggle="True"
+                            Classes="导航开关"
+                            Click="当导航开关点击"
                             ToolTip.Tip="{本地化 {x:Static 本地化文本:本地化键_工具箱.导航_收纳}}"
                             >
                             <PathIcon

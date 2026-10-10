@@ -20,4 +20,7 @@ public partial class 本地设置
 
     /// <summary>壁纸加载的并行线程数（0 = 自动，取 min(4, CPU 核数)；其余按 1~16 收敛）</summary>
     public int 加载线程数 { get; set; }
+
+    /// <summary>左侧导航是否收纳（true = 只显示图标；界面上的收纳按钮切换后即时落盘，重启保持上次状态）</summary>
+    public bool 导航收纳 { get; set; }
 }

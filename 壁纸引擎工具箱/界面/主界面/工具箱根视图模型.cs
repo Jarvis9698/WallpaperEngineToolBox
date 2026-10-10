@@ -1,4 +1,6 @@
 using System.Collections.ObjectModel;
+using System.Threading;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
@@ -6,6 +8,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using _壁纸引擎工具箱.本地化文本;
 using _壁纸引擎工具箱.核心.界面;
+using _壁纸引擎工具箱.核心.本地设置系统;
 
 namespace _壁纸引擎工具箱.界面;
 
@@ -28,9 +31,9 @@ internal partial class 工具箱根视图模型 : ObservableObject
     [ObservableProperty]
     private bool _若在设置页;
 
-    /// <summary>导航栏是否向左收纳（只显示图标；不落盘，重启回到展开）</summary>
+    /// <summary>导航栏是否向左收纳（只显示图标；改动即落盘，重启保持上次状态）</summary>
     [ObservableProperty]
-    private bool _若导航收纳;
+    private bool _若导航收纳 = 本地设置管理器.当前本地设置.导航收纳;
 
     /// <summary>左侧导航的页条目集（不含设置页）</summary>
     public ObservableCollection<页条目> 页条目集 { get; } = new();
@@ -66,6 +69,40 @@ internal partial class 工具箱根视图模型 : ObservableObject
         设置页.刷新();                       // 回读当前值（关闭询问层等外部入口可能改过设置）
         当前页面视图模型 = 设置页;
     }
+
+    /// <summary>
+    /// 收纳状态变化时写入本地设置（导航栏上的收纳按钮切换后即时落盘）
+    /// <para>写盘失败由《本地设置管理器》记报错，不打断界面交互</para>
+    /// </summary>
+    partial void On若导航收纳Changed(bool value)
+    {
+        本地设置 设置 = 本地设置管理器.当前本地设置;
+        if (设置.导航收纳 == value)
+            return;
+
+        设置.导航收纳 = value;
+        _ = 保存收纳状态_异步();
+    }
+
+    /// <summary>
+    /// 串行落盘：连续切换时两次保存不重叠
+    /// <para>写盘是「写临时文件 + 原子替换」，两次保存交错会让先发起的那次把旧值盖回去</para>
+    /// </summary>
+    private static async Task 保存收纳状态_异步()
+    {
+        await 保存闸门.WaitAsync();
+        try
+        {
+            await 本地设置管理器.保存设置_异步();
+        }
+        finally
+        {
+            保存闸门.Release();
+        }
+    }
+
+    /// <summary>本地设置写盘闸门（同一时刻只允许一次保存）</summary>
+    private static readonly SemaphoreSlim 保存闸门 = new(1, 1);
 
     /// <summary>
     /// 从主题资源获取 Semi 图标几何；获取不到时返回空
