@@ -327,12 +327,30 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         }
     }
 
-    /// <summary>卡片进入视口：请求它的缩略图，并顺带预热相邻的若干张</summary>
+    /// <summary>卡片进入视口：请求它的缩略图、挂上动图源（GIF 预览时），并顺带预热相邻的若干张</summary>
     /// <param name="条目">进入视口的卡片</param>
     public void 卡片进入视口(壁纸墙条目 条目)
     {
         _ = 取缩略图_异步(条目);
         _ = 预热相邻_异步(条目.下标);
+        挂上动图(条目);
+    }
+
+    /// <summary>
+    /// 给卡片挂动图源：只认 preview.gif（缺失 / 不是 GIF 就保持静态首帧）
+    /// <para>《文件动图源》每次取流都重新打开文件，因此卡片反复挂载/回收也不会像上游 GifStreamSource 那样报"流已被读过"</para>
+    /// </summary>
+    private static void 挂上动图(壁纸墙条目 条目)
+    {
+        if (条目.卡片动图源 is not null)
+            return;
+
+        string 预览路径 = 条目.数据.预览图完整路径;
+
+        if (!预览路径.EndsWith(".gif", StringComparison.OrdinalIgnoreCase) || !File.Exists(预览路径))
+            return;
+
+        条目.卡片动图源 = new 文件动图源(预览路径);
     }
 
     /// <summary>打开遮罩式加载指示（标题 + 「正在读取『仓库』目录」+ 真实进度）</summary>

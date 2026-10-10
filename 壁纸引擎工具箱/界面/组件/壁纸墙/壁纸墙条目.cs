@@ -1,3 +1,4 @@
+using Avalonia.Labs.Gif;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using _壁纸引擎工具箱.数据结构;
@@ -64,4 +65,12 @@ internal sealed partial class 壁纸墙条目 : ObservableObject
     /// <summary>缩略图（解码完回填；null = 未就绪或没有预览图）</summary>
     [ObservableProperty]
     private Bitmap? _缩略图;
+
+    /// <summary>
+    /// 卡片上的动图源（壁纸的 preview.gif；不是 GIF 时保持 null，卡片显示静态首帧）
+    /// <para>**首次进入视口时挂上**，之后常挂：与框架《图文按钮》演示同一策略（源每次取流都重开文件，
+    /// 滚动挂载会触发上游库的解码异常，由《动图日志降噪》静音）</para>
+    /// </summary>
+    [ObservableProperty]
+    private IGifSource? _卡片动图源;
 }

@@ -89,4 +89,6 @@
 11. **框架《图文按钮》的模板无条件挂 GifImage**：虚拟化墙体反复挂载/回收卡片会反复触发 Avalonia.Labs.Gif 的上游解码异常洪水。壁纸墙仍用《图文按钮》（框架的选择模式 + 勾选角标，2026-10-10 用户决策），代价是洪水；已把框架《动图日志降噪》的**汇总降为调试级**（框架内最小改动，理由写在类注释里），运行日志保持干净
 12. **程序化改表格时小心转义**：往 `本地化文本/表格/*.csv` 批量追加行时，换行若写成**字面**的 `\n`（两个字符）会把多行并成一行，导表报「第 N 行有 29 列，表头为 5 列」；写**真换行**、改完跑一次 `dotnet build` 让导表校验兜住（本轮 2-7 就踩过一次，见提交 aec23c4 前后）
 13. **Shell 的解析名要求规范路径**：设置里存正斜杠 / 混合分隔符时，目录读取、缩略图、打开目录都正常，但 `IFileOperation.PerformOperations` 会直接以 E_INVALIDARG（Value does not fall within the expected range）失败。`文件工具.删除单项` 已用 `Path.GetFullPath` 归一化（2026-10-10，3-3 测试暴露）
-14. **RenderTargetBitmap 截不到 Ursa 弹窗的稳定帧**：覆盖式对话框（Ursa OverlayDialog）的入场动画在离屏渲染里会停在中间帧（面板空、按钮露在框外）；要看对话框真实长相，用真机屏幕抓拍（`GetWindowRect` + `PIL.ImageGrab`，抓前先激活窗口）——2026-10-10 核 3-3 确认框时验证
+14. **验证动图（GIF）必须真机屏幕抓拍**：被别的窗口遮住时，窗口的渲染循环不推进——离屏 `RenderTargetBitmap` 连拍出的帧完全一致，会把"其实在播"误判成"没动"（2026-10-10 踩到）。做法：应用侧把 `Window.Position` + `ClientSize` 写成 ASCII 文件（`rect.txt`），脚本先 `SetForegroundWindow`/让窗口置顶，再 `Graphics.CopyFromScreen` 连抓两帧比对哈希；构建输出也放到 ASCII 目录（`D:\.temp\build_out`）避免脚本里出现中文路径
+15. **PowerShell 5.1 按 ANSI 读 .ps1**：脚本里写中文路径会变乱码（表现为 `Start-Process` 找不到 exe、抓拍存到乱码文件名、`Get-FileHash` 报路径不存在）。脚本内只用 ASCII 路径；要访问中文名文件就用通配符取（`Get-ChildItem 'D:\.temp\build_out\*.exe'`）
+16. **RenderTargetBitmap 截不到 Ursa 弹窗的稳定帧**：覆盖式对话框（Ursa OverlayDialog）的入场动画在离屏渲染里会停在中间帧（面板空、按钮露在框外）；要看对话框真实长相，用真机屏幕抓拍（`GetWindowRect` + `PIL.ImageGrab`，抓前先激活窗口）——2026-10-10 核 3-3 确认框时验证
