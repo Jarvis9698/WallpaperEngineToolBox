@@ -245,7 +245,7 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 操作_删除 = "工具箱:操作_删除";
         /// <summary>「工具箱:操作_添加到官方备份」= 添加到官方备份</summary>
         public const string 操作_添加到官方备份 = "工具箱:操作_添加到官方备份";
-        /// <summary>「工具箱:管理页_操作待接入」= 操作功能将在阶段三接入；当前页面可浏览、筛选、排序与勾选。</summary>
+        /// <summary>「工具箱:管理页_操作待接入」= 勾选壁纸后可按「删除」批量移入回收站（可恢复）；其余操作在后续阶段接入。</summary>
         public const string 管理页_操作待接入 = "工具箱:管理页_操作待接入";
         /// <summary>「工具箱:壁纸墙_加载弹窗标题」= 正在读取壁纸</summary>
         public const string 壁纸墙_加载弹窗标题 = "工具箱:壁纸墙_加载弹窗标题";
@@ -257,6 +257,8 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 操作_完成内容 = "工具箱:操作_完成内容";
         /// <summary>「工具箱:操作_取消内容」= 已取消：完成 {0} / 共 {1}</summary>
         public const string 操作_取消内容 = "工具箱:操作_取消内容";
+        /// <summary>「工具箱:操作_删除_确认内容」= 确定把已勾选的 {0} 个壁纸移入回收站吗？移动后可从回收站恢复。</summary>
+        public const string 操作_删除_确认内容 = "工具箱:操作_删除_确认内容";
     }
 
     /// <summary>字典「框架」的词条键：成员值即完整键「框架:文本标识」</summary>

@@ -146,6 +146,10 @@ public static class 文件工具
     /// <summary>删除单项：IFileOperation + FOF_ALLOWUNDO（进回收站）；失败抛异常（调用方逐项记录）</summary>
     private static void 删除单项(string 路径)
     {
+        // 先归一化路径：设置里可能存着正斜杠或混合分隔符（其余功能照常，但 Shell 的解析名要求规范路径，
+        // 否则 PerformOperations 会以 E_INVALIDARG「Value does not fall within the expected range」失败）
+        路径 = Path.GetFullPath(路径);
+
         IFileOperation 操作 = 回收站互操作.新建操作();
 
         try

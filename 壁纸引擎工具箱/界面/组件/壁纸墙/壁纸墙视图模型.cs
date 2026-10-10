@@ -160,6 +160,15 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     /// <summary>已勾选数量</summary>
     public int 已选数 => 条目集.Count(条目 => 条目.是否勾选);
 
+    /// <summary>是否有勾选（页面操作按钮的可用性用）</summary>
+    public bool 若有勾选 => 已选数 > 0;
+
+    /// <summary>取已勾选的壁纸数据（页面把操作对象交给《批量操作服务》用）</summary>
+    public IReadOnlyList<壁纸> 取已勾选数据()
+    {
+        return 条目集.Where(条目 => 条目.是否勾选).Select(条目 => 条目.数据).ToList();
+    }
+
     /// <summary>
     /// 进入页面：确保加载器已读（幂等）→ 重建列表 → 预热首屏
     /// <para>由壁纸墙视图的 Loaded 调用；离开页面时调 <see cref="离开页面"/> 停掉预热</para>
@@ -471,6 +480,7 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     private void 刷新计数()
     {
         OnPropertyChanged(nameof(已选数));
+        OnPropertyChanged(nameof(若有勾选));
         _已选文本.刷新();
         _合计文本.刷新();
     }

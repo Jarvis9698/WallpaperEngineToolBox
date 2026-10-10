@@ -28,8 +28,9 @@
                     Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_解包}}"
                     IsEnabled="False" />
                 <Button
+                    Command="{Binding 删除已选_异步Command}"
                     Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_删除}}"
-                    IsEnabled="False" />
+                    IsEnabled="{Binding 壁纸墙.若有勾选}" />
                 <Button
                     Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_添加到官方备份}}"
                     IsEnabled="False" />
