@@ -2,7 +2,9 @@ using System;
 using System.IO;
 using System.Linq;
 using Avalonia.Controls;
+using NLog;
 using Avalonia.Input;
+using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using _壁纸引擎工具箱.数据结构;
@@ -20,6 +22,8 @@ namespace _壁纸引擎工具箱.界面;
 /// </summary>
 public partial class 设置视图 : UserControl
 {
+    private static readonly Logger 日志 = LogManager.GetCurrentClassLogger();
+
     public 设置视图()
     {
         InitializeComponent();
@@ -87,6 +91,27 @@ public partial class 设置视图 : UserControl
 
             if (DataContext is 设置视图模型 视图模型)
                 应用(视图模型, 目录);
+        }
+    }
+
+    /// <summary>
+    /// 复制《开启系统长路径支持》的命令：本页只给引导与命令，不代替用户改注册表
+    /// </summary>
+    private async void 复制长路径开启命令(object? 发送者, RoutedEventArgs 事件参数)
+    {
+        string 标题 = 本地化管理器.获取本地化文本(本地化键_工具箱.设置_长路径标题);
+
+        try
+        {
+            if (TopLevel.GetTopLevel(this)?.Clipboard is { } 剪贴板)
+                await 剪贴板.SetTextAsync(长路径支持.开启命令);
+
+            窗口通知.成功_高亮(标题, 本地化管理器.获取本地化文本(本地化键_工具箱.设置_长路径已复制));
+        }
+        catch (Exception 异常)
+        {
+            日志.报错($"复制长路径开启命令失败：{异常}");
+            窗口通知.报错_高亮(标题, 本地化管理器.获取本地化文本(本地化键_工具箱.设置_长路径复制失败));
         }
     }
 

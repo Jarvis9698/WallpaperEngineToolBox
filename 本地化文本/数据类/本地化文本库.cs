@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(102)
+                ["工具箱"] = () => new Dictionary<string, string>(109)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -139,6 +139,13 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_拖入无效标题"] = "无法使用拖入的内容",
                     ["工具箱:设置_路径锁定"] = "仓库读取中，此路径暂不可修改",
                     ["工具箱:设置_拖入无效内容"] = "请把目录（或目录里的任意文件）拖到路径框上。",
+                    ["工具箱:设置_长路径标题"] = "长路径支持",
+                    ["工具箱:设置_长路径未开启"] = "系统未开启长路径支持：壁纸目录层级较深时，复制 / 删除 / 解包等操作可能报「路径太长」。",
+                    ["工具箱:设置_长路径开启步骤"] = "以管理员身份运行下面这条命令后重启系统即可开启（本程序只检测，不会改动系统设置）：",
+                    ["工具箱:设置_长路径复制按钮"] = "复制开启命令",
+                    ["工具箱:设置_长路径已开启"] = "已开启系统长路径支持（LongPathsEnabled = 1）",
+                    ["工具箱:设置_长路径已复制"] = "开启命令已复制到剪贴板",
+                    ["工具箱:设置_长路径复制失败"] = "复制失败，请手动选中命令文本复制",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {
@@ -342,7 +349,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(102)
+                ["工具箱"] = () => new Dictionary<string, string>(109)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -446,6 +453,13 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_拖入无效标题"] = "Cannot use the dropped item",
                     ["工具箱:设置_路径锁定"] = "This folder is locked while its library is being read",
                     ["工具箱:设置_拖入无效内容"] = "Drop a folder (or any file inside it) onto the path box.",
+                    ["工具箱:设置_长路径标题"] = "Long path support",
+                    ["工具箱:设置_长路径未开启"] = "Long path support is off: copying, deleting or unpacking deep wallpaper folders may fail with a path-too-long error.",
+                    ["工具箱:设置_长路径开启步骤"] = "Run the command below as administrator and restart Windows to enable it (this app only checks, it never changes system settings):",
+                    ["工具箱:设置_长路径复制按钮"] = "Copy command",
+                    ["工具箱:设置_长路径已开启"] = "Windows long path support is enabled (LongPathsEnabled = 1)",
+                    ["工具箱:设置_长路径已复制"] = "The command is on your clipboard",
+                    ["工具箱:设置_长路径复制失败"] = "Could not copy — select the command text manually",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {
@@ -649,7 +663,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(5)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(102)
+                ["工具箱"] = () => new Dictionary<string, string>(109)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -753,6 +767,13 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_拖入无效标题"] = "ドロップされた項目は使用できません",
                     ["工具箱:设置_路径锁定"] = "読み込み中はこのフォルダーを変更できません",
                     ["工具箱:设置_拖入无效内容"] = "フォルダー（またはその中の任意のファイル）をパス欄にドロップしてください。",
+                    ["工具箱:设置_长路径标题"] = "長いパスのサポート",
+                    ["工具箱:设置_长路径未开启"] = "長いパスのサポートが無効です。壁紙フォルダーの階層が深いと、コピー／削除／展開で「パスが長すぎます」エラーになることがあります。",
+                    ["工具箱:设置_长路径开启步骤"] = "管理者として次のコマンドを実行し、Windows を再起動すると有効になります（本アプリは検出のみで、システム設定は変更しません）：",
+                    ["工具箱:设置_长路径复制按钮"] = "コマンドをコピー",
+                    ["工具箱:设置_长路径已开启"] = "長いパスのサポートは有効です（LongPathsEnabled = 1）",
+                    ["工具箱:设置_长路径已复制"] = "コマンドをクリップボードにコピーしました",
+                    ["工具箱:设置_长路径复制失败"] = "コピーできませんでした。コマンドを手動で選択してコピーしてください",
                 },
                 ["框架"] = () => new Dictionary<string, string>(15)
                 {

@@ -47,6 +47,9 @@ internal sealed partial class 设置视图模型 : ObservableObject
         OnPropertyChanged(nameof(选中主题));
         OnPropertyChanged(nameof(选中关窗行为));
         OnPropertyChanged(nameof(选中加载线程数));
+        OnPropertyChanged(nameof(若长路径已开启));
+        OnPropertyChanged(nameof(若长路径未开启));
+        OnPropertyChanged(nameof(若长路径就绪));
     }
 
     #region 客户端设置
@@ -368,6 +371,18 @@ internal sealed partial class 设置视图模型 : ObservableObject
     {
         return !string.IsNullOrEmpty(路径) && !Directory.Exists(路径);
     }
+
+    /// <summary>系统是否已开启长路径支持（null = 非 Windows / 读不到；只读检测，不改系统设置）</summary>
+    public bool? 若长路径已开启 => 长路径支持.若系统已开启();
+
+    /// <summary>需要在页面上提示开启长路径（Windows 且检测到未开启）</summary>
+    public bool 若长路径未开启 => 若长路径已开启 == false;
+
+    /// <summary>长路径已就绪（页面上只留一行说明）</summary>
+    public bool 若长路径就绪 => 若长路径已开启 == true;
+
+    /// <summary>开启系统长路径支持的命令（只读展示，可复制）</summary>
+    public string 长路径开启命令 => 长路径支持.开启命令;
 
     #endregion 壁纸路径设置
 }

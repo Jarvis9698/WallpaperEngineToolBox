@@ -16,4 +16,13 @@
       <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}" />
     </application>
   </compatibility>
+
+  <!-- 长路径支持：声明后 .NET 的 IO 支持超过 260 字符的路径。
+       系统侧还需 HKLM\SYSTEM\CurrentControlSet\Control\FileSystem 的 LongPathsEnabled = 1；
+       应用只做只读检测并在设置页给引导，不代替用户改注册表（见《开发文档/后端设计》§7 与《开发文档/功能/长路径支持》）。 -->
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <longPathAware xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">true</longPathAware>
+    </windowsSettings>
+  </application>
 </assembly>

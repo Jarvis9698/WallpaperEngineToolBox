@@ -102,3 +102,11 @@
 工具箱:设置_拖入无效标题,无法使用拖入的内容,Cannot use the dropped item,ドロップされた項目は使用できません,
 工具箱:设置_路径锁定,仓库读取中，此路径暂不可修改,This folder is locked while its library is being read,読み込み中はこのフォルダーを変更できません,
 工具箱:设置_拖入无效内容,请把目录（或目录里的任意文件）拖到路径框上。,"Drop a folder (or any file inside it) onto the path box.",フォルダー（またはその中の任意のファイル）をパス欄にドロップしてください。,
+
+工具箱:设置_长路径标题,长路径支持,Long path support,長いパスのサポート,设置页·路径面板：系统未开启时的提示块标题
+工具箱:设置_长路径未开启,系统未开启长路径支持：壁纸目录层级较深时，复制 / 删除 / 解包等操作可能报「路径太长」。,"Long path support is off: copying, deleting or unpacking deep wallpaper folders may fail with a path-too-long error.",長いパスのサポートが無効です。壁紙フォルダーの階層が深いと、コピー／削除／展開で「パスが長すぎます」エラーになることがあります。,
+工具箱:设置_长路径开启步骤,以管理员身份运行下面这条命令后重启系统即可开启（本程序只检测，不会改动系统设置）：,"Run the command below as administrator and restart Windows to enable it (this app only checks, it never changes system settings):",管理者として次のコマンドを実行し、Windows を再起動すると有効になります（本アプリは検出のみで、システム設定は変更しません）：,
+工具箱:设置_长路径复制按钮,复制开启命令,Copy command,コマンドをコピー,
+工具箱:设置_长路径已开启,已开启系统长路径支持（LongPathsEnabled = 1）,Windows long path support is enabled (LongPathsEnabled = 1),長いパスのサポートは有効です（LongPathsEnabled = 1）,
+工具箱:设置_长路径已复制,开启命令已复制到剪贴板,The command is on your clipboard,コマンドをクリップボードにコピーしました,
+工具箱:设置_长路径复制失败,复制失败，请手动选中命令文本复制,Could not copy — select the command text manually,コピーできませんでした。コマンドを手動で選択してコピーしてください,

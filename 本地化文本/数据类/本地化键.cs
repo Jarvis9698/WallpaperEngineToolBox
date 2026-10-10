@@ -213,6 +213,20 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 设置_路径锁定 = "工具箱:设置_路径锁定";
         /// <summary>「工具箱:设置_拖入无效内容」= 请把目录（或目录里的任意文件）拖到路径框上。</summary>
         public const string 设置_拖入无效内容 = "工具箱:设置_拖入无效内容";
+        /// <summary>「工具箱:设置_长路径标题」= 长路径支持</summary>
+        public const string 设置_长路径标题 = "工具箱:设置_长路径标题";
+        /// <summary>「工具箱:设置_长路径未开启」= 系统未开启长路径支持：壁纸目录层级较深时，复制 / 删除 / 解包等操作可能报「路径太长」。</summary>
+        public const string 设置_长路径未开启 = "工具箱:设置_长路径未开启";
+        /// <summary>「工具箱:设置_长路径开启步骤」= 以管理员身份运行下面这条命令后重启系统即可开启（本程序只检测，不会改动系统设置）：</summary>
+        public const string 设置_长路径开启步骤 = "工具箱:设置_长路径开启步骤";
+        /// <summary>「工具箱:设置_长路径复制按钮」= 复制开启命令</summary>
+        public const string 设置_长路径复制按钮 = "工具箱:设置_长路径复制按钮";
+        /// <summary>「工具箱:设置_长路径已开启」= 已开启系统长路径支持（LongPathsEnabled = 1）</summary>
+        public const string 设置_长路径已开启 = "工具箱:设置_长路径已开启";
+        /// <summary>「工具箱:设置_长路径已复制」= 开启命令已复制到剪贴板</summary>
+        public const string 设置_长路径已复制 = "工具箱:设置_长路径已复制";
+        /// <summary>「工具箱:设置_长路径复制失败」= 复制失败，请手动选中命令文本复制</summary>
+        public const string 设置_长路径复制失败 = "工具箱:设置_长路径复制失败";
     }
 
     /// <summary>字典「框架」的词条键：成员值即完整键「框架:文本标识」</summary>
