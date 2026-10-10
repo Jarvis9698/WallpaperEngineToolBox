@@ -100,3 +100,6 @@
 21. **Ursa 的 `Classes="enable_animation"` 会把导航整栏上下推**：它的 `NavMenuSizeAnimations` 用 `SizeAnimationHelper` 同时动画 NavMenu 的 **Width 和 Height**；动画期间 Height 被设成「内容高度」（约 346），而 NavMenu 本来被父级拉伸到窗口高度（约 750），于是整栏在父级里被重新摆放（实测 `Bounds.Y` 从 4.8 一路飘到 393.6）。加上两态期望高度本来就不同（收纳态 Ursa 给图标加 `0,8` 边距，条目 40 → 52，六条目差 72px），观感就是"内容上下窜"。改法：去掉该类，自己在 NavMenu 上挂 `DoubleTransition Property="Width"`（0.3s CubicEaseInOut），并在 `NavMenu.Styles` 里把 `Border#PART_Border` 高度钉成 40、去掉收纳态图标的 `0,8` 边距，做到两态条目等高（2026-10-10 踩到并修复）
 22. **快速连拍屏幕会把界面拍成"残影"**：连续 `CopyFromScreen` 抓同一窗口时，抓到的可能是合成器里过期的帧（表现为条目高亮框宽出一大截、图标错位），而应用自渲染的同一时刻画面是正常的。判断界面问题优先用应用侧 `RenderTargetBitmap` 渲染图 + 几何数据（`Bounds`/`DesiredSize`）核对，屏幕抓拍只用于确认"动图/动画是否在动"
 
+23. **切页卡顿的真凶是"页面视图重建 + 卡片重新物化"**：外壳内容区用 `ContentControl` 绑视图模型时，切页会销毁并重建页面视图；《壁纸墙》每次进入还会 `重建条目()`（新对象）→ 虚拟化网格重新物化约 50 张卡片控件（Debug 实测 71~78ms，挂调试器放大成几秒）。修法：① 外壳改成 Panel + 视图缓存（切页只切 `IsVisible`）；② `重建条目()` 先比对条件与加载器的《数据版本》，没变直接返回。另外 **`Children.Add` 之后不能立刻到视觉树里找页面组件**（模板还没应用，`GetVisualDescendants()` 找不到），首次显示通知要 `Dispatcher.Post(..., DispatcherPriority.Loaded)` 推迟（2026-10-10 修）
+24. **页面组件别用 `Loaded` / `Unloaded` 当进入 / 离开**：视图被外壳缓存后它们只在第一次来一次。项目里用《接口_页面生命周期》（`当页面显示_异步` / `当页面隐藏`），由外壳在切页时对页面视图的视觉树找实现者逐个通知
+
