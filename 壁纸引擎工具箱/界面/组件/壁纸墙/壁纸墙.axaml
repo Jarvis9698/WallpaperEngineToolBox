@@ -21,8 +21,8 @@
     </UserControl.Styles>
 
     <Panel>
-        <Grid ColumnDefinitions="*,240" ColumnSpacing="12">
-        <Grid Grid.Column="0" RowDefinitions="Auto,*" RowSpacing="8">
+        <Grid ColumnDefinitions="*,240" ColumnSpacing="10">
+        <Grid Grid.Column="0" RowDefinitions="Auto,*" RowSpacing="10">
 
             <!-- 工具条：分级三开关 / 排序 / 全选 / 重新读取 + 进度与计数 -->
             <Border
