@@ -31,7 +31,7 @@
 
 > 升级步骤（已验证一次）：① 读上游 `项目文档/发布文档/<新版>/发布说明.md` 了解增量；② 用"归一化改名再比对"剔掉改名噪声，得到真实的新增/改动清单；③ 新增文件按规则转换后拷入；④ 改动文件逐个看 diff，区分"上游改动"与"我们的本地改动"——只取上游部分；⑤ `项目文档/框架/` 整目录用上游 `项目文档/`（+ `AI文档/`）替换；⑥ 构建 + 跑应用看日志 + 跑 `工具/0A客户端框架测试`（21 用例）。
 >
-> **比对基线**：`E:\.Projects\0AClientFramework`（独立 git 仓库，远端 `gitee.com/Jarvis_9698/0-aclient-framework`）。0.1.0.2 的末态提交是 `8c10f62`（tag `v0.1.0.2` = `8c10f62`，在 `开发` / `master` 上）；**2026-10-10 已把本机检出快进到 `开发` = `8c10f62`**（原检出停在 `4384274`，落后 4 个提交）。升级时先 `git fetch --all` 再用 `git log --all --oneline -1` 取最新提交，`git archive <提交> | tar -x` 导出后比对。归一化替换：`_0A客户端框架`→`_壁纸引擎工具箱`、`avares://0A客户端框架/`→`avares://壁纸引擎工具箱/`、`0AProjectIcon`→`应用图标`。
+> **比对基线（只读）**：`E:\.Projects\0AClientFramework`（独立 git 仓库，远端 `gitee.com/Jarvis_9698/0-aclient-framework`；**该仓由另外的 AI 维护——本项目助手不拉取、不切分支、不改其工作区**，只按需读取）。0.1.0.2 的末态提交是 `8c10f62`（tag `v0.1.0.2`；`开发` / `master` 均含，另含「界面预热」等中间提交）。比对流程：`git -C E:\.Projects\0AClientFramework log --all --oneline -1` 取最新提交 → `git archive <提交> | tar -x` 导出 → 归一化替换后 `diff -rq`。归一化替换：`_0A客户端框架`→`_壁纸引擎工具箱`、`avares://0A客户端框架/`→`avares://壁纸引擎工具箱/`、`0AProjectIcon`→`应用图标`。
 >
 > **本地对框架的全部改动只有 3 个文件**（2026-10-10 与上游 `8c10f62` 逐一比对确认，升级时按此保留）：
 >
@@ -59,8 +59,8 @@
 | Ursa 控件实现与官方 demo | `C:\Users\AZIT1\Desktop\Ursa.Avalonia-main`（本机就位） |
 | Semi 主题令牌与控件样式 | **本机未就位**（只有官方 Demo 产物 `C:\Users\AZIT1\Desktop\Semi.Avalonia.Demo.Desktop.win-x64`）；需要时补源码 |
 | 老项目行为与素材 | **本机未就位**（原 `D:\@Project\.NET_Framework\WallpaperToolBox`，只读） |
-| 上游框架源码（增量升级比对用） | `E:\.Projects\0AClientFramework`（0.1.0.2，独立 git 仓库，本机就位） |
-| 绿皮框架（Unity 源项目：本地化 / 管理器出处） | `E:\.Projects\WaghFramework`（本机就位） |
+| 上游框架源码（增量升级比对用） | `E:\.Projects\0AClientFramework`（0.1.0.2，独立 git 仓库）—— **由另外的 AI 维护，本项目助手只读**：不拉取、不切分支、不动它的工作区 |
+| 绿皮框架（Unity 源项目：本地化 / 管理器出处） | `E:\.Projects\WaghFramework`—— 同样归另外的 AI 维护，只读参考 |
 
 ## 四、协作约定
 
@@ -68,6 +68,7 @@
 2. 框架自带文档只读，不改；确需改框架代码时，改动要小、要记进提交信息
 3. 完成后必须验证：`dotnet build` 0 警告 0 错误 + 运行日志零告警；涉及界面时附渲染验证
 4. 临时诊断代码用完必须清理，并在提交前做残留检查
+5. **工作范围只限本项目与 Ursa 源码**：上游框架（`0AClientFramework`）、绿皮框架（`WaghFramework`）等其他项目由另外的 AI 负责，本项目助手只读不写（不拉取、不提交、不切分支、不改其文件）；本项目内部的 git 操作照常自行完成并推送
 
 ## 五、开发提示（踩过的坑）
 
