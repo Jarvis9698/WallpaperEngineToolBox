@@ -120,6 +120,10 @@
                         Command="{Binding 同步_异步Command}"
                         Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_同步}}"
                         IsEnabled="{Binding 是否可操作}" />
+                    <Button
+                        Command="{Binding 撤销_异步Command}"
+                        Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_撤销更改}}"
+                        IsEnabled="{Binding 是否可操作}" />
                 </StackPanel>
             </Border>
         </Grid>

@@ -164,6 +164,21 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
         await 比对_异步();
     }
 
+    /// <summary>
+    /// 撤销更改（4-4）：把本地备份的状态还原回两个源目录，完成后重新比对刷新三栏
+    /// </summary>
+    [RelayCommand]
+    private async Task 撤销_异步()
+    {
+        IReadOnlyList<壁纸差异项> 目标 = 取已勾选();
+        if (目标.Count == 0)
+            return;
+
+        await 回滚操作.撤销_异步(目标);
+
+        await 比对_异步();
+    }
+
     /// <summary>三栏勾选项合并（同一标识只会出现在一栏里）</summary>
     private IReadOnlyList<壁纸差异项> 取已勾选()
     {
