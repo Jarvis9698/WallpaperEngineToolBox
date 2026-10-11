@@ -121,3 +121,5 @@
 33. **比对控件颜色必须在「可用态」下比**：Semi 按钮的 `:disabled` 样式直接改 **ContentPresenter** 的前景色（灰），会把 Button 上的本地值/类样式盖掉——按钮禁用时比色只会得到「都没变色」的假结论（2026-10-11 给删除按钮加 `Classes="Warning"` 时踩到：先造出可用态，才量到橙 `#ae43`）。另：`Classes="Warning"`（Semi 的 `^.Warning…` 选择器）在本项目主题链里**是生效的**，但不写类、直接给 `Foreground="{DynamicResource SemiColorWarning}"` 更直白，也不用赌上游类名；同理 `Classes="accent"` 在本项目里没有任何主题定义它（别照抄），要强调色就直接引语义色键
 
 34. **Ursa 的 `VirtualizingUniformGrid` 列数一变就全量回收**：`OnColumnsChanged()` 里 `RecycleAllElements` + `InvalidateMeasure`，已物化的卡片（约 50 张）全部丢回池子再重物化 —— 实测一次 ~150~300ms 的 UI 线程停顿。**所以绝不能在连续尺寸变化（动画 / 拖窗口）里改 `Columns`**：先记最新宽度、停稳（250ms 静默）再算一次；但**首次布局要立刻算**（否则先按默认 4 列排一遍再跳，看得见闪）。2026-10-11 修「导航收纳卡顿」就是这个坑：一次收纳跳 2 次列数 = 动画被打断两次
+
+35. **《DispatcherTimer》别用来做「等界面停稳」这类定时**：它跑在界面线程的队列里，页面一忙（GIF 解码、卡片重物化、缩略图）就被整体压后——实测 `Background`（默认）会被饿到「好几秒」、`Normal` / `Render` 也还晚 ~270ms（同一时刻线程池计时器误差只有几毫秒）。需要「到点就落地」的场合：**线程池计时器（`System.Threading.Timer` / `Task.Delay`）计时 → `Dispatcher.UIThread.Post(动作, DispatcherPriority.Send)` 投回界面线程**（Send 直接进即时队列，不排在渲染/布局后面）。2026-10-11 修「收纳动画后列数几秒才刷新」就是换掉了 DispatcherTimer

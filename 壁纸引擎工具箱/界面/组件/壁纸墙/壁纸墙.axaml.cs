@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Threading;
@@ -31,12 +32,10 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
         同步遮罩宿主();
         DataContextChanged += (_, _) => 同步遮罩宿主();
 
-        _列数去抖.Interval = TimeSpan.FromMilliseconds(250);
-        _列数去抖.Tick += (_, _) =>
+        _列数去抖 = new System.Threading.Timer(_ =>
         {
-            _列数去抖.Stop();
-            应用列数();
-        };
+            Dispatcher.UIThread.Post(应用列数, DispatcherPriority.Send);
+        });
     }
 
     /// <summary>
@@ -72,9 +71,12 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
     /// <summary>卡片格宽（与 XAML 里的 ItemWidth 保持一致）</summary>
     private const double 卡片宽 = 117;
 
-    /// <summary>列数去抖：收纳动画 / 拖拽窗口时尺寸每帧都在变，而 Ursa 的网格【列数一变就把已物化卡片全量回收重物化】（实测一次 ~150~250ms），
-    /// 所以连续变化期间只记最新宽度，等停稳（250ms 静默）再算一次列数（见《页面/壁纸墙组件》「列数去抖」）</summary>
-    private readonly DispatcherTimer _列数去抖 = new();
+    /// <summary>列数去抖：收纳动画 / 拖拽窗口时尺寸每帧都在变，而 Ursa 的网格【列数一变就把已物化卡片全量回收重物化】（实测一次 ~150~300ms），
+    /// 所以连续变化期间只记最新宽度，等停稳（250ms 静默）再算一次列数（见《页面/壁纸墙组件》「列数去抖」）
+    /// <para>**不能用《DispatcherTimer》**：它跑在界面线程的队列里，页面一忙（GIF 解码 / 卡片重物化）就会被压后——
+    /// 实测 Background 会被饿到「好几秒」（用户实测反馈）、Normal / Render 也还要晚 ~270ms；改成线程池计时器（不受界面忙影响），
+    /// 到点后用《Send》优先级投回界面线程落地</para></summary>
+    private readonly System.Threading.Timer _列数去抖;
 
     /// <summary>去抖期间攒下来的最新可用宽度</summary>
     private double _最新可用宽;
@@ -82,10 +84,17 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
     /// <summary>是否已经按宽度算过一次列数（首次要立刻算，别让卡片先用默认列数排一遍再跳）</summary>
     private bool _已按宽度算过列数;
 
+    /// <summary>是否有等着应用的列数变化</summary>
+    private bool _有待应用的变化;
+
+    /// <summary>等着应用的目标列数（-1 = 没有waiting）：宽度抖动但算出来还是这个数时，不去重启去抖（比如动画结束后滚动条出现那一下）</summary>
+    private int _待应用列数 = -1;
+
+
     /// <summary>墙尺寸变化：记下最新宽度；首次立刻算列数，之后交给去抖（列数必须是正数，Ursa 网格会校验）</summary>
     private void 当墙尺寸变化(object? 发送者, SizeChangedEventArgs 事件参数)
     {
-        if (模型 is null)
+        if (模型 is not { } 视图模型)
             return;
 
         _最新可用宽 = 事件参数.NewSize.Width - 12;
@@ -96,9 +105,27 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
             return;
         }
 
-        _列数去抖.Stop();
-        _列数去抖.Start();
+        int 目标列数 = 算列数();
+
+        if (目标列数 == 视图模型.列数)
+        {
+            // 宽度变了但列数不变（拖窗口最常见）：没必要排这一趟活，别白白重物化
+            _列数去抖.Change(Timeout.Infinite, Timeout.Infinite);
+            _有待应用的变化 = false;
+            _待应用列数 = -1;
+            return;
+        }
+
+        if (_有待应用的变化 && 目标列数 == _待应用列数)
+            return;      // 目标没变（动画结束后的宽度抖动）：让已经排好的那一次照常到点落地，不再往后推
+
+        _有待应用的变化 = true;
+        _待应用列数 = 目标列数;
+        _列数去抖.Change(250, Timeout.Infinite);      // 每次变化重新计时（重入安全：threading 计时器可并发 Change）
     }
+
+    /// <summary>按攒下来的宽度算列数（永远 ≥ 1：Ursa 网格的 Columns 校验为正数）</summary>
+    private int 算列数() => Math.Max(1, (int)(_最新可用宽 / 卡片宽));
 
     /// <summary>按攒下来的宽度算一次列数并写回（列数为正；没变就不写，免得白白触发绑定）</summary>
     private void 应用列数()
@@ -107,7 +134,11 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
             return;
 
         _已按宽度算过列数 = true;
-        int 列数 = Math.Max(1, (int)(_最新可用宽 / 卡片宽));
+        _有待应用的变化 = false;
+        _待应用列数 = -1;
+        _列数去抖.Change(Timeout.Infinite, Timeout.Infinite);
+
+        int 列数 = 算列数();
 
         if (列数 != 视图模型.列数)
             视图模型.列数 = 列数;
