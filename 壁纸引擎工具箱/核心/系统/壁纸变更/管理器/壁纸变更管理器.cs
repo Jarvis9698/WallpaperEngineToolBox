@@ -35,6 +35,14 @@ public sealed class 壁纸变更管理器
     /// <summary>最近一次比对完成的时间（供排查与界面显示）</summary>
     public DateTime 上次比对时间 { get; private set; } = DateTime.MinValue;
 
+    private readonly 事件<(枚举_比对阶段 阶段, double 百分比)> _当比对进度变化 = new();
+
+    /// <summary>
+    /// 比对进度（阶段 + 0~100）：读取三仓库 0~60（每个仓库 20）、比对 60~70、刷新三栏 70~100（每栏 10）
+    /// <para>可能从后台线程触发，界面订阅者自行切回 UI 线程（与《壁纸加载器》的进度事件同规矩）</para>
+    /// </summary>
+    public 接口_只读事件<(枚举_比对阶段 阶段, double 百分比)> 当比对进度变化 => _当比对进度变化;
+
     private 壁纸变更管理器()
     {
     }
@@ -49,18 +57,18 @@ public sealed class 壁纸变更管理器
         壁纸加载器 官方 = 壁纸管理器.实例.取加载器(枚举_壁纸仓库.官方备份);
         壁纸加载器 本地 = 壁纸管理器.实例.取加载器(枚举_壁纸仓库.本地备份);
 
-        await 订阅.加载_异步(令牌);
-        await 官方.加载_异步(令牌);
-        await 本地.加载_异步(令牌);
+        await 带进度加载_异步(订阅, 0, 20, 令牌);
+        await 带进度加载_异步(官方, 20, 40, 令牌);
+        await 带进度加载_异步(本地, 40, 60, 令牌);
 
         Stopwatch 表 = Stopwatch.StartNew();
 
         (List<壁纸差异项> 新增项, List<壁纸差异项> 变更项, List<壁纸差异项> 已删除项) =
-            await Task.Run(() => 比对(取全量(订阅), 取全量(官方), 取全量(本地)), 令牌);
+            await Task.Run(() => 比对(取全量(订阅), 取全量(官方), 取全量(本地), 比例 => 报告(枚举_比对阶段.比对, 60 + 10 * 比例)), 令牌);
 
-        await 灌入_异步(新增, 新增项, 令牌);
-        await 灌入_异步(变更, 变更项, 令牌);
-        await 灌入_异步(已删除, 已删除项, 令牌);
+        await 带进度灌入_异步(新增, 新增项, 70, 80, 令牌);
+        await 带进度灌入_异步(变更, 变更项, 80, 90, 令牌);
+        await 带进度灌入_异步(已删除, 已删除项, 90, 100, 令牌);
 
         上次比对时间 = DateTime.Now;
         日志.记录($"三源比对完成：新增 {新增项.Count}、变更 {变更项.Count}、已删除 {已删除项.Count}，耗时 {表.ElapsedMilliseconds} ms。");
@@ -78,17 +86,34 @@ public sealed class 壁纸变更管理器
     private static (List<壁纸差异项> 新增, List<壁纸差异项> 变更, List<壁纸差异项> 已删除) 比对(
         IReadOnlyList<壁纸> 订阅,
         IReadOnlyList<壁纸> 官方备份,
-        IReadOnlyList<壁纸> 本地备份)
+        IReadOnlyList<壁纸> 本地备份,
+        Action<double>? 报告比例 = null)
     {
+        int 总数 = 订阅.Count + 官方备份.Count + 本地备份.Count;
+        int 已完成 = 0;
+
+        void 记一笔()
+        {
+            已完成++;
+
+            if (总数 > 0 && 已完成 % 32 == 0)
+                报告比例?.Invoke((double)已完成 / 总数);
+        }
+
         Dictionary<string, 壁纸> 合并 = new(StringComparer.OrdinalIgnoreCase);
 
         foreach (壁纸 项 in 订阅)
+        {
             合并[项.标识] = 项;
+            记一笔();
+        }
 
         foreach (壁纸 项 in 官方备份)
         {
             if (!合并.ContainsKey(项.标识))
                 合并[项.标识] = 项;
+
+            记一笔();
         }
 
         List<壁纸差异项> 变更 = new();
@@ -96,6 +121,8 @@ public sealed class 壁纸变更管理器
 
         foreach (壁纸 项 in 本地备份)
         {
+            记一笔();
+
             if (合并.TryGetValue(项.标识, out 壁纸? 源))
             {
                 if (源.最后修改时间 > 项.最后修改时间)
@@ -113,7 +140,55 @@ public sealed class 壁纸变更管理器
             .Select(项 => new 壁纸差异项(项, 项.仓库, 枚举_差异类型.新增))
             .ToList();
 
+        报告比例?.Invoke(1);
+
         return (新增, 变更, 已删除);
+    }
+
+    /// <summary>报告进度（夹在 0~100）</summary>
+    private void 报告(枚举_比对阶段 阶段, double 百分比)
+    {
+        _当比对进度变化.触发((阶段, Math.Clamp(百分比, 0, 100)));
+    }
+
+    /// <summary>加载一个仓库，并把它的解析进度映射到 [起点, 终点] 这段区间（已读过的仓库直接落到终点）</summary>
+    private async Task 带进度加载_异步(壁纸加载器 加载器, double 起点, double 终点, CancellationToken 令牌)
+    {
+        void 当加载进度((int 已完成, int 总数) 进度)
+        {
+            double 比例 = 进度.总数 <= 0 ? 1 : (double)进度.已完成 / 进度.总数;
+            报告(枚举_比对阶段.读取仓库, 起点 + (终点 - 起点) * 比例);
+        }
+
+        加载器.当进度变化.订阅(当加载进度);
+
+        try
+        {
+            await 加载器.加载_异步(令牌);
+            报告(枚举_比对阶段.读取仓库, 终点);
+        }
+        finally
+        {
+            加载器.当进度变化.退订(当加载进度);
+        }
+    }
+
+    /// <summary>灌一栏，并把分批灌入的进度映射到 [起点, 终点] 这段区间</summary>
+    private async Task 带进度灌入_异步(数据集合属性<壁纸差异项> 目标, IReadOnlyList<壁纸差异项> 列表, double 起点, double 终点, CancellationToken 令牌)
+    {
+        void 当灌入进度(double 百分比) => 报告(枚举_比对阶段.刷新三栏, 起点 + (终点 - 起点) * (百分比 / 100.0));
+
+        目标.进度回调.订阅(当灌入进度);
+
+        try
+        {
+            await 灌入_异步(目标, 列表, 令牌);
+            报告(枚举_比对阶段.刷新三栏, 终点);
+        }
+        finally
+        {
+            目标.进度回调.退订(当灌入进度);
+        }
     }
 
     /// <summary>把清单灌进《数据集合属性》并等它灌完（分批灌入，界面不卡）</summary>

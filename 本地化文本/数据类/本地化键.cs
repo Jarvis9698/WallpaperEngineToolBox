@@ -117,8 +117,12 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 差异变更_列_变更 = "工具箱:差异变更_列_变更";
         /// <summary>「工具箱:差异变更_列_已删除」= 已删除</summary>
         public const string 差异变更_列_已删除 = "工具箱:差异变更_列_已删除";
-        /// <summary>「工具箱:差异变更_比对中」= 正在比对三个仓库…</summary>
+        /// <summary>「工具箱:差异变更_比对中」= 正在比对差异…</summary>
         public const string 差异变更_比对中 = "工具箱:差异变更_比对中";
+        /// <summary>「工具箱:差异变更_阶段_读取」= 正在读取三个仓库…</summary>
+        public const string 差异变更_阶段_读取 = "工具箱:差异变更_阶段_读取";
+        /// <summary>「工具箱:差异变更_阶段_刷新」= 正在刷新三栏…</summary>
+        public const string 差异变更_阶段_刷新 = "工具箱:差异变更_阶段_刷新";
         /// <summary>「工具箱:差异变更_空栏」= 没有</summary>
         public const string 差异变更_空栏 = "工具箱:差异变更_空栏";
         /// <summary>「工具箱:差异变更_来源」= 来源：{0}</summary>
