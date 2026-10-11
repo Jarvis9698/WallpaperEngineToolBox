@@ -85,8 +85,8 @@
                                 <ItemsPanelTemplate>
                                     <u:VirtualizingUniformGrid
                                         Columns="{Binding 列数}"
-                                        ItemWidth="123"
-                                        ItemHeight="147"
+                                        ItemWidth="117"
+                                        ItemHeight="138"
                                         UniformItemHeight="True"
                                         CacheLength="0.5" />
                                 </ItemsPanelTemplate>
@@ -104,7 +104,8 @@
                                             图片圆角="6"
                                             图片宽度="106"
                                             图片高度="106"
-                                            Padding="6"
+                                            Padding="3"
+                                            图文间距="3"
                                             启用选择="True"
                                             是否选中="{Binding 框架是否选中, Mode=TwoWay}"
                                             选中颜色="{x:Null}"
