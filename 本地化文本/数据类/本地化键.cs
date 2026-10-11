@@ -231,6 +231,8 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 壁纸墙_空目录 = "工具箱:壁纸墙_空目录";
         /// <summary>「工具箱:壁纸墙_去设置」= 去设置</summary>
         public const string 壁纸墙_去设置 = "工具箱:壁纸墙_去设置";
+        /// <summary>「工具箱:壁纸墙_详情_标题」= 壁纸信息</summary>
+        public const string 壁纸墙_详情_标题 = "工具箱:壁纸墙_详情_标题";
         /// <summary>「工具箱:壁纸墙_详情_未选择」= 未选择壁纸</summary>
         public const string 壁纸墙_详情_未选择 = "工具箱:壁纸墙_详情_未选择";
         /// <summary>「工具箱:壁纸墙_详情_类型」= 壁纸类型：{0}</summary>

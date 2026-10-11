@@ -22,7 +22,8 @@
     </UserControl.Styles>
 
     <Panel>
-        <Grid ColumnDefinitions="*,240" ColumnSpacing="10">
+        <!-- 右侧详情面板：宽度按预览图定（180 + 左右内边距 12×2），内容整体居中 -->
+        <Grid ColumnDefinitions="*,204" ColumnSpacing="10">
         <Grid Grid.Column="0" RowDefinitions="Auto,*" RowSpacing="10">
 
             <!-- 工具条：分级三开关 / 排序 / 全选 / 重新读取 + 进度与计数 -->
@@ -150,9 +151,16 @@
             BorderBrush="{DynamicResource SemiColorBorder}"
             BorderThickness="1"
             CornerRadius="8">
-            <StackPanel Spacing="10">
+            <StackPanel HorizontalAlignment="Center" Spacing="10">
                 <TextBlock
+                    FontWeight="SemiBold"
+                    HorizontalAlignment="Center"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_详情_标题}}" />
+
+                <TextBlock
+                    HorizontalAlignment="Center"
                     Opacity="0.75"
+                    TextAlignment="Center"
                     Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_详情_未选择}}"
                     TextWrapping="Wrap"
                     IsVisible="{Binding !若已选详情}" />
@@ -160,7 +168,7 @@
                 <StackPanel Spacing="8" IsVisible="{Binding 若已选详情}">
                     <Border
                         Width="180" Height="180"
-                        HorizontalAlignment="Left"
+                        HorizontalAlignment="Center"
                         Background="{DynamicResource SemiColorFill1}"
                         ClipToBounds="True"
                         CornerRadius="6">
@@ -169,10 +177,15 @@
                             <gif:GifImage Source="{Binding 详情动图源}" Stretch="UniformToFill" IsVisible="{Binding 若详情有动图}" />
                         </Panel>
                     </Border>
-                    <TextBlock FontWeight="SemiBold" Text="{Binding 当前详情条目.名称}" TextWrapping="Wrap" />
-                    <TextBlock Opacity="0.75" Text="{Binding 当前详情条目.大小文本}" />
-                    <TextBlock Opacity="0.75" Text="{Binding 详情分级文本^}" />
-                    <TextBlock Opacity="0.75" Text="{Binding 详情类型文本^}" />
+                    <TextBlock
+                        FontWeight="SemiBold"
+                        HorizontalAlignment="Center"
+                        Text="{Binding 当前详情条目.名称}"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 当前详情条目.大小文本}" TextAlignment="Center" TextWrapping="Wrap" />
+                    <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情分级文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                    <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情类型文本^}" TextAlignment="Center" TextWrapping="Wrap" />
                 </StackPanel>
             </StackPanel>
         </Border>
