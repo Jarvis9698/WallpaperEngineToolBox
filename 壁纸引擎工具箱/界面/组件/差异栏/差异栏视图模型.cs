@@ -5,6 +5,7 @@ using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using _壁纸引擎工具箱.本地化文本;
+using _壁纸引擎工具箱.核心;
 using _壁纸引擎工具箱.核心.本地化系统;
 using _壁纸引擎工具箱.数据结构;
 
@@ -48,6 +49,9 @@ internal sealed partial class 差异栏视图模型 : ObservableObject
     /// <summary>当前选中行（详情面板显示它）</summary>
     [ObservableProperty]
     private 差异栏条目? _当前选中;
+
+    /// <summary>勾选集合发生变化（页面据此刷新「同步 / 撤销」按钮的可用性）</summary>
+    public 事件 勾选发生变化 { get; } = new();
 
     /// <summary>
     /// 重建本栏：按分级开关过滤差异项后重建行；已有的勾选按标识恢复（已消失的自动丢掉）
@@ -112,6 +116,7 @@ internal sealed partial class 差异栏视图模型 : ObservableObject
         }
 
         刷新文本();
+        勾选发生变化.触发();
     }
 
     private void 刷新文本()

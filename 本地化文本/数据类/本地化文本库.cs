@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(138)
+                ["工具箱"] = () => new Dictionary<string, string>(143)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -167,6 +167,11 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_解包_未配置内容"] = "还没有配置解包目录，请先在设置页指定。",
                     ["工具箱:操作_解包_无场景"] = "勾选的壁纸里没有 scene 类型，无法解包。",
                     ["工具箱:操作_解包_缺包"] = "壁纸目录里没有 scene.pkg。",
+                    ["工具箱:操作_同步"] = "同步",
+                    ["工具箱:操作_同步_确认内容"] = "将同步 {0} 个壁纸：复制 {1} 个、替换 {2} 个、从本地备份移除 {3} 个。替换与移除的旧目录都会先移入回收站，可以找回。",
+                    ["工具箱:操作_同步_未配置内容"] = "还没有配置本地备份目录，请先在设置页指定。",
+                    ["工具箱:操作_撤销更改"] = "撤销更改",
+                    ["工具箱:操作_撤销更改_确认内容"] = "将撤销更改 {0} 个壁纸：删除 {1} 个源目录、用本地备份覆盖 {2} 个源、恢复 {3} 个到官方备份。被替换的订阅目录若未取消订阅，Steam 可能重新下载。",
                     ["工具箱:壁纸墙_加载弹窗标题"] = "正在读取壁纸",
                     ["工具箱:壁纸墙_加载弹窗内容"] = "正在读取「{0}」目录，请稍候…",
                     ["工具箱:操作_进度内容"] = "正在处理 {0} / {1}…",
@@ -206,7 +211,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(138)
+                ["工具箱"] = () => new Dictionary<string, string>(143)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -338,6 +343,11 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_解包_未配置内容"] = "The unpack folder is not set yet; pick it on the Settings page first.",
                     ["工具箱:操作_解包_无场景"] = "None of the checked wallpapers is a scene type, so there is nothing to unpack.",
                     ["工具箱:操作_解包_缺包"] = "No scene.pkg in the wallpaper folder.",
+                    ["工具箱:操作_同步"] = "Sync",
+                    ["工具箱:操作_同步_确认内容"] = "Sync {0} wallpapers: copy {1}, replace {2}, remove {3} from the local backup. Replaced and removed folders go to the Recycle Bin first, so they can be restored.",
+                    ["工具箱:操作_同步_未配置内容"] = "The local backup folder is not set yet; pick it on the Settings page first.",
+                    ["工具箱:操作_撤销更改"] = "Roll back",
+                    ["工具箱:操作_撤销更改_确认内容"] = "Roll back {0} wallpapers: delete {1} source folders, overwrite {2} sources from the local backup, restore {3} to the official backup. If a replaced subscribed folder is still subscribed, Steam may download it again.",
                     ["工具箱:壁纸墙_加载弹窗标题"] = "Loading wallpapers",
                     ["工具箱:壁纸墙_加载弹窗内容"] = "Reading the {0} folder, please wait…",
                     ["工具箱:操作_进度内容"] = "Processing {0} of {1}…",
@@ -377,7 +387,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(138)
+                ["工具箱"] = () => new Dictionary<string, string>(143)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -509,6 +519,11 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_解包_未配置内容"] = "展開先フォルダーが未設定です。先に設定ページで指定してください。",
                     ["工具箱:操作_解包_无场景"] = "選択した壁紙に scene タイプが含まれていないため展開できません。",
                     ["工具箱:操作_解包_缺包"] = "壁紙フォルダーに scene.pkg がありません。",
+                    ["工具箱:操作_同步"] = "同期",
+                    ["工具箱:操作_同步_确认内容"] = "{0} 件の壁紙を同期します：コピー {1} 件、置き換え {2} 件、ローカルバックアップから削除 {3} 件。置き換え・削除した旧フォルダーは先にごみ箱へ移動するので復元できます。",
+                    ["工具箱:操作_同步_未配置内容"] = "ローカルバックアップフォルダーが未設定です。先に設定ページで指定してください。",
+                    ["工具箱:操作_撤销更改"] = "元に戻す",
+                    ["工具箱:操作_撤销更改_确认内容"] = "{0} 件の壁紙を元に戻します：ソースフォルダーを {1} 件削除、ローカルバックアップでソースを {2} 件上書き、{3} 件を公式バックアップへ復元。置き換えた購読フォルダーが購読中の場合は Steam が再ダウンロードすることがあります。",
                     ["工具箱:壁纸墙_加载弹窗标题"] = "壁紙を読み込み中",
                     ["工具箱:壁纸墙_加载弹窗内容"] = "「{0}」フォルダーを読み込んでいます。しばらくお待ちください。",
                     ["工具箱:操作_进度内容"] = "{0} / {1} を処理中…",

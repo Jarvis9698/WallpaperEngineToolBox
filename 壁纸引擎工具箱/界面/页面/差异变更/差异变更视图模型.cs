@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Threading;
 using System.Threading.Tasks;
@@ -59,6 +60,10 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
         新增栏.PropertyChanged += 当栏变化;
         变更栏.PropertyChanged += 当栏变化;
         已删除栏.PropertyChanged += 当栏变化;
+
+        新增栏.勾选发生变化.订阅(当勾选变化);
+        变更栏.勾选发生变化.订阅(当勾选变化);
+        已删除栏.勾选发生变化.订阅(当勾选变化);
     }
 
     /// <summary>新增栏（源里有、本地备份没有）</summary>
@@ -108,6 +113,12 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
     /// <summary>详情：目录大小</summary>
     public string 详情大小文本 => 详情条目?.差异.壁纸.获取大小文本() ?? "";
 
+    /// <summary>三栏已勾选总数</summary>
+    public int 已选总数 => 新增栏.已选标识.Count + 变更栏.已选标识.Count + 已删除栏.已选标识.Count;
+
+    /// <summary>同步 / 撤销按钮是否可用（三栏里任意一项被勾选就可用）</summary>
+    public bool 是否可操作 => 已选总数 > 0;
+
     /// <summary>是否正在比对（工具栏按钮用）</summary>
     [ObservableProperty]
     private bool _若比对中;
@@ -136,6 +147,39 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
     /// <summary>重新读取：三源比对（先确保三个加载器已读），完成后刷新三栏</summary>
     [RelayCommand]
     private async Task 重新读取_异步() => await 比对_异步();
+
+    /// <summary>
+    /// 同步（4-3）：把三栏勾选的差异项落到本地备份目录，完成后重新比对刷新三栏
+    /// </summary>
+    [RelayCommand]
+    private async Task 同步_异步()
+    {
+        IReadOnlyList<壁纸差异项> 目标 = 取已勾选();
+        if (目标.Count == 0)
+            return;
+
+        await 同步操作.同步_异步(目标);
+
+        // 壳子已重载本地备份仓库；这里再比一次，让三栏数据与文件系统对齐
+        await 比对_异步();
+    }
+
+    /// <summary>三栏勾选项合并（同一标识只会出现在一栏里）</summary>
+    private IReadOnlyList<壁纸差异项> 取已勾选()
+    {
+        List<壁纸差异项> 目标 = new();
+        目标.AddRange(新增栏.取已勾选());
+        目标.AddRange(变更栏.取已勾选());
+        目标.AddRange(已删除栏.取已勾选());
+        return 目标;
+    }
+
+    /// <summary>任意一栏的勾选变化 → 刷新「同步 / 撤销」按钮的可用性</summary>
+    private void 当勾选变化()
+    {
+        OnPropertyChanged(nameof(已选总数));
+        OnPropertyChanged(nameof(是否可操作));
+    }
 
     private async Task 比对_异步()
     {

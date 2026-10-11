@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -116,6 +116,10 @@
                         Command="{Binding 重新读取_异步Command}"
                         Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_重新读取}}"
                         IsEnabled="{Binding !若比对中}" />
+                    <Button
+                        Command="{Binding 同步_异步Command}"
+                        Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_同步}}"
+                        IsEnabled="{Binding 是否可操作}" />
                 </StackPanel>
             </Border>
         </Grid>

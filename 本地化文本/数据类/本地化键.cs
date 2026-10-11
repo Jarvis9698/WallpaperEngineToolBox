@@ -269,6 +269,16 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 操作_解包_无场景 = "工具箱:操作_解包_无场景";
         /// <summary>「工具箱:操作_解包_缺包」= 壁纸目录里没有 scene.pkg。</summary>
         public const string 操作_解包_缺包 = "工具箱:操作_解包_缺包";
+        /// <summary>「工具箱:操作_同步」= 同步</summary>
+        public const string 操作_同步 = "工具箱:操作_同步";
+        /// <summary>「工具箱:操作_同步_确认内容」= 将同步 {0} 个壁纸：复制 {1} 个、替换 {2} 个、从本地备份移除 {3} 个。替换与移除的旧目录都会先移入回收站，可以找回。</summary>
+        public const string 操作_同步_确认内容 = "工具箱:操作_同步_确认内容";
+        /// <summary>「工具箱:操作_同步_未配置内容」= 还没有配置本地备份目录，请先在设置页指定。</summary>
+        public const string 操作_同步_未配置内容 = "工具箱:操作_同步_未配置内容";
+        /// <summary>「工具箱:操作_撤销更改」= 撤销更改</summary>
+        public const string 操作_撤销更改 = "工具箱:操作_撤销更改";
+        /// <summary>「工具箱:操作_撤销更改_确认内容」= 将撤销更改 {0} 个壁纸：删除 {1} 个源目录、用本地备份覆盖 {2} 个源、恢复 {3} 个到官方备份。被替换的订阅目录若未取消订阅，Steam 可能重新下载。</summary>
+        public const string 操作_撤销更改_确认内容 = "工具箱:操作_撤销更改_确认内容";
         /// <summary>「工具箱:壁纸墙_加载弹窗标题」= 正在读取壁纸</summary>
         public const string 壁纸墙_加载弹窗标题 = "工具箱:壁纸墙_加载弹窗标题";
         /// <summary>「工具箱:壁纸墙_加载弹窗内容」= 正在读取「{0}」目录，请稍候…</summary>
