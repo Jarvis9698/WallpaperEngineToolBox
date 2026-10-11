@@ -136,7 +136,8 @@
             </Border>
         </Grid>
 
-        <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*" RowSpacing="10">
+        <!-- 右列：壁纸信息占满剩余空间（高度稳定，不随选中与否跳动），提示面板贴底、高度随内容 -->
+        <Grid Grid.Column="1" RowDefinitions="*,Auto" RowSpacing="10">
         <!-- 详情面板（旧版叫"壁纸信息"） -->
         <Border
             Grid.Row="0"
