@@ -70,10 +70,12 @@
                 >
                 <!-- 收纳动画只动宽度：Ursa 的 enable_animation 是《宽 + 高》一起动，
                      而 NavMenu 被父级拉伸时高度是 749.6、动画期间高度被设成内容高度（约 380），
-                     整栏会被重新摆放（看着像内容上下窜）。这里改用宽度过渡，长度/缓动对齐 Ursa（0.3s CubicEaseInOut） -->
+                     整栏会被重新摆放（看着像内容上下窜）。这里改用宽度过渡、缓动对齐 Ursa（CubicEaseInOut）。
+                     时长 0.3s → 0.2s（2026-10-11）：帧数减半，且短于《壁纸墙》的 250ms 列数去抖，
+                     墙在整个动画期间一次列数都不改（Ursa 网格列数一变就会全量回收重物化，见《页面/壁纸墙组件》） -->
                 <u:NavMenu.Transitions>
                     <Transitions>
-                        <DoubleTransition Property="Width" Duration="0:0:0.3" Easing="CubicEaseInOut" />
+                        <DoubleTransition Property="Width" Duration="0:0:0.2" Easing="CubicEaseInOut" />
                     </Transitions>
                 </u:NavMenu.Transitions>
 

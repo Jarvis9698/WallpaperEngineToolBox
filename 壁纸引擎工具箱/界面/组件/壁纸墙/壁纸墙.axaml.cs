@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia;
+using Avalonia.Threading;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -23,12 +24,19 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
     /// <summary>已挂上隧道事件处理器的卡片（虚拟化会反复挂载同一元素，避免重复挂）</summary>
     private readonly HashSet<Control> _已挂事件 = new();
 
-    /// <summary>构造：加载 XAML（遮罩宿主标识随数据上下文同步）</summary>
+    /// <summary>构造：加载 XAML（遮罩宿主标识随数据上下文同步；列数去抖计时器就位）</summary>
     public 壁纸墙()
     {
         InitializeComponent();
         同步遮罩宿主();
         DataContextChanged += (_, _) => 同步遮罩宿主();
+
+        _列数去抖.Interval = TimeSpan.FromMilliseconds(250);
+        _列数去抖.Tick += (_, _) =>
+        {
+            _列数去抖.Stop();
+            应用列数();
+        };
     }
 
     /// <summary>
@@ -64,14 +72,45 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
     /// <summary>卡片格宽（与 XAML 里的 ItemWidth 保持一致）</summary>
     private const double 卡片宽 = 117;
 
-    /// <summary>墙尺寸变化：按可用宽度算列数（列数必须是正数，Ursa 网格会校验）</summary>
+    /// <summary>列数去抖：收纳动画 / 拖拽窗口时尺寸每帧都在变，而 Ursa 的网格【列数一变就把已物化卡片全量回收重物化】（实测一次 ~150~250ms），
+    /// 所以连续变化期间只记最新宽度，等停稳（250ms 静默）再算一次列数（见《页面/壁纸墙组件》「列数去抖」）</summary>
+    private readonly DispatcherTimer _列数去抖 = new();
+
+    /// <summary>去抖期间攒下来的最新可用宽度</summary>
+    private double _最新可用宽;
+
+    /// <summary>是否已经按宽度算过一次列数（首次要立刻算，别让卡片先用默认列数排一遍再跳）</summary>
+    private bool _已按宽度算过列数;
+
+    /// <summary>墙尺寸变化：记下最新宽度；首次立刻算列数，之后交给去抖（列数必须是正数，Ursa 网格会校验）</summary>
     private void 当墙尺寸变化(object? 发送者, SizeChangedEventArgs 事件参数)
+    {
+        if (模型 is null)
+            return;
+
+        _最新可用宽 = 事件参数.NewSize.Width - 12;
+
+        if (!_已按宽度算过列数)
+        {
+            应用列数();      // 首次（进页面 / 首次布局）立刻算：别让卡片先按默认列数排一遍再跳
+            return;
+        }
+
+        _列数去抖.Stop();
+        _列数去抖.Start();
+    }
+
+    /// <summary>按攒下来的宽度算一次列数并写回（列数为正；没变就不写，免得白白触发绑定）</summary>
+    private void 应用列数()
     {
         if (模型 is not { } 视图模型)
             return;
 
-        double 可用宽 = 事件参数.NewSize.Width - 12;
-        视图模型.列数 = Math.Max(1, (int)(可用宽 / 卡片宽));
+        _已按宽度算过列数 = true;
+        int 列数 = Math.Max(1, (int)(_最新可用宽 / 卡片宽));
+
+        if (列数 != 视图模型.列数)
+            视图模型.列数 = 列数;
     }
 
     /// <summary>页面被显示：确保加载并重建（幂等）</summary>
