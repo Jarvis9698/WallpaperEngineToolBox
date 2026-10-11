@@ -14,6 +14,9 @@
 
   <ItemGroup>
     <Compile Remove="工具\**" />
+    <!-- 第三方库：RePKG（源码并入；库内文件不参与主工程编译，用工程引用接入。来源与改动约定见 第三方库/RePKG/来源与版本.md） -->
+    <Compile Remove="第三方库\**" />
+    <ProjectReference Include="第三方库\RePKG\RePKG.Application\RePKG.Application.csproj" />
     <None Remove="NLog.config" />
     <None Remove="NLog.xsd" />
     <Content Include="NLog.config">
