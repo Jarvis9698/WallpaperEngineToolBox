@@ -106,3 +106,5 @@
 25. **配色只用 Semi 的通用色键，别写死色号**：`SemiColorFill0/1/2`、`SemiColorText0..3`、`SemiColorBackground0..4`、`SemiColorBorder`、`SemiColorPrimary` 等在明/暗主题各有一套定义（明：`SemiColorFill1` = `SemiGrey8`@9%；暗：白@16%），换主题会动态跟随；写死 `#1AFFFFFF` 这类颜色在明色主题下会"没有效果"（白叠白）。另外：**自建 `SolidColorBrush` 里的 `{DynamicResource 调色板色}` 解析不到主题变体**（固定成默认变体 = 明色的值），要换色直接引用语义色键（`{DynamicResource SemiColorText3}`）而不是拼一个画刷（2026-10-10 踩到）
 26. **《图文按钮》选中底色的两个做法**：控件默认是"选中颜色 + 强制 12% 透明度"，因此 blue/深灰这类差异只能到 12% 强度；想自己定强度就 `选中颜色="{x:Null}"`（控件不画底），再用组件样式 `扩展|图文按钮:checked` 上色（伪类由控件 `:checked` 提供，2026-10-10 用这个做法把卡片勾选底换成中性灰）
 
+27. **别用 `cmd start` 去启动一个可能不存在的 exe**：验证脚本里 `cmd //c start "" D:\.temp\构建输出\壁纸引擎工具箱.exe`，如果当时还没构建好（或刚 `rm -rf` 过输出目录），系统会弹「Windows cannot find …」**模态框**，它不会自动消失、会一直挂在用户桌面上（2026-10-11 用户反馈"你工作时总弹这个"）。规矩：`start` 之前先 `[ -f 路径 ] || { echo "[guard] …"; exit 1; }`；`D:\.temp\*.sh` 已统一补上守卫
+
