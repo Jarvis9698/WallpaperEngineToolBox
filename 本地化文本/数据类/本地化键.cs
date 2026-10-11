@@ -113,12 +113,6 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 解包壁纸管理_标题 = "工具箱:解包壁纸管理_标题";
         /// <summary>「工具箱:解包壁纸管理_说明」= 解包产物仓库的浏览与管理（解包动作在订阅 / 本地备份 / 官方备份三个管理页里）。</summary>
         public const string 解包壁纸管理_说明 = "工具箱:解包壁纸管理_说明";
-        /// <summary>「工具箱:解包壁纸管理_计划_1」= · 壁纸墙：解包产物的缩略图与详情</summary>
-        public const string 解包壁纸管理_计划_1 = "工具箱:解包壁纸管理_计划_1";
-        /// <summary>「工具箱:解包壁纸管理_计划_2」= · 年龄分级筛选与排序</summary>
-        public const string 解包壁纸管理_计划_2 = "工具箱:解包壁纸管理_计划_2";
-        /// <summary>「工具箱:解包壁纸管理_计划_3」= · 批量勾选后：删除（产物已解包，不再提供「解包」按钮）</summary>
-        public const string 解包壁纸管理_计划_3 = "工具箱:解包壁纸管理_计划_3";
         /// <summary>「工具箱:导航_收纳」= 收纳 / 展开导航</summary>
         public const string 导航_收纳 = "工具箱:导航_收纳";
         /// <summary>「工具箱:导航_设置」= 设置</summary>

@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(136)
+                ["工具箱"] = () => new Dictionary<string, string>(133)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -89,9 +89,6 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:导航_解包壁纸管理"] = "解包壁纸管理",
                     ["工具箱:解包壁纸管理_标题"] = "解包壁纸管理",
                     ["工具箱:解包壁纸管理_说明"] = "解包产物仓库的浏览与管理（解包动作在订阅 / 本地备份 / 官方备份三个管理页里）。",
-                    ["工具箱:解包壁纸管理_计划_1"] = "· 壁纸墙：解包产物的缩略图与详情",
-                    ["工具箱:解包壁纸管理_计划_2"] = "· 年龄分级筛选与排序",
-                    ["工具箱:解包壁纸管理_计划_3"] = "· 批量勾选后：删除（产物已解包，不再提供「解包」按钮）",
                     ["工具箱:导航_收纳"] = "收纳 / 展开导航",
                     ["工具箱:导航_设置"] = "设置",
                     ["工具箱:设置_标题"] = "设置",
@@ -204,7 +201,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(136)
+                ["工具箱"] = () => new Dictionary<string, string>(133)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -258,9 +255,6 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:导航_解包壁纸管理"] = "Unpacked wallpapers",
                     ["工具箱:解包壁纸管理_标题"] = "Unpacked wallpapers",
                     ["工具箱:解包壁纸管理_说明"] = "Browsing and managing the unpacked output (unpacking itself happens on the subscribed / local / official pages).",
-                    ["工具箱:解包壁纸管理_计划_1"] = "· Wallpaper wall for unpacked products",
-                    ["工具箱:解包壁纸管理_计划_2"] = "· Age-rating filters and sorting",
-                    ["工具箱:解包壁纸管理_计划_3"] = "· After selecting: delete (already unpacked, so no \"unpack\" button here)",
                     ["工具箱:导航_收纳"] = "Collapse / expand navigation",
                     ["工具箱:导航_设置"] = "Settings",
                     ["工具箱:设置_标题"] = "Settings",
@@ -373,7 +367,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(136)
+                ["工具箱"] = () => new Dictionary<string, string>(133)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -427,9 +421,6 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:导航_解包壁纸管理"] = "展開済み壁紙の管理",
                     ["工具箱:解包壁纸管理_标题"] = "展開済み壁紙の管理",
                     ["工具箱:解包壁纸管理_说明"] = "展開済みフォルダーの閲覧と管理（展開の実行は購読／ローカル／公式の各ページから行います）。",
-                    ["工具箱:解包壁纸管理_计划_1"] = "· 展開済み成果物の壁紙ウォール",
-                    ["工具箱:解包壁纸管理_计划_2"] = "· 年齢区分の絞り込みと並べ替え",
-                    ["工具箱:解包壁纸管理_计划_3"] = "· 選択後の操作：削除（展開済みのため「展開」ボタンは無し）",
                     ["工具箱:导航_收纳"] = "ナビの折りたたみ／展開",
                     ["工具箱:导航_设置"] = "設定",
                     ["工具箱:设置_标题"] = "設定",

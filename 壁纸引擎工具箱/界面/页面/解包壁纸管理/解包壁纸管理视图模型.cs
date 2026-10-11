@@ -1,14 +1,32 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using _壁纸引擎工具箱.核心;
 using _壁纸引擎工具箱.核心.界面;
+using _壁纸引擎工具箱.数据结构;
 
 namespace _壁纸引擎工具箱.界面;
 
 /// <summary>
-/// 解包壁纸管理视图模型：占位页
-/// <para>解包产物仓库：壁纸墙 + 详情面板 + 批量操作（删除；产物已解包，不提供「解包」按钮）</para>
-/// <para>页面骨架（标题 + 说明 + 建设中提示 + 计划清单）已就位，功能按《开发计划》逐项接入</para>
+/// 解包壁纸管理视图模型：解包产物仓库（解包目录下的 \&lt;标识&gt;_unpack 子目录）
+/// <para>浏览 / 筛选 / 排序 / 勾选由共享的《壁纸墙》提供（数据源 = 解包 仓库）；「删除」（3-3）已接线</para>
+/// <para>本页**不提供「解包」按钮**：产物本身已是解包结果（解包动作在订阅 / 本地备份 / 官方备份三个管理页里）</para>
 /// </summary>
 [视图定位器注册视图(typeof(解包壁纸管理视图))]
-internal sealed class 解包壁纸管理视图模型 : ObservableObject
+internal sealed partial class 解包壁纸管理视图模型 : ObservableObject
 {
+    /// <summary>壁纸墙（数据源 = 解包 仓库）</summary>
+    public 壁纸墙视图模型 壁纸墙 { get; } = new(枚举_壁纸仓库.解包);
+
+    /// <summary>删除已勾选：确认后把解包产物移入回收站，完成后仓库自动重载（阶段三 3-3）</summary>
+    [RelayCommand]
+    private async Task 删除已选_异步()
+    {
+        IReadOnlyList<壁纸> 目标 = 壁纸墙.取已勾选数据();
+        if (目标.Count == 0)
+            return;
+
+        await 删除操作.删除_异步(壁纸墙.仓库, 目标);
+    }
 }
