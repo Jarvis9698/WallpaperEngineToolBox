@@ -227,6 +227,51 @@
                 <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_步骤内容}}" />
             </StackPanel>
 
+            <!-- 项目地址 + 引用的开源项目（2026-10-11：与旧版一样，主页写明仓库地址与引用来源） -->
+            <StackPanel Spacing="6">
+                <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_链接_标题}}" />
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_链接_仓库}}" />
+                    <HyperlinkButton
+                        Command="{Binding 打开链接Command}"
+                        CommandParameter="{x:Static local:主页视图模型.仓库地址}"
+                        Content="{x:Static local:主页视图模型.仓库地址}" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_链接_旧版}}" />
+                    <HyperlinkButton
+                        Command="{Binding 打开链接Command}"
+                        CommandParameter="{x:Static local:主页视图模型.旧版仓库地址_GitHub}"
+                        Content="{x:Static local:主页视图模型.旧版仓库地址_GitHub}" />
+                    <HyperlinkButton
+                        Command="{Binding 打开链接Command}"
+                        CommandParameter="{x:Static local:主页视图模型.旧版仓库地址_Gitee}"
+                        Content="{x:Static local:主页视图模型.旧版仓库地址_Gitee}" />
+                </StackPanel>
+
+                <TextBlock Margin="0,4,0,0" Opacity="0.75" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_链接_开源}}" />
+                <ItemsControl ItemsSource="{Binding 开源项目集}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel ItemSpacing="16" LineSpacing="2" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="local:开源项目条目">
+                            <TextBlock FontSize="12" Opacity="0.8" Text="{Binding 展示文本}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock
+                    FontSize="12"
+                    Opacity="0.6"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_链接_许可}}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
             <!-- 开发进度 -->
             <StackPanel Spacing="6">
                 <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_进度标题}}" />

@@ -1,140 +1,60 @@
-# 0AClientFramework
+# Wallpaper Engine Toolbox
 
-A **desktop client foundation framework** built on .NET 10 + Avalonia 12. It provides window and theming, localization, dialogs and notifications, view location, data containers, local settings and logging — everything needed to bootstrap a business client quickly.
+> A Wallpaper Engine library manager built on .NET 10 + Avalonia (a rewrite of the old WinForms version)
 
-> **This framework does not deal with networking.** Communication protocols, wire formats and plugin mechanisms are entirely the business of the consuming project. The framework ships no related dependencies and reserves no abstractions for them.
+## What it does
 
-## Quick Start
+Steam sometimes removes subscribed wallpapers without asking. This toolbox pins your library down and shows you what changed:
+
+- **Browse & filter**: four repositories (subscribed / local backup / official backup / unpacked) with a card wall, content-rating filters, sorting and multi-select
+- **Bulk actions**: delete (to the Recycle Bin), back up, unpack (`scene.pkg` → assets)
+- **Diff & changes**: compares subscribed + official backups against the local backup and lists added / changed / removed items, with one-click sync or rollback
+- **Settings**: four folders, language (Chinese / English / Japanese), theme, loading threads, one-click Windows long-path enablement
+
+## Repository
+
+| Version | URL |
+|---|---|
+| **Current (this repository)** | <https://gitee.com/Jarvis_9698/WallpaperEngineToolbox> |
+| Old version (WinForms, reference only) | <https://github.com/Jarvis9698/WallpaperToolBox> · <https://gitee.com/Jarvis_9698/wallpaperToolBox> |
+
+## Tech stack & open source used
+
+| Project | Version | License | Purpose |
+|---|---|---|---|
+| [Avalonia](https://github.com/AvaloniaUI/Avalonia) | 12.1.3 | MIT | Cross-platform desktop UI framework |
+| [Semi.Avalonia](https://github.com/irihitech/Semi.Avalonia) | 12.1.0.1 | MIT | Semi design theme |
+| [Irihi.Ursa](https://github.com/irihitech/Ursa.Avalonia) (+ `Themes.Semi`) | 2.2.0 | MIT | Windows and controls (NavMenu, overlay dialog host, virtualizing grid, ...) |
+| [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | 8.4.2 | MIT | MVVM infrastructure |
+| [NLog](https://github.com/NLog/NLog) (+ `NLog.OutputDebugString`) | 6.2.1 | BSD-3-Clause | Logging |
+| [Avalonia.Labs](https://github.com/AvaloniaUI/Avalonia.Labs) (Gif) | 12.0.2 | MIT | GIF preview playback |
+| [RePKG](https://github.com/notscuffed/repkg) | 0.4.0 | MIT | `scene.pkg` unpacking / `.tex` to image (**vendored source**, see `第三方库/RePKG/`) |
+| AvaloniaUI.DiagnosticsSupport | 2.2.3 | MIT | Developer tools (Debug builds only) |
+
+Transitive dependencies of RePKG (pulled in by the vendored projects): K4os.Compression.LZ4 1.3.8 (MIT), Newtonsoft.Json 13.0.3 (MIT), SixLabors.ImageSharp 2.1.9 (Apache-2.0), System.Drawing.Common 9.0.0 (MIT, Windows only).
+
+**Full third-party notices**: `第三方库/RePKG/LICENSE` and `第三方库/RePKG/THIRD-PARTY-NOTICES.txt` (shipped with releases).
+
+> The client framework under `0A客户端框架/` is this project's own framework code, not a third-party dependency. Its own README lives at `0A客户端框架/README.md`.
+
+## Portable usage
+
+Download the release archive and unpack it (Windows x64). On first run, configure the four folders in Settings (subscribed / local backup / official backup / unpacked) and the rest of the app is ready to go.
+
+## Build from source
 
 ```bash
 dotnet restore
-dotnet build
-dotnet run
+dotnet build 壁纸引擎工具箱.csproj
 ```
 
-The main window opens on startup and loads the bundled demo client (a page-by-page tour of the framework); logs are written to `bin/Debug/net10.0/日志/`.
-
-## Tech Stack
-
-| Component | Version | Purpose |
-| --- | --- | --- |
-| .NET | 10.0 | Target framework `net10.0` |
-| Avalonia | 12.1.3 | Cross-platform desktop UI, compiled bindings enabled by default |
-| Semi.Avalonia | 12.1.0.1 | Base theme (Locale=zh-CN) |
-| Irihi.Ursa / Irihi.Ursa.Themes.Semi | 2.2.0 | Window and control library (UrsaWindow, OverlayDialogHost, Banner, ...) |
-| CommunityToolkit.Mvvm | 8.4.2 | MVVM infrastructure |
-| NLog / NLog.OutputDebugString | 6.2.1 | Logging |
-| AvaloniaUI.DiagnosticsSupport | 2.2.3 | Developer tools, Debug builds only |
-
-## Project Layout
-
-```
-程序.cs                       Entry point (single-instance mode check, startup banner, Avalonia bootstrap)
-应用.axaml / 应用.axaml.cs     Application-level setup: theme, resource dictionaries, main window wiring
-NLog.config                   Logging configuration
-app.manifest                  Windows application manifest (do not remove)
-
-0A客户端框架/                  ← framework source; do NOT rename this directory
-  核心/                       ← framework core (required)
-    容器/         Observable data container (batched loading, progress callbacks, UI-thread marshalling)
-    工具/         Helpers (JSON / file IO), registry helper
-    数据结构/     Hinted element
-    枚举/         Runtime platform, single-instance mode
-    通用/         Globals, NLog extensions, events, global exception handling, log cleanup
-    界面/
-      窗口/           Main window, its view model, and the window decorations dictionary
-      视图定位器/      View locator and its registration attribute
-      转换器/         Value converters
-      组件/           Title bar button, decoration drop-down button, language switcher button/list, theme toggle button, decoration tooltip
-    资源字典/       Core resource dictionary
-    系统/
-      本地设置系统/     Local settings manager (file/system channels) and data structures
-      本地化系统/       Localization manager, language enum and display names (text lookup and switching)
-      启动系统/         Startup steps, report and runner (layered ordered startup)
-      管理器/           Unified manager interface (shared contract for all managers)
-  扩展/                       ← optional extensions; safe to delete entirely
-    枚举/         Icon type, button style, dialog button layout
-    界面/组件/     Dialogs (generic dialog + text dialog), progress dialog, dialog text block, selectable text, window notifications
-    系统/         system-level extensions, siblings of 核心/系统/
-
-0A客户端框架演示/              ← bundled demo client (default startup): page-by-page feature tour; safe to delete entirely (see the demo doc)
-资源/                          Icons, resource dictionaries
-
-本地化文本/                     ← localization data (replace wholesale with your own texts)
-  表格/         csv sources; file name = dictionary name
-  数据类/       generated by the export tool; do not edit
-
-工具/                           ← development-time tools (not part of the runtime)
-  本地化文本导表工具/
-  删除演示内容.cmd               Removes the demo (demo folder + demo text table) without touching the framework
-
-项目文档/                       See "Documentation" below
-```
+- Requires the .NET 10 SDK; runs on Windows desktop
+- Logs go to `bin/Debug/net10.0/日志/`; "0 warnings / 0 errors on build, zero WARN/ERROR at runtime" is this project's acceptance rule
 
 ## Documentation
 
-All documents are written in Chinese.
+Development docs live in `项目文档/` (overview, back-end design, data model, plus per-page and per-feature notes); `memory/FACT.md` is the pitfall list (Chinese).
 
-| Document | Contents |
-| --- | --- |
-| [框架说明](项目文档/框架/开发文档/框架说明.md) | Positioning, capabilities, startup flow, business integration point, logging and settings |
-| [接手与改名指南](项目文档/框架/开发文档/接手与改名指南.md) | Renaming steps, verification method and pitfalls when adopting this framework |
-| [主窗口使用说明](项目文档/框架/开发文档/窗口/主窗口使用说明.md) | Startup chain, main window structure, content area, notifications and overlay layers |
-| [演示客户端](项目文档/框架/开发文档/演示客户端.md) | Bundled demo: structure, how it hooks in, switching to your own first view, one-click removal |
-| [窗口装饰使用与自定义](项目文档/框架/开发文档/窗口/窗口装饰使用与自定义.md) | Title bar and fullscreen popover: structure, platform wiring constraints, tooltips and customization |
-| [可选文本](项目文档/框架/开发文档/组件/可选文本.md) | Selectable text block (toggleable selection) plus a scroll viewer where selection and scrolling coexist |
-| [对话框文本块](项目文档/框架/开发文档/组件/对话框文本块.md) | View + model for the dialog body text (selectable, auto-scrolls when oversized; unrelated to notifications) |
-| [窗口通知](项目文档/框架/开发文档/组件/窗口通知.md) | Highlighted notification cards at the top-right of the main window (info / success / warning / error) |
-| [对话框](项目文档/框架/开发文档/组件/对话框.md) | Overlay dialogs for text notices and forms (icons, button styles, callbacks, validation) |
-| [进度条对话框](项目文档/框架/开发文档/组件/进度条对话框.md) | Masked loading indicator (indeterminate or with progress, reusable) |
-| [装饰层下拉按钮](项目文档/框架/开发文档/组件/装饰层下拉按钮.md) | Generic "click to drop down" component for the decoration layer (anchored popup, expansion direction, mask interaction) (Chinese only) |
-| [图文按钮](项目文档/框架/开发文档/组件/图文按钮.md) | Card-style image (static / GIF) + text button: four shapes, numeric / dot / check badges, selectable and plain modes, adjustable margin and scaling (Chinese only) |
-| [标题栏按钮](项目文档/框架/开发文档/组件/标题栏按钮.md) | Base button for decoration-layer buttons: tooltip text key + hover tooltip, hand cursor and decoration element role (Chinese only) |
-| [主题切换按钮](项目文档/框架/开发文档/组件/主题切换按钮.md) | Title-bar theme toggle cycling system / light / dark through the theme manager (multi-instance sync + persisted setting) (Chinese only) |
-| [装饰层提示](项目文档/框架/开发文档/组件/装饰层提示.md) | Hover tooltip mechanism for decoration-layer elements (drives the standard ToolTip through a content-tree anchor) (Chinese only) |
-| [视图定位器使用说明](项目文档/框架/开发文档/机制/视图定位器使用说明.md) | How view location works, usage, and three pitfalls |
-| [转换器使用说明](项目文档/框架/开发文档/机制/转换器使用说明.md) | Built-in value converters: semantics, usage examples and conventions |
-| [本地化系统](项目文档/框架/开发文档/机制/本地化系统.md) | Four-layer architecture, API, **UI usage (`{本地化 key}` markup extension / stream binding / event channel)**, CSV table format, export tool usage and untranslated handling |
-| [启动系统](项目文档/框架/开发文档/机制/启动系统.md) | Registers each module's initialization as startup steps: layered ordering, duplicate rejection and failure handling (Chinese only) |
-| [管理器规范](项目文档/框架/开发文档/机制/管理器规范.md) | Unified manager interface (接口_管理器), hard conventions, instance/initialization and startup registration (Chinese only) |
-| [本地设置系统](项目文档/框架/开发文档/机制/本地设置系统.md) | File/system dual storage channels, operations (read/save/reset/clear), field conventions, failure semantics and platform strategy |
-| [迁移记录](项目文档/框架/项目管理/迁移记录.md) | Origin, stripping decisions, verification results and known leftovers |
-| [规范落地说明](项目文档/框架/项目管理/规范落地说明.md) | Project-level rulings and exemptions for the C# naming standard (decision write-back for #22–#24) |
-| [本地化系统迁移记录](项目文档/框架/项目管理/本地化系统迁移记录.md) | Localization system: origin, reference structure, adaptations, decision history and TODOs |
-| [演示客户端接入记录](项目文档/框架/项目管理/演示客户端接入记录.md) | Requirements, design trade-offs, implementation notes and removal drill results |
-| [窗口通知接入记录](项目文档/框架/项目管理/窗口通知接入记录.md) | Investigation vs Ursa's message infrastructure, the keep-as-wrapper decision and version check |
-| [开发计划](项目文档/框架/项目管理/开发计划.md) | The single place for open work: actionable items (priority order), deferred items with restart conditions and upstream-blocked items (Chinese only) |
-| [Ursa 本地化方案分析](项目文档/框架/项目管理/Ursa 本地化方案分析.md) | External reference: how Ursa / Irihi.Lingua handle localization, mapped against our approach (Chinese only) |
-| [Ursa/Semi Markdown 能力分析](项目文档/框架/项目管理/Ursa Markdown 能力分析.md) | Review of the MarkdownLine control and the options for full Markdown rendering (official Pro / community packages / DIY) (Chinese only) |
-| [Upstream issue: Avalonia.Labs.Gif decode exceptions](项目文档/框架/项目管理/上游问题-Avalonia.Labs.Gif 动图解码异常.md) | Upstream GIF decode-exception burst on attach: measurements, ruled-out causes, our temporary mitigation and a ready-to-paste issue report (IDE-only symptom, not a must-fix) (Chinese only) |
+## Feedback
 
-> Folder split: `开发文档/` describes the current state only (for framework users); history and decision records live under `项目管理/`.
-
-## Starting a New Project from This Framework
-
-Copy the repository → rename it → start writing business code. See the [takeover and rename guide](项目文档/框架/开发文档/接手与改名指南.md) for the full commands and verification.
-
-Four things to remember:
-
-1. Rename the project file, the namespaces, and the runtime identifiers (single-instance identity / product name / window title)
-2. **Do NOT rename the inner `0A客户端框架/` directory** — it is part of the resource paths
-3. **Do NOT globally replace the un-prefixed `0A客户端框架`** — it will corrupt the resource paths
-4. **The bundled demo can be deleted wholesale** (`工具/删除演示内容.cmd`); keeping it does no harm — deleting it falls back to an empty shell
-
-Resource references already use the relative form (`/0A客户端框架/核心/...`), decoupled from the assembly name, so renaming will not break them.
-
-## Business Integration Point
-
-The main window's content area is driven by `主窗口视图模型.视图对象`, whose `ContentTemplate` is the view locator. The framework boots into the bundled demo client (see the demo doc) — point the content area at your first view model inside `启动客户端_异步()` to start your own project; the demo can be deleted entirely and the framework falls back to an empty shell.
-
-## Requirements
-
-- .NET SDK 10.0 or later
-- Windows / Linux / macOS; `app.manifest` and registry-related features apply to Windows only
-
-## Contributing
-
-1. Fork the repository
-2. Create a `Feat_xxx` branch
-3. Commit your changes
-4. Create a Pull Request
+Email <969873274@qq.com>, or open an issue in the repository.

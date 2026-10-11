@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(162)
+                ["工具箱"] = () => new Dictionary<string, string>(169)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -64,6 +64,13 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:主页_入口标题"] = "页面入口",
                     ["工具箱:主页_步骤标题"] = "使用步骤",
                     ["工具箱:主页_步骤内容"] = "① 在「设置」页配置四个目录；② 在「订阅 / 本地备份 / 官方备份」三个管理页浏览、筛选并勾选壁纸；③ 勾选后解包 / 删除 / 添加到官方备份；④ 在「差异变更」页比对并同步，在「解包壁纸管理」页查看解包产物。",
+                    ["工具箱:主页_链接_标题"] = "项目与开源致谢",
+                    ["工具箱:主页_链接_仓库"] = "本项目仓库：",
+                    ["工具箱:主页_链接_旧版"] = "旧版（WinForms，仅作参考）：",
+                    ["工具箱:主页_链接_开源"] = "引用的开源项目：",
+                    ["工具箱:主页_链接_许可"] = "完整许可与第三方声明见仓库：第三方库/RePKG/LICENSE、THIRD-PARTY-NOTICES.txt（发布时随包附上）。",
+                    ["工具箱:主页_链接_打开失败标题"] = "打开链接失败",
+                    ["工具箱:主页_链接_打开失败内容"] = "打不开这个网址：{0}，请手动复制到浏览器。",
                     ["工具箱:主页_进度标题"] = "开发进度",
                     ["工具箱:主页_进度内容"] = "阶段一~阶段四已完成：框架接入、设置页与目录识别、数据层（加载器 / 并行读取 / 缩略图 / 长路径）、壁纸墙、批量操作（删除 / 备份 / 解包）与差异变更（比对 / 同步 / 回滚）都已接真实数据并实测；当前在做阶段五打磨与打包发布验证。",
                     ["工具箱:页面_建设中标题"] = "此页面正在建设中",
@@ -230,7 +237,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(162)
+                ["工具箱"] = () => new Dictionary<string, string>(169)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -259,6 +266,13 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:主页_入口标题"] = "Pages",
                     ["工具箱:主页_步骤标题"] = "Getting started",
                     ["工具箱:主页_步骤内容"] = "1. Configure the four folders on the Settings page; 2. Browse, filter and select wallpapers on the subscribed / local / official pages; 3. Unpack, delete or copy them to the official backup; 4. Compare and sync on the Diff page and review the unpacked output on the Unpacked page.",
+                    ["工具箱:主页_链接_标题"] = "Project & open source",
+                    ["工具箱:主页_链接_仓库"] = "This project:",
+                    ["工具箱:主页_链接_旧版"] = "Old version (WinForms, reference only):",
+                    ["工具箱:主页_链接_开源"] = "Open source used:",
+                    ["工具箱:主页_链接_许可"] = "Full licenses and third-party notices: 第三方库/RePKG/LICENSE and THIRD-PARTY-NOTICES.txt (shipped with releases).",
+                    ["工具箱:主页_链接_打开失败标题"] = "Could not open the link",
+                    ["工具箱:主页_链接_打开失败内容"] = "Could not open this URL: {0}. Please copy it into your browser.",
                     ["工具箱:主页_进度标题"] = "Progress",
                     ["工具箱:主页_进度内容"] = "Stages 1-4 are done: framework setup, settings and folder detection, data layer (loader, parallel loading, thumbnails, long paths), wallpaper wall, bulk actions (delete / backup / unpack) and diff & changes (compare / sync / roll back) all run on real data and have been verified. Stage 5 (polish and packaging) is in progress.",
                     ["工具箱:页面_建设中标题"] = "This page is under construction",
@@ -425,7 +439,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(162)
+                ["工具箱"] = () => new Dictionary<string, string>(169)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -454,6 +468,13 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:主页_入口标题"] = "ページ一覧",
                     ["工具箱:主页_步骤标题"] = "使い方",
                     ["工具箱:主页_步骤内容"] = "① 「設定」で 4 つのフォルダーを設定。② 「購読／ローカル／公式」の各ページで閲覧・絞り込み・選択。③ 展開／削除／公式バックアップへコピー。④ 「差分と変更」で比較・同期し、「展開済み壁紙の管理」で成果物を確認します。",
+                    ["工具箱:主页_链接_标题"] = "プロジェクトとオープンソース",
+                    ["工具箱:主页_链接_仓库"] = "本プロジェクト：",
+                    ["工具箱:主页_链接_旧版"] = "旧版（WinForms、参考のみ）：",
+                    ["工具箱:主页_链接_开源"] = "使用しているオープンソース：",
+                    ["工具箱:主页_链接_许可"] = "完全なライセンスと第三者表記：リポジトリ内の 第三方库/RePKG/LICENSE・THIRD-PARTY-NOTICES.txt（リリースに同梱）。",
+                    ["工具箱:主页_链接_打开失败标题"] = "リンクを開けませんでした",
+                    ["工具箱:主页_链接_打开失败内容"] = "この URL を開けませんでした：{0}。ブラウザーに手動で貼り付けてください。",
                     ["工具箱:主页_进度标题"] = "開発状況",
                     ["工具箱:主页_进度内容"] = "フェーズ 1〜4 は完了：フレームワーク接続、設定とフォルダー検出、データ層（読み込み／並列読み込み／サムネイル／長いパス）、壁紙ウォール、一括操作（削除／バックアップ／展開）、差分と変更（比較／同期／ロールバック）はいずれも実データで動作確認済みです。現在はフェーズ 5（仕上げとパッケージング）を進めています。",
                     ["工具箱:页面_建设中标题"] = "このページは準備中です",
