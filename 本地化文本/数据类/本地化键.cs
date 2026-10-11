@@ -255,8 +255,16 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 操作_删除_提示 = "工具箱:操作_删除_提示";
         /// <summary>「工具箱:操作_添加到官方备份_提示」= 复制到官方备份目录；同名旧备份先移入回收站</summary>
         public const string 操作_添加到官方备份_提示 = "工具箱:操作_添加到官方备份_提示";
-        /// <summary>「工具箱:操作_解包_提示」= 解包（后续阶段接入）</summary>
+        /// <summary>「工具箱:操作_解包_提示」= 把 scene 场景包解包到解包目录（仅 scene 类型）</summary>
         public const string 操作_解包_提示 = "工具箱:操作_解包_提示";
+        /// <summary>「工具箱:操作_解包_确认内容」= 确定解包已勾选的 {0} 个壁纸吗？只能解包 scene 类型，其余会自动跳过；已解包过的会重新解包并覆盖。</summary>
+        public const string 操作_解包_确认内容 = "工具箱:操作_解包_确认内容";
+        /// <summary>「工具箱:操作_解包_未配置内容」= 还没有配置解包目录，请先在设置页指定。</summary>
+        public const string 操作_解包_未配置内容 = "工具箱:操作_解包_未配置内容";
+        /// <summary>「工具箱:操作_解包_无场景」= 勾选的壁纸里没有 scene 类型，无法解包。</summary>
+        public const string 操作_解包_无场景 = "工具箱:操作_解包_无场景";
+        /// <summary>「工具箱:操作_解包_缺包」= 壁纸目录里没有 scene.pkg。</summary>
+        public const string 操作_解包_缺包 = "工具箱:操作_解包_缺包";
         /// <summary>「工具箱:壁纸墙_加载弹窗标题」= 正在读取壁纸</summary>
         public const string 壁纸墙_加载弹窗标题 = "工具箱:壁纸墙_加载弹窗标题";
         /// <summary>「工具箱:壁纸墙_加载弹窗内容」= 正在读取「{0}」目录，请稍候…</summary>

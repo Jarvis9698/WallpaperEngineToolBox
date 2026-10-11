@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(132)
+                ["工具箱"] = () => new Dictionary<string, string>(136)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -160,7 +160,11 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_添加到官方备份"] = "添加到官方备份",
                     ["工具箱:操作_删除_提示"] = "移入回收站（可恢复）",
                     ["工具箱:操作_添加到官方备份_提示"] = "复制到官方备份目录；同名旧备份先移入回收站",
-                    ["工具箱:操作_解包_提示"] = "解包（后续阶段接入）",
+                    ["工具箱:操作_解包_提示"] = "把 scene 场景包解包到解包目录（仅 scene 类型）",
+                    ["工具箱:操作_解包_确认内容"] = "确定解包已勾选的 {0} 个壁纸吗？只能解包 scene 类型，其余会自动跳过；已解包过的会重新解包并覆盖。",
+                    ["工具箱:操作_解包_未配置内容"] = "还没有配置解包目录，请先在设置页指定。",
+                    ["工具箱:操作_解包_无场景"] = "勾选的壁纸里没有 scene 类型，无法解包。",
+                    ["工具箱:操作_解包_缺包"] = "壁纸目录里没有 scene.pkg。",
                     ["工具箱:壁纸墙_加载弹窗标题"] = "正在读取壁纸",
                     ["工具箱:壁纸墙_加载弹窗内容"] = "正在读取「{0}」目录，请稍候…",
                     ["工具箱:操作_进度内容"] = "正在处理 {0} / {1}…",
@@ -200,7 +204,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(132)
+                ["工具箱"] = () => new Dictionary<string, string>(136)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -325,7 +329,11 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_添加到官方备份"] = "Copy to official backup",
                     ["工具箱:操作_删除_提示"] = "Move to the Recycle Bin (restorable)",
                     ["工具箱:操作_添加到官方备份_提示"] = "Copy into the official backup folder; an existing same-named backup goes to the Recycle Bin first",
-                    ["工具箱:操作_解包_提示"] = "Unpack (wired in a later stage)",
+                    ["工具箱:操作_解包_提示"] = "Unpack the scene package into the unpack folder (scene type only)",
+                    ["工具箱:操作_解包_确认内容"] = "Unpack the {0} checked wallpapers? Only scene types can be unpacked - others are skipped; already unpacked ones are unpacked again and overwritten.",
+                    ["工具箱:操作_解包_未配置内容"] = "The unpack folder is not set yet; pick it on the Settings page first.",
+                    ["工具箱:操作_解包_无场景"] = "None of the checked wallpapers is a scene type, so there is nothing to unpack.",
+                    ["工具箱:操作_解包_缺包"] = "No scene.pkg in the wallpaper folder.",
                     ["工具箱:壁纸墙_加载弹窗标题"] = "Loading wallpapers",
                     ["工具箱:壁纸墙_加载弹窗内容"] = "Reading the {0} folder, please wait…",
                     ["工具箱:操作_进度内容"] = "Processing {0} of {1}…",
@@ -365,7 +373,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(132)
+                ["工具箱"] = () => new Dictionary<string, string>(136)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -490,7 +498,11 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_添加到官方备份"] = "公式バックアップへコピー",
                     ["工具箱:操作_删除_提示"] = "ごみ箱に移動（復元可能）",
                     ["工具箱:操作_添加到官方备份_提示"] = "公式バックアップフォルダーへ複製（同名の既存は先にごみ箱へ）",
-                    ["工具箱:操作_解包_提示"] = "展開（後続のフェーズで追加）",
+                    ["工具箱:操作_解包_提示"] = "scene シーンパッケージを展開します（scene タイプのみ）",
+                    ["工具箱:操作_解包_确认内容"] = "選択した {0} 件の壁紙を展開しますか？scene タイプのみ展開でき、それ以外は自動的にスキップされます。展開済みのものは上書きされます。",
+                    ["工具箱:操作_解包_未配置内容"] = "展開先フォルダーが未設定です。先に設定ページで指定してください。",
+                    ["工具箱:操作_解包_无场景"] = "選択した壁紙に scene タイプが含まれていないため展開できません。",
+                    ["工具箱:操作_解包_缺包"] = "壁紙フォルダーに scene.pkg がありません。",
                     ["工具箱:壁纸墙_加载弹窗标题"] = "壁紙を読み込み中",
                     ["工具箱:壁纸墙_加载弹窗内容"] = "「{0}」フォルダーを読み込んでいます。しばらくお待ちください。",
                     ["工具箱:操作_进度内容"] = "{0} / {1} を処理中…",

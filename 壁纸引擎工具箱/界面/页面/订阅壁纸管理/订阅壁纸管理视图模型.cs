@@ -18,6 +18,17 @@ internal sealed partial class 订阅壁纸管理视图模型 : ObservableObject
     /// <summary>壁纸墙（数据源 = 订阅 仓库）</summary>
     public 壁纸墙视图模型 壁纸墙 { get; } = new(枚举_壁纸仓库.订阅);
     
+    /// <summary>解包已勾选：scene 场景包解到解包目录，完成后解包仓库与本仓库自动重载（阶段三 3-5）</summary>
+    [RelayCommand]
+    private async Task 解包已选_异步()
+    {
+        IReadOnlyList<壁纸> 目标 = 壁纸墙.取已勾选数据();
+        if (目标.Count == 0)
+            return;
+
+        await 解包操作.解包_异步(壁纸墙.仓库, 目标);
+    }
+
     /// <summary>删除已勾选：确认后移入回收站，完成后仓库自动重载（阶段三 3-3）</summary>
     [RelayCommand]
     private async Task 删除已选_异步()
