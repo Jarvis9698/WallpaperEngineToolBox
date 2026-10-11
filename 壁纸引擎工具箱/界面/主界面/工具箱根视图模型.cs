@@ -52,8 +52,9 @@ internal partial class 工具箱根视图模型 : ObservableObject
 
         当前页条目 = 页条目集[0];
 
-        // 页面里的「去设置」入口（空态等）不直接引用外壳：走《界面导航》的全局请求
+        // 页面里的入口（空态的「去设置」、主页的页卡片）不直接引用外壳：走《界面导航》的全局请求
         界面导航.当请求打开设置.订阅(() => 打开设置());
+        界面导航.当请求打开页面.订阅(打开页面);
     }
 
     /// <summary>
@@ -103,6 +104,27 @@ internal partial class 工具箱根视图模型 : ObservableObject
 
     /// <summary>本地设置写盘闸门（同一时刻只允许一次保存）</summary>
     private static readonly SemaphoreSlim 保存闸门 = new(1, 1);
+
+    /// <summary>
+    /// 打开指定页面（主页的页入口卡片用）：按导航词条键匹配；设置页不在页条目集里，走底部入口那条路
+    /// </summary>
+    private void 打开页面(string 页面词条键)
+    {
+        if (页面词条键 == 本地化键_工具箱.导航_设置)
+        {
+            打开设置();
+            return;
+        }
+
+        foreach (页条目 条目 in 页条目集)
+        {
+            if (条目.词条键 == 页面词条键)
+            {
+                当前页条目 = 条目;
+                return;
+            }
+        }
+    }
 
     /// <summary>
     /// 从主题资源获取 Semi 图标几何；获取不到时返回空

@@ -1,66 +1,146 @@
-<UserControl
+﻿<UserControl
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:local="clr-namespace:_壁纸引擎工具箱.界面"
     xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
-    mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="450"
+    xmlns:u="https://irihi.tech/ursa"
+    mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="560"
     x:Class="_壁纸引擎工具箱.界面.主页视图"
     x:DataType="local:主页视图模型"
     x:CompileBindings="True"
     >
     <ScrollViewer>
         <StackPanel Margin="10,0,0,0" Spacing="16">
-            <StackPanel Spacing="8">
-                <TextBlock FontSize="20" FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_标题}}" TextWrapping="Wrap" />
-                <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_简介}}" TextWrapping="Wrap" />
-                <TextBlock Text="{Binding 版本^}" />
+            <!-- 标题 + 简介 + 版本 -->
+            <StackPanel Spacing="4">
+                <TextBlock
+                    FontSize="20"
+                    FontWeight="SemiBold"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_标题}}" />
+                <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_简介}}" />
+                <TextBlock Opacity="0.6" Text="{Binding 版本^}" />
             </StackPanel>
 
-            <StackPanel Spacing="6">
-                <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_功能标题}}" />
-                <Border
-                    Padding="12"
-                    CornerRadius="8"
-                    Background="{DynamicResource SemiColorFill0}"
-                    BorderBrush="{DynamicResource SemiColorBorder}"
-                    BorderThickness="1"
-                    >
-                    <StackPanel Spacing="6">
-                        <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_功能_浏览}}" TextWrapping="Wrap" />
-                        <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_功能_差异}}" TextWrapping="Wrap" />
-                        <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_功能_解包}}" TextWrapping="Wrap" />
-                        <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_功能_设置}}" TextWrapping="Wrap" />
-                    </StackPanel>
-                </Border>
-            </StackPanel>
-
-            <StackPanel Spacing="6">
-                <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_步骤标题}}" />
-                <Border
-                    Padding="12"
-                    CornerRadius="8"
-                    Background="{DynamicResource SemiColorFill0}"
-                    BorderBrush="{DynamicResource SemiColorBorder}"
-                    BorderThickness="1"
-                    >
-                    <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_步骤内容}}" TextWrapping="Wrap" />
-                </Border>
-            </StackPanel>
-
+            <!-- 功能概念图：三个壁纸仓库 → 解包 / 同步 / 回滚 → 解包目录 与 差异变更 -->
             <Border
-                Padding="12"
-                CornerRadius="8"
+                Padding="16"
                 Background="{DynamicResource SemiColorFill0}"
-                BorderBrush="{DynamicResource SemiColorBorder}"
-                BorderThickness="1"
-                >
-                <StackPanel Spacing="6">
-                    <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_进度标题}}" />
-                    <TextBlock Opacity="0.75" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_进度内容}}" TextWrapping="Wrap" />
+                CornerRadius="8">
+                <StackPanel Spacing="10">
+                    <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念标题}}" />
+
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Opacity="0.6"
+                        Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念来源}}" />
+
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="10">
+                        <Border
+                            Padding="14,8"
+                            Background="{DynamicResource SemiColorBackground0}"
+                            BorderBrush="{DynamicResource SemiColorBorder}"
+                            BorderThickness="1"
+                            CornerRadius="6">
+                            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.仓库_订阅}}" />
+                        </Border>
+                        <Border
+                            Padding="14,8"
+                            Background="{DynamicResource SemiColorBackground0}"
+                            BorderBrush="{DynamicResource SemiColorBorder}"
+                            BorderThickness="1"
+                            CornerRadius="6">
+                            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.仓库_本地备份}}" />
+                        </Border>
+                        <Border
+                            Padding="14,8"
+                            Background="{DynamicResource SemiColorBackground0}"
+                            BorderBrush="{DynamicResource SemiColorBorder}"
+                            BorderThickness="1"
+                            CornerRadius="6">
+                            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.仓库_官方备份}}" />
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="6">
+                        <TextBlock Opacity="0.6" Text="↓" />
+                        <TextBlock Opacity="0.6" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念流向}}" />
+                    </StackPanel>
+
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="10">
+                        <Border
+                            Padding="14,8"
+                            Background="{DynamicResource SemiColorFill1}"
+                            CornerRadius="6">
+                            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念解包}}" />
+                        </Border>
+                        <Border
+                            Padding="14,8"
+                            Background="{DynamicResource SemiColorFill1}"
+                            CornerRadius="6">
+                            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念差异}}" />
+                        </Border>
+                    </StackPanel>
                 </StackPanel>
             </Border>
+
+            <!-- 页入口卡片 -->
+            <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_入口标题}}" />
+
+            <ItemsControl ItemsSource="{Binding 页面卡片}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:主页卡片">
+                        <Border
+                            Width="304"
+                            Margin="0,0,10,10"
+                            Padding="12"
+                            Background="{DynamicResource SemiColorFill0}"
+                            CornerRadius="8">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                <u:TwoTonePathIcon
+                                    Grid.Column="0"
+                                    Width="20" Height="20"
+                                    VerticalAlignment="Top"
+                                    Data="{Binding 图标}"
+                                    Foreground="{DynamicResource SemiGrey5}"
+                                    StrokeBrush="{DynamicResource SemiGrey5}" />
+                                <StackPanel Grid.Column="1" Spacing="6">
+                                    <TextBlock FontWeight="SemiBold" Text="{Binding 标题^}" />
+                                    <TextBlock
+                                        FontSize="12"
+                                        MinHeight="48"
+                                        Opacity="0.7"
+                                        Text="{Binding 说明^}"
+                                        TextWrapping="Wrap" />
+                                    <Button
+                                        HorizontalAlignment="Left"
+                                        Command="{Binding $parent[UserControl].((local:主页视图模型)DataContext).打开Command}"
+                                        CommandParameter="{Binding}"
+                                        Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_打开页面}}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- 使用步骤 -->
+            <StackPanel Spacing="6">
+                <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_步骤标题}}" />
+                <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_步骤内容}}" />
+            </StackPanel>
+
+            <!-- 开发进度 -->
+            <StackPanel Spacing="6">
+                <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_进度标题}}" />
+                <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_进度内容}}" />
+            </StackPanel>
         </StackPanel>
     </ScrollViewer>
 </UserControl>
