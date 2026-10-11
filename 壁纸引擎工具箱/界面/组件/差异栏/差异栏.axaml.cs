@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
@@ -27,53 +28,52 @@ public partial class 差异栏 : UserControl
     /// <summary>缩略图目标宽（行内小图）</summary>
     private const int 缩略图宽 = 96;
 
-    /// <summary>构造：加载 XAML</summary>
+    /// <summary>构造：加载 XAML，并把「右键勾选」挂到整个列表上（隧道）</summary>
     public 差异栏()
     {
         InitializeComponent();
+
+        行列表.AddHandler(
+            InputElement.PointerPressedEvent,
+            (Action<object?, PointerPressedEventArgs>)当列表按下_隧道,
+            RoutingStrategies.Tunnel,
+            handledEventsToo: true);
     }
 
-    /// <summary>已挂上隧道事件处理器的行（虚拟化会反复挂载同一元素，避免重复挂）</summary>
-    private readonly HashSet<Control> _已挂事件 = new();
 
-    /// <summary>
-    /// 行进入视口：请求该行的缩略图（虚拟化反复挂载也不会重复解码，加载器里有缓存），并挂上隧道的指针按下处理器
-    /// <para>为什么用隧道：《ListBoxItem》内部会把左键的按下标记为已处理，冒泡处理器收不到（照《壁纸墙》的做法）</para>
-    /// </summary>
+    /// <summary>行进入视口：请求该行的缩略图（虚拟化反复挂载也不会重复解码，加载器里有缓存）</summary>
     private void 当行进入视口(object? 发送者, VisualTreeAttachmentEventArgs 事件参数)
     {
         if (发送者 is not Control 控件 || 控件.DataContext is not 差异栏条目 条目)
             return;
 
-        if (_已挂事件.Add(控件))
-            控件.AddHandler(
-                InputElement.PointerPressedEvent,
-                (Action<object?, PointerPressedEventArgs>)当行按下_隧道,
-                RoutingStrategies.Tunnel,
-                handledEventsToo: true);
-
         if (条目.缩略图 is null)
             _ = 取缩略图_异步(条目);
     }
 
-    /// <summary>行离开视口：把登记簿里的元素清掉（虚拟化回收后元素会复用，重新挂载时再登记）</summary>
-    private void 当行离开视口(object? 发送者, VisualTreeAttachmentEventArgs 事件参数)
-    {
-        if (发送者 is Control 控件)
-            _已挂事件.Remove(控件);
-    }
 
     /// <summary>
-    /// 行按下（隧道）：**右键 = 勾选 / 取消勾选**；左键一律不管（单击留给 ListBox 选择 = 看详情，双击 = 打开目录）
+    /// 列表按下（隧道）：**右键 = 勾选 / 取消勾选**；左键一律不管（单击留给 ListBox 选择 = 看详情，双击 = 打开目录）
     /// <para>与仓库页卡片的操作逻辑对齐：左键只看、右键才勾</para>
+    /// <para>**为什么要挂在列表上、还要从事件源往上找条目**：如果挂在「行根」上，只有当事件目标正好是行根
+    /// （图片 / 文字 / 行内空隙）时才在事件路径里 —— 鼠标落在行的空白边角、目标变成 ListBoxItem 或列表本身时，
+    /// 行根上的处理器根本收不到（2026-10-11 用户反馈「只有压在图片或文字上右键才勾得上」）。挂在列表上就覆盖整行任意位置</para>
     /// </summary>
-    private void 当行按下_隧道(object? 发送者, PointerPressedEventArgs 事件参数)
+    private void 当列表按下_隧道(object? 发送者, PointerPressedEventArgs 事件参数)
     {
-        if (发送者 is not Control 控件 || 控件.DataContext is not 差异栏条目 条目)
+        if (!事件参数.GetCurrentPoint(行列表).Properties.IsRightButtonPressed)
             return;
 
-        if (!事件参数.GetCurrentPoint(控件).Properties.IsRightButtonPressed)
+        if (事件参数.Source is not Visual 源)
             return;
+
+        差异栏条目? 条目 = 源.GetSelfAndVisualAncestors()
+            .OfType<Control>()
+            .Select(控件 => 控件.DataContext as 差异栏条目)
+            .FirstOrDefault(项 => 项 is not null);
+
+        if (条目 is null)
+            return;      // 点在列表空白处（不在任何一行上）：不该勾任何东西
 
         条目.是否勾选 = !条目.是否勾选;
         事件参数.Handled = true;

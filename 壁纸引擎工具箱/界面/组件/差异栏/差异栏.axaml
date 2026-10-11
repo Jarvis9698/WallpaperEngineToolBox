@@ -50,6 +50,7 @@
             </StackPanel>
 
             <ListBox
+                x:Name="行列表"
                 Grid.Row="2"
                 ItemsSource="{Binding 条目集}"
                 SelectedItem="{Binding 当前选中, Mode=TwoWay}"
@@ -59,8 +60,8 @@
                         <Grid
                             ColumnDefinitions="Auto,Auto,*"
                             ColumnSpacing="8"
+                            Background="Transparent"
                             AttachedToVisualTree="当行进入视口"
-                            DetachedFromVisualTree="当行离开视口"
                             DoubleTapped="当行双击">
                             <!-- 勾选框只作展示：勾选只走右键（与仓库页卡片一致），左键留给「点开看详情 / 双击打开目录」，
                                  免得点一下就被勾上、双击时误触 -->
