@@ -36,8 +36,11 @@ public class 壁纸
     /// <summary>壁纸所属仓库</summary>
     public 枚举_壁纸仓库 仓库 { get; set; }
 
-    /// <summary>目录大小（字节）</summary>
+    /// <summary>目录大小（字节）；**加载完才在后台补算**，界面在《已统计大小》为假时显示「统计中…」</summary>
     public long 目录大小 { get; set; }
+
+    /// <summary>目录大小是否已统计（大小不进加载主流程：进页面先出卡片，统计在后台跑；见《功能/壁纸加载器》）</summary>
+    public bool 已统计大小 { get; set; }
 
     /// <summary>project.json 的最后修改时间（差异比对依据）</summary>
     public DateTime 最后修改时间 { get; set; }

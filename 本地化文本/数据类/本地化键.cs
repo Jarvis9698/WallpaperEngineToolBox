@@ -261,6 +261,12 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 壁纸墙_未配置 = "工具箱:壁纸墙_未配置";
         /// <summary>「工具箱:壁纸墙_空目录」= 这个目录里还没有壁纸。</summary>
         public const string 壁纸墙_空目录 = "工具箱:壁纸墙_空目录";
+        /// <summary>「工具箱:壁纸墙_大小统计中」= 统计中…</summary>
+        public const string 壁纸墙_大小统计中 = "工具箱:壁纸墙_大小统计中";
+        /// <summary>「工具箱:壁纸墙_统计弹窗标题」= 正在统计目录大小</summary>
+        public const string 壁纸墙_统计弹窗标题 = "工具箱:壁纸墙_统计弹窗标题";
+        /// <summary>「工具箱:壁纸墙_统计弹窗内容」= 按大小排序前要先统计每个壁纸目录的大小，请稍候…</summary>
+        public const string 壁纸墙_统计弹窗内容 = "工具箱:壁纸墙_统计弹窗内容";
         /// <summary>「工具箱:壁纸墙_去设置」= 去设置</summary>
         public const string 壁纸墙_去设置 = "工具箱:壁纸墙_去设置";
         /// <summary>「工具箱:壁纸墙_详情_标题」= 壁纸信息</summary>

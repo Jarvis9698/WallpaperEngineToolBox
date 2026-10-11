@@ -84,8 +84,7 @@ public static class 目录解析
         结果.仓库 = 规则.仓库;
         结果.目录路径 = 目录 + Path.DirectorySeparatorChar;
         结果.最后修改时间 = File.GetLastWriteTime(清单路径);
-        结果.预览图文件名 = 定位预览图(目录, 结果.预览图文件名);
-        结果.目录大小 = 统计目录大小(目录, 取消令牌);
+        结果.预览图文件名 = 定位预览图(目录, 结果.预览图文件名);   // 目录大小不在这里算：加载完由《壁纸加载器》后台补算（2026-10-11 起）
 
         if (string.IsNullOrWhiteSpace(结果.标识))
         {

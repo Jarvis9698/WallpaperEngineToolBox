@@ -116,7 +116,18 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
     public IObservable<string?> 详情类型文本 => _详情类型文本;
 
     /// <summary>详情：目录大小</summary>
-    public string 详情大小文本 => 详情条目?.差异.壁纸.获取大小文本() ?? "";
+    public string 详情大小文本
+    {
+        get
+        {
+            if (详情条目?.差异.壁纸 is not { } 壁纸)
+                return "";
+
+            return 壁纸.已统计大小
+                ? 壁纸.获取大小文本()
+                : 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_大小统计中);
+        }
+    }
 
     /// <summary>三栏已勾选总数</summary>
     public int 已选总数 => 新增栏.已选标识.Count + 变更栏.已选标识.Count + 已删除栏.已选标识.Count;
@@ -349,6 +360,7 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
     partial void On详情条目Changed(差异栏条目? value)
     {
         OnPropertyChanged(nameof(若已选详情));
+        _ = 确保详情大小_异步(value);
         OnPropertyChanged(nameof(详情大小文本));
         _详情来源文本.刷新();
         _详情时间文本.刷新();
@@ -365,6 +377,28 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
 
         if (发送者 is 差异栏视图模型 栏 && 栏.当前选中 is { } 条目)
             详情条目 = 条目;
+    }
+
+    /// <summary>详情那一张的目录大小没补算过就补一次（补完在《当大小统计完成》里刷新「统计中…」）</summary>
+    private async Task 确保详情大小_异步(差异栏条目? 条目)
+    {
+        if (条目 is null || 条目.差异.壁纸.已统计大小)
+            return;
+
+        try
+        {
+            await 壁纸管理器.实例.取加载器(条目.差异.壁纸.仓库)
+                .确保大小_异步(条目.差异.壁纸, _本页取消?.Token ?? default);
+
+            OnPropertyChanged(nameof(详情大小文本));
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception 异常)
+        {
+            日志.调试($"补算目录大小失败（已忽略）。壁纸<{条目.差异.壁纸.标识}>，异常信息如下:\n{异常.Message}");
+        }
     }
 
     private async Task 加载详情图_异步(差异栏条目? 条目)

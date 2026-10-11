@@ -26,9 +26,14 @@ public sealed class 壁纸加载器
     private readonly List<壁纸> _全量列表 = new();
     private readonly 事件<(int 已完成, int 总数)> _当进度变化 = new();
     private readonly 事件<枚举_加载状态> _当状态变化 = new();
+    private readonly 事件<壁纸> _当大小统计完成 = new();
+    private readonly 事件<(int 已完成, int 总数)> _当统计进度变化 = new();
 
     private CancellationTokenSource? _当前取消;
     private int _代次;
+    private bool _若统计完成 = true;
+    private int _统计完成数;
+    private int _统计总数;
 
     /// <summary>
     /// 构造：绑定仓库（规则由《仓库规则集》自动匹配）
@@ -53,6 +58,12 @@ public sealed class 壁纸加载器
     /// <summary>状态变化</summary>
     public 接口_只读事件<枚举_加载状态> 当状态变化 => _当状态变化;
 
+    /// <summary>某个壁纸的目录大小补算完成（界面借此把详情里的「统计中…」换成真实大小）</summary>
+    public 接口_只读事件<壁纸> 当大小统计完成 => _当大小统计完成;
+
+    /// <summary>大小补算进度（已完成 / 总数）</summary>
+    public 接口_只读事件<(int 已完成, int 总数)> 当统计进度变化 => _当统计进度变化;
+
     /// <summary>当前目录（由《壁纸管理器》从本地设置挂入）</summary>
     public string 目录 { get; private set; } = "";
 
@@ -67,6 +78,34 @@ public sealed class 壁纸加载器
 
     /// <summary>最近一次加载失败的原因（成功 / 进行中时为空；界面把它显示在空态里，用户不用翻日志就知道为什么）</summary>
     public string 最近失败原因 { get; private set; } = "";
+
+    /// <summary>目录大小是否都补算完了（按大小排序前要等它；没数据 / 没在统计时为真）</summary>
+    public bool 若统计完成
+    {
+        get
+        {
+            lock (_同步)
+                return _若统计完成;
+        }
+    }
+
+    /// <summary>等目录大小补算完（没在统计时立刻返回）</summary>
+    public async Task 等待大小统计_异步(CancellationToken 令牌 = default)
+    {
+        while (!若统计完成)
+        {
+            令牌.ThrowIfCancellationRequested();
+            await Task.Delay(80, 令牌);
+        }
+    }
+
+    /// <summary>确保单个壁纸的目录大小已补算（详情面板用：后台算完会触发《当大小统计完成》）</summary>
+    public Task 确保大小_异步(壁纸 目标, CancellationToken 令牌 = default)
+    {
+        return 目标.已统计大小
+            ? Task.CompletedTask
+            : Task.Run(() => 统计单个大小(目标, 令牌), 令牌);
+    }
 
     /// <summary>
     /// 设置目录：目录变化会取消当前加载、清空数据并回到"未加载"
@@ -125,7 +164,12 @@ public sealed class 壁纸加载器
     public void 清空()
     {
         lock (_同步)
+        {
             _全量列表.Clear();
+            _若统计完成 = true;      // 没有数据就没有待补算的大小
+            _统计完成数 = 0;
+            _统计总数 = 0;
+        }
 
         壁纸集.取消添加数据();
 
@@ -180,12 +224,16 @@ public sealed class 壁纸加载器
         CancellationToken 令牌 = 本次取消.Token;
         置状态(枚举_加载状态.加载中);
 
+        lock (_同步)
+            _若统计完成 = false;      // 新数据的大小还没补：等《等待大小统计_异步》的人要在这里等住
+
         string 当前目录 = 目录;
 
         if (string.IsNullOrWhiteSpace(当前目录) || !Directory.Exists(当前目录))
         {
             日志.记录($"仓库<{仓库}>未配置目录或目录不存在，按空数据加载：<{当前目录}>");
             await 回填_异步(本次代次, [], 0);
+            开始补算大小([], 本次代次, CancellationToken.None);
             return;
         }
 
@@ -249,6 +297,9 @@ public sealed class 壁纸加载器
 
                 await 回填_异步(本次代次, 最终列表, 跳过数);
 
+                // 目录大小不进加载主流程：卡片先出来，大小在后台慢慢补（按大小排序时再等它，见《若统计完成》）
+                开始补算大小(最终列表, 本次代次, 令牌);
+
                 if (若仍是本次(本次代次))
                     最近失败原因 = "";
                     日志.记录($"仓库<{仓库}>加载完成：{最终列表.Count} 条，跳过 {跳过数} 条，并行度 {并行度}，耗时 {计时.ElapsedMilliseconds} ms");
@@ -258,6 +309,9 @@ public sealed class 壁纸加载器
         {
             日志.记录($"仓库<{仓库}>加载已取消（已加载的数据保持不变）。");
             置状态(枚举_加载状态.已取消, 限定代次: 本次代次);
+
+            lock (_同步)
+                _若统计完成 = true;      // 这次没跑成，别把等统计的调用方挂住
         }
         catch (Exception 异常)
         {
@@ -267,7 +321,77 @@ public sealed class 壁纸加载器
             最近失败原因 = 原因.Length > 200 ? 原因[..200] + "…" : 原因;
 
             置状态(枚举_加载状态.失败, 限定代次: 本次代次);
+
+            lock (_同步)
+                _若统计完成 = true;      // 没有数据要补算，别把等统计的调用方挂住
         }
+    }
+
+    /// <summary>
+    /// 后台补算目录大小（一个后台线程按序走；取消 / 换目录 / 又一次加载都会停下）
+    /// <para>为什么不放进加载主流程：大小只有详情面板和「按大小排序」用得上，而递归统计要把每个壁纸目录整棵树走一遍——
+    /// 进页面先出卡片更重要（2026-10-11 用户反馈「本地备份页加载非常慢」后改的）</para>
+    /// <para>每算完一个都触发《当大小统计完成》；全部算完把《若统计完成》置真（按大小排序前会等它）</para>
+    /// </summary>
+    private void 开始补算大小(IReadOnlyList<壁纸> 列表, int 代次, CancellationToken 令牌)
+    {
+        lock (_同步)
+        {
+            _统计总数 = 列表.Count;
+            _统计完成数 = 0;
+            _若统计完成 = 列表.Count == 0;
+        }
+
+        if (列表.Count == 0)
+            return;
+
+        _ = Task.Run(() =>
+        {
+            foreach (壁纸 条目 in 列表)
+            {
+                if (令牌.IsCancellationRequested || !若仍是本次(代次))
+                    return;
+
+                try
+                {
+                    统计单个大小(条目, 令牌);
+                }
+                catch (OperationCanceledException)
+                {
+                    return;
+                }
+                catch (Exception 异常)
+                {
+                    日志.调试($"补算目录大小失败（已跳过）。壁纸<{条目.标识}>，异常信息如下:\n{异常.Message}");
+                }
+
+                int 已完成;
+                int 总数;
+
+                lock (_同步)
+                {
+                    已完成 = ++_统计完成数;
+                    总数 = _统计总数;
+
+                    if (已完成 >= 总数)
+                        _若统计完成 = true;      // 先置真再触发，订阅者才看得到「全部完成」
+                }
+
+                _当统计进度变化.触发((已完成, 总数));
+            }
+        });
+    }
+
+    /// <summary>算一个壁纸的目录大小并回写（已算过直接返回；算完触发《当大小统计完成》）</summary>
+    private void 统计单个大小(壁纸 目标, CancellationToken 令牌)
+    {
+        if (目标.已统计大小)
+            return;
+
+        目标.目录大小 = 目录解析.统计目录大小(目标.目录路径, 令牌);
+        目标.已统计大小 = true;
+
+        _当大小统计完成.触发(目标);
     }
 
     /// <summary>

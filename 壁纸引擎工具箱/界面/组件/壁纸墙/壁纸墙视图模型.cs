@@ -72,6 +72,8 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         壁纸管理器.实例.当仓库内容变化.订阅(当仓库内容变化);
         _加载器.当状态变化.订阅(当加载状态变化);
         _加载器.当进度变化.订阅(当进度变化);
+        _加载器.当大小统计完成.订阅(当大小统计完成);
+        _加载器.当统计进度变化.订阅(当统计进度变化);
     }
 
     /// <summary>本墙对应的仓库</summary>
@@ -431,6 +433,9 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
 
     private async Task 加载详情图_异步(壁纸墙条目 条目)
     {
+        // 大小可能在后台还没补算到它：优先算这一个（算完在《当大小统计完成》里刷新「统计中…」）
+        _ = 确保大小_异步(条目);
+
         try
         {
             详情缩略图 = null;
@@ -489,6 +494,10 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     private void 重建条目()
     {
         string 条件 = $"{含大众级}|{含限制级}|{含成人级}|{选中排序}";
+
+        // 按大小排序时，「大小补算完了没有」也是条件的一部分：算完必须重排一次，否则顺序停在一堆 0 上
+        if (若需先补算(选中排序))
+            条件 += $"|{_加载器.若统计完成}";
 
         if (条件 == _上次条件 && _加载器.数据版本 == _上次数据版本)
             return;
@@ -582,7 +591,53 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
 
     partial void On含成人级Changed(bool value) => 重建条目();
 
-    partial void On选中排序Changed(枚举_排序类型 value) => 重建条目();
+    /// <summary>
+    /// 排序变化：按大小排序时先等目录大小补算完（没算完就排会把一堆 0 当成大小，顺序是错的）
+    /// <para>等的时候开遮罩说明原因，算完自动重建列表</para>
+    /// </summary>
+    partial void On选中排序Changed(枚举_排序类型 value)
+    {
+        if (若需先补算(value) && (_加载器.状态 == 枚举_加载状态.加载中 || !_加载器.若统计完成))
+        {
+            _ = 等补算再重建_异步();
+            return;
+        }
+
+        重建条目();
+    }
+
+    private static bool 若需先补算(枚举_排序类型 排序类型)
+    {
+        return 排序类型 is 枚举_排序类型.大小升序 or 枚举_排序类型.大小降序;
+    }
+
+    /// <summary>等目录大小补算完 → 重建列表（等的时候把遮罩立起来，说清在等什么）</summary>
+    private async Task 等补算再重建_异步()
+    {
+        CancellationToken 令牌 = _本页取消?.Token ?? default;
+
+        _加载框.若显示进度 = false;
+        _加载框.开启加载(
+            本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_统计弹窗标题),
+            本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_统计弹窗内容),
+            若为无限进度: true);
+
+        try
+        {
+            await 等待加载结束_异步(令牌);      // 可能正好在重新读取：先等读完
+            await _加载器.等待大小统计_异步(令牌);
+        }
+        catch (OperationCanceledException)
+        {
+            return;      // 页面切走了：回来时《进入页面》会重建
+        }
+        finally
+        {
+            关闭加载框();
+        }
+
+        重建条目();
+    }
 
     partial void On详情动图源Changed(IGifSource? value) => OnPropertyChanged(nameof(若详情有动图));
 
@@ -599,6 +654,46 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
             return;
 
         切回界面线程(重建条目);
+    }
+
+    /// <summary>补算好一个壁纸的目录大小 → 若正是详情面板上的那张，把「统计中…」换成真实大小</summary>
+    private void 当大小统计完成(壁纸 目标)
+    {
+        切回界面线程(() =>
+        {
+            if (当前详情条目 is { } 条目 && ReferenceEquals(条目.数据, 目标))
+                条目.刷新大小文本();
+
+        });
+    }
+
+    /// <summary>
+    /// 补算进度：正在按大小排序、而补算刚全部完成（比如重新读取之后）→ 重排一次，别让顺序停在「一堆 0」上
+    /// <para>看《若统计完成》而不是逐条——它是在最后一笔算完时先置真再触发进度事件的（见《壁纸加载器》）</para>
+    /// </summary>
+    private void 当统计进度变化((int 已完成, int 总数) 进度)
+    {
+        切回界面线程(() =>
+        {
+            if (若需先补算(选中排序) && _加载器.若统计完成)
+                重建条目();
+        });
+    }
+
+    /// <summary>让《壁纸管理器》优先补算这一张的目录大小（失败 / 取消都忽略：详情面板会一直显示「统计中…」）</summary>
+    private async Task 确保大小_异步(壁纸墙条目 条目)
+    {
+        try
+        {
+            await _加载器.确保大小_异步(条目.数据, _本页取消?.Token ?? default);
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception 异常)
+        {
+            日志.调试($"补算目录大小失败（已忽略）。壁纸<{条目.数据.标识}>，异常信息如下:\n{异常.Message}");
+        }
     }
 
     private void 当加载状态变化(枚举_加载状态 状态)

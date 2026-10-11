@@ -1,6 +1,8 @@
 using Avalonia.Labs.Gif;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
+using _壁纸引擎工具箱.核心.本地化系统;
+using _壁纸引擎工具箱.本地化文本;
 using _壁纸引擎工具箱.数据结构;
 
 namespace _壁纸引擎工具箱.界面;
@@ -31,8 +33,13 @@ internal sealed partial class 壁纸墙条目 : ObservableObject
     /// <summary>卡片文本（名称为空时退化为标识）</summary>
     public string 名称 => string.IsNullOrWhiteSpace(数据.名称) ? 数据.标识 : 数据.名称;
 
-    /// <summary>目录大小文本（详情面板用）</summary>
-    public string 大小文本 => 数据.获取大小文本();
+    /// <summary>目录大小文本（详情面板用；还没补算完时显示「统计中…」）</summary>
+    public string 大小文本 => 数据.已统计大小
+        ? 数据.获取大小文本()
+        : 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_大小统计中);
+
+    /// <summary>大小补算完成后刷新文本（由《壁纸墙视图模型》在《当大小统计完成》里调）</summary>
+    public void 刷新大小文本() => OnPropertyChanged(nameof(大小文本));
 
     /// <summary>分级词条键（详情面板用）</summary>
     public string 分级词条键 => 年龄分级常量.转换为词条键(数据.年龄分级);
