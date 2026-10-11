@@ -85,15 +85,15 @@
                                 <ItemsPanelTemplate>
                                     <u:VirtualizingUniformGrid
                                         Columns="{Binding 列数}"
-                                        ItemWidth="122"
-                                        ItemHeight="148"
+                                        ItemWidth="123"
+                                        ItemHeight="147"
                                         UniformItemHeight="True"
                                         CacheLength="0.5" />
                                 </ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="local:壁纸墙条目">
-                                    <Grid Margin="3" AttachedToVisualTree="当卡片进入视口" DetachedFromVisualTree="当卡片离开视口">
+                                    <Grid Margin="1.5" AttachedToVisualTree="当卡片进入视口" DetachedFromVisualTree="当卡片离开视口">
                                         <!-- 用框架《图文按钮》的选择模式：勾选＝本组件的《:checked》样式画中性灰底（随主题）+ 右下角勾选角标；文本超宽由它自己省略号
                                              当前查看（详情面板对应的那张）卡片不上色；悬停＝框架默认的《填充 1》（随主题）（2026-10-10 定稿「A+D」） -->
                                         <扩展:图文按钮
@@ -104,6 +104,7 @@
                                             图片圆角="6"
                                             图片宽度="106"
                                             图片高度="106"
+                                            Padding="6"
                                             启用选择="True"
                                             是否选中="{Binding 框架是否选中, Mode=TwoWay}"
                                             选中颜色="{x:Null}"
