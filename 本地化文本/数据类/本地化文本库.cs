@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(129)
+                ["工具箱"] = () => new Dictionary<string, string>(131)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -157,7 +157,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_解包"] = "解包",
                     ["工具箱:操作_删除"] = "删除",
                     ["工具箱:操作_添加到官方备份"] = "添加到官方备份",
-                    ["工具箱:管理页_操作待接入"] = "勾选壁纸后：「删除」移入回收站（可恢复）；「添加到官方备份」复制到官方备份目录（同名旧备份先移入回收站）；「解包」在后续阶段接入。",
+                    ["工具箱:操作_删除_提示"] = "移入回收站（可恢复）",
+                    ["工具箱:操作_添加到官方备份_提示"] = "复制到官方备份目录；同名旧备份先移入回收站",
+                    ["工具箱:操作_解包_提示"] = "解包（后续阶段接入）",
                     ["工具箱:壁纸墙_加载弹窗标题"] = "正在读取壁纸",
                     ["工具箱:壁纸墙_加载弹窗内容"] = "正在读取「{0}」目录，请稍候…",
                     ["工具箱:操作_进度内容"] = "正在处理 {0} / {1}…",
@@ -197,7 +199,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(129)
+                ["工具箱"] = () => new Dictionary<string, string>(131)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -319,7 +321,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_解包"] = "Unpack",
                     ["工具箱:操作_删除"] = "Delete",
                     ["工具箱:操作_添加到官方备份"] = "Copy to official backup",
-                    ["工具箱:管理页_操作待接入"] = "After checking: Delete moves items to the Recycle Bin (restorable); Copy to official backup copies them into the backup folder (existing same-named copies go to the Recycle Bin first); Unpack arrives in a later stage.",
+                    ["工具箱:操作_删除_提示"] = "Move to the Recycle Bin (restorable)",
+                    ["工具箱:操作_添加到官方备份_提示"] = "Copy into the official backup folder; an existing same-named backup goes to the Recycle Bin first",
+                    ["工具箱:操作_解包_提示"] = "Unpack (wired in a later stage)",
                     ["工具箱:壁纸墙_加载弹窗标题"] = "Loading wallpapers",
                     ["工具箱:壁纸墙_加载弹窗内容"] = "Reading the {0} folder, please wait…",
                     ["工具箱:操作_进度内容"] = "Processing {0} of {1}…",
@@ -359,7 +363,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(129)
+                ["工具箱"] = () => new Dictionary<string, string>(131)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -481,7 +485,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_解包"] = "展開",
                     ["工具箱:操作_删除"] = "削除",
                     ["工具箱:操作_添加到官方备份"] = "公式バックアップへコピー",
-                    ["工具箱:管理页_操作待接入"] = "選択後：「削除」はごみ箱へ（復元可能）。「公式バックアップへコピー」は公式バックアップへ複製します（同名の既存は先にごみ箱へ）。「展開」は以降のフェーズで追加します。",
+                    ["工具箱:操作_删除_提示"] = "ごみ箱に移動（復元可能）",
+                    ["工具箱:操作_添加到官方备份_提示"] = "公式バックアップフォルダーへ複製（同名の既存は先にごみ箱へ）",
+                    ["工具箱:操作_解包_提示"] = "展開（後続のフェーズで追加）",
                     ["工具箱:壁纸墙_加载弹窗标题"] = "壁紙を読み込み中",
                     ["工具箱:壁纸墙_加载弹窗内容"] = "「{0}」フォルダーを読み込んでいます。しばらくお待ちください。",
                     ["工具箱:操作_进度内容"] = "{0} / {1} を処理中…",

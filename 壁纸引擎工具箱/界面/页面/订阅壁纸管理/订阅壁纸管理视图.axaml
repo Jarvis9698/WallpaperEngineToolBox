@@ -31,20 +31,18 @@
                     Spacing="8">
                     <Button
                         Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_解包}}"
-                        IsEnabled="False" />
+                        IsEnabled="False"
+                        ToolTip.Tip="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_解包_提示}}" />
                     <Button
                         Command="{Binding 删除已选_异步Command}"
                         Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_删除}}"
-                        IsEnabled="{Binding 壁纸墙.若有勾选}" />
+                        IsEnabled="{Binding 壁纸墙.若有勾选}"
+                        ToolTip.Tip="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_删除_提示}}" />
                     <Button
                         Command="{Binding 添加到官方备份_异步Command}"
                         Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_添加到官方备份}}"
-                        IsEnabled="{Binding 壁纸墙.若有勾选}" />
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        FontSize="12"
-                        Opacity="0.6"
-                        Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.管理页_操作待接入}}" />
+                        IsEnabled="{Binding 壁纸墙.若有勾选}"
+                        ToolTip.Tip="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_添加到官方备份_提示}}" />
                 </StackPanel>
             </local:壁纸墙.底部操作>
         </local:壁纸墙>
