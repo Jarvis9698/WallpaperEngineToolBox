@@ -23,10 +23,29 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
     /// <summary>已挂上隧道事件处理器的卡片（虚拟化会反复挂载同一元素，避免重复挂）</summary>
     private readonly HashSet<Control> _已挂事件 = new();
 
-    /// <summary>构造：加载 XAML</summary>
+    /// <summary>构造：加载 XAML（遮罩宿主标识随数据上下文同步）</summary>
     public 壁纸墙()
     {
         InitializeComponent();
+        同步遮罩宿主();
+        DataContextChanged += (_, _) => 同步遮罩宿主();
+    }
+
+    /// <summary>
+    /// 把视图模型算好的宿主标识写到内置的《OverlayDialogHost》上
+    /// <para>Ursa 在宿主挂上视觉树时按 HostId 注册，**同名宿主只有先注册的那一个生效**；
+    /// 四个仓库管理页的墙同时挂在树里（换页只切可见性），所以标识必须每页一个；
+    /// 视图模型是在页面视图加进树之前赋上的（外壳先设 DataContext 再挂 Children），这里改完才轮到注册</para>
+    /// </summary>
+    private void 同步遮罩宿主()
+    {
+        if (模型 is not { } 视图模型 || 遮罩宿主体.HostId == 视图模型.遮罩宿主)
+            return;
+
+        if (遮罩宿主体.HostId is not null && TopLevel.GetTopLevel(遮罩宿主体) is not null)
+            日志.报错($"遮罩宿主标识在挂上视觉树之后才变（{遮罩宿主体.HostId} → {视图模型.遮罩宿主}）：Ursa 只在挂树时注册一次，这次改动不会生效");
+
+        遮罩宿主体.HostId = 视图模型.遮罩宿主;
     }
 
     /// <summary>底部工具条上的《页面操作》插槽：各管理页把「删除 / 解包 / 添加到官方备份…」按钮注入这里（照旧版同一条工具条）</summary>
@@ -56,7 +75,12 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
     }
 
     /// <summary>页面被显示：确保加载并重建（幂等）</summary>
-    public Task 当页面显示_异步() => 模型 is { } 视图模型 ? 视图模型.进入页面_异步() : Task.CompletedTask;
+    public Task 当页面显示_异步()
+    {
+        同步遮罩宿主();     // 兜底：开加载框之前再确认一次标识
+
+        return 模型 is { } 视图模型 ? 视图模型.进入页面_异步() : Task.CompletedTask;
+    }
 
     /// <summary>页面被隐藏：停掉预热与预览图请求</summary>
     public void 当页面隐藏() => 模型?.离开页面();

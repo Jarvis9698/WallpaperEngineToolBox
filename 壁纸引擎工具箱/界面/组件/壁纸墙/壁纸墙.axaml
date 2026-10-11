@@ -209,7 +209,8 @@
         </Grid>
         </Grid>
 
-        <!-- 遮罩式加载：宿主只覆盖本组件（= 页面内容），导航栏在外不受影响 -->
-        <u:OverlayDialogHost HostId="壁纸墙内容层级" />
+        <!-- 遮罩式加载：宿主只覆盖本组件（= 页面内容），导航栏在外不受影响
+             HostId 由视图模型按页面给（每页一个）——同名宿主 Ursa 只认先注册的那一个，四个管理页的墙是同时挂在树里的 -->
+        <u:OverlayDialogHost x:Name="遮罩宿主体" />
     </Panel>
 </UserControl>

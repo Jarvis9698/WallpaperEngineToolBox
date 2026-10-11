@@ -41,16 +41,13 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     /// <summary>详情面板的预览图目标宽</summary>
     private const int 详情目标宽 = 180;
 
-    /// <summary>加载遮罩的宿主标识（与 壁纸墙.axaml 里 OverlayDialogHost 的 HostId 一致：只覆盖本组件，导航栏不受影响）</summary>
-    private const string 遮罩宿主 = "壁纸墙内容层级";
-
     private readonly 壁纸加载器 _加载器;
     private readonly 可观察文本 _合计文本;
     private readonly 可观察文本 _已选文本;
     private readonly 可观察文本 _空态文本;
     private readonly 可观察文本 _详情类型文本;
     private readonly 可观察文本 _详情分级文本;
-    private readonly 进度条对话框模型 _加载框 = new(宿主: 遮罩宿主);
+    private readonly 进度条对话框模型 _加载框;
 
     private int _上次勾选下标 = -1;
     private CancellationTokenSource? _本页取消;
@@ -62,7 +59,9 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     public 壁纸墙视图模型(枚举_壁纸仓库 仓库)
     {
         this.仓库 = 仓库;
+        遮罩宿主 = $"壁纸墙内容层级_{仓库}";
         _加载器 = 壁纸管理器.实例.取加载器(仓库);
+        _加载框 = new 进度条对话框模型(宿主: 遮罩宿主);
 
         _合计文本 = new 可观察文本(() => 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_合计, 条目集.Count));
         _已选文本 = new 可观察文本(() => 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_已选, 已选数));
@@ -77,6 +76,14 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
 
     /// <summary>本墙对应的仓库</summary>
     public 枚举_壁纸仓库 仓库 { get; }
+
+    /// <summary>
+    /// 加载遮罩的宿主标识：**每页一个**（<c>壁纸墙内容层级_仓库名</c>）
+    /// <para>Ursa 的《OverlayDialogHost》按 HostId 注册，同名宿主只有先注册的那一个生效（后注册的会被丢掉），
+    /// 而四个仓库管理页的墙会同时挂在视觉树里（换页只切可见性、不卸载），共用标识会让所有遮罩都落到最先挂上的那张墙上——
+    /// 别的页面加载时看不到自己的进度弹窗（2026-10-11 用户反馈）。标识带上仓库，页面之间就互不影响了</para>
+    /// </summary>
+    public string 遮罩宿主 { get; }
 
     /// <summary>卡片集（内容 = 过滤 + 排序后的视图结果）</summary>
     public ObservableCollection<壁纸墙条目> 条目集 { get; } = new();
