@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(131)
+                ["工具箱"] = () => new Dictionary<string, string>(132)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -149,6 +149,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:壁纸墙_空目录"] = "这个目录里还没有壁纸。",
                     ["工具箱:壁纸墙_去设置"] = "去设置",
                     ["工具箱:壁纸墙_详情_标题"] = "壁纸信息",
+                    ["工具箱:壁纸墙_提示_标题"] = "提示",
                     ["工具箱:壁纸墙_详情_未选择"] = "未选择壁纸",
                     ["工具箱:壁纸墙_详情_类型"] = "壁纸类型：{0}",
                     ["工具箱:壁纸墙_目录不存在标题"] = "打开目录失败",
@@ -199,7 +200,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(131)
+                ["工具箱"] = () => new Dictionary<string, string>(132)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -313,6 +314,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:壁纸墙_空目录"] = "No wallpapers in this folder yet.",
                     ["工具箱:壁纸墙_去设置"] = "Open settings",
                     ["工具箱:壁纸墙_详情_标题"] = "Wallpaper info",
+                    ["工具箱:壁纸墙_提示_标题"] = "Tips",
                     ["工具箱:壁纸墙_详情_未选择"] = "No wallpaper selected",
                     ["工具箱:壁纸墙_详情_类型"] = "Type: {0}",
                     ["工具箱:壁纸墙_目录不存在标题"] = "Cannot open the folder",
@@ -363,7 +365,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(131)
+                ["工具箱"] = () => new Dictionary<string, string>(132)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -477,6 +479,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:壁纸墙_空目录"] = "このフォルダーにはまだ壁紙がありません。",
                     ["工具箱:壁纸墙_去设置"] = "設定を開く",
                     ["工具箱:壁纸墙_详情_标题"] = "壁紙情報",
+                    ["工具箱:壁纸墙_提示_标题"] = "ヒント",
                     ["工具箱:壁纸墙_详情_未选择"] = "壁紙が選択されていません",
                     ["工具箱:壁纸墙_详情_类型"] = "種類：{0}",
                     ["工具箱:壁纸墙_目录不存在标题"] = "フォルダーを開けません",

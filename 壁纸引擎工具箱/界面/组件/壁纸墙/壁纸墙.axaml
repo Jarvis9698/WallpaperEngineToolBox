@@ -192,6 +192,10 @@
             Background="{DynamicResource SemiColorFill0}"
             CornerRadius="8">
             <StackPanel HorizontalAlignment="Center" Spacing="6">
+                <TextBlock
+                    FontWeight="SemiBold"
+                    HorizontalAlignment="Center"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_提示_标题}}" />
                 <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 合计文本^}" TextAlignment="Center" />
                 <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 已选文本^}" TextAlignment="Center" />
                 <TextBlock
