@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(150)
+                ["工具箱"] = () => new Dictionary<string, string>(157)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -141,11 +141,18 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_拖入无效内容"] = "请把目录（或目录里的任意文件）拖到路径框上。",
                     ["工具箱:设置_长路径标题"] = "长路径支持",
                     ["工具箱:设置_长路径未开启"] = "系统未开启长路径支持：壁纸目录层级较深时，复制 / 删除 / 解包等操作可能报「路径太长」。",
-                    ["工具箱:设置_长路径开启步骤"] = "以管理员身份运行下面这条命令后重启系统即可开启（本程序只检测，不会改动系统设置）：",
+                    ["工具箱:设置_长路径开启步骤"] = "点「一键开启」并在授权窗口里同意即可自动写入（只有你点了才会改系统设置）；也可以复制下面这条命令自己以管理员身份执行。改完重启系统生效：",
                     ["工具箱:设置_长路径复制按钮"] = "复制开启命令",
                     ["工具箱:设置_长路径已开启"] = "已开启系统长路径支持（LongPathsEnabled = 1）",
                     ["工具箱:设置_长路径已复制"] = "开启命令已复制到剪贴板",
                     ["工具箱:设置_长路径复制失败"] = "复制失败，请手动选中命令文本复制",
+                    ["工具箱:设置_长路径_一键开启"] = "一键开启",
+                    ["工具箱:设置_长路径_成功标题"] = "长路径支持已开启",
+                    ["工具箱:设置_长路径_成功内容"] = "系统开关已写入，重启计算机后生效。",
+                    ["工具箱:设置_长路径_失败标题"] = "长路径开启没成功",
+                    ["工具箱:设置_长路径_已取消"] = "已取消管理员授权，系统开关没有改动。",
+                    ["工具箱:设置_长路径_未生效"] = "命令跑完了但系统开关仍读不到开启，请重启后再看。",
+                    ["工具箱:设置_长路径_失败内容"] = "命令没能成功执行，请改用「复制开启命令」手动执行（明细见日志）。",
                     ["工具箱:壁纸墙_全选"] = "全选",
                     ["工具箱:壁纸墙_重新读取"] = "重新读取",
                     ["工具箱:壁纸墙_排序"] = "排序",
@@ -218,7 +225,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(150)
+                ["工具箱"] = () => new Dictionary<string, string>(157)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -324,11 +331,18 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_拖入无效内容"] = "Drop a folder (or any file inside it) onto the path box.",
                     ["工具箱:设置_长路径标题"] = "Long path support",
                     ["工具箱:设置_长路径未开启"] = "Long path support is off: copying, deleting or unpacking deep wallpaper folders may fail with a path-too-long error.",
-                    ["工具箱:设置_长路径开启步骤"] = "Run the command below as administrator and restart Windows to enable it (this app only checks, it never changes system settings):",
+                    ["工具箱:设置_长路径开启步骤"] = "Press Enable now and approve the admin prompt to apply it (system settings change only when you click); or copy the command below and run it as administrator yourself. Restart Windows to take effect:",
                     ["工具箱:设置_长路径复制按钮"] = "Copy command",
                     ["工具箱:设置_长路径已开启"] = "Windows long path support is enabled (LongPathsEnabled = 1)",
                     ["工具箱:设置_长路径已复制"] = "The command is on your clipboard",
                     ["工具箱:设置_长路径复制失败"] = "Could not copy — select the command text manually",
+                    ["工具箱:设置_长路径_一键开启"] = "Enable now",
+                    ["工具箱:设置_长路径_成功标题"] = "Long path support enabled",
+                    ["工具箱:设置_长路径_成功内容"] = "The system switch has been set; restart Windows for it to take effect.",
+                    ["工具箱:设置_长路径_失败标题"] = "Could not enable long paths",
+                    ["工具箱:设置_长路径_已取消"] = "Admin authorization was cancelled, nothing was changed.",
+                    ["工具箱:设置_长路径_未生效"] = "The command finished, but the switch still reads as off — restart Windows and check again.",
+                    ["工具箱:设置_长路径_失败内容"] = "The command failed — use Copy command and run it manually (details in the log).",
                     ["工具箱:壁纸墙_全选"] = "Select all",
                     ["工具箱:壁纸墙_重新读取"] = "Reload",
                     ["工具箱:壁纸墙_排序"] = "Sort",
@@ -401,7 +415,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(150)
+                ["工具箱"] = () => new Dictionary<string, string>(157)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -507,11 +521,18 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_拖入无效内容"] = "フォルダー（またはその中の任意のファイル）をパス欄にドロップしてください。",
                     ["工具箱:设置_长路径标题"] = "長いパスのサポート",
                     ["工具箱:设置_长路径未开启"] = "長いパスのサポートが無効です。壁紙フォルダーの階層が深いと、コピー／削除／展開で「パスが長すぎます」エラーになることがあります。",
-                    ["工具箱:设置_长路径开启步骤"] = "管理者として次のコマンドを実行し、Windows を再起動すると有効になります（本アプリは検出のみで、システム設定は変更しません）：",
+                    ["工具箱:设置_长路径开启步骤"] = "「今すぐ有効化」を押し、確認画面で許可すると自動で書き込みます（クリックしたときだけシステム設定を変更します）。下のコマンドをコピーしてご自身で管理者として実行してもかまいません。再起動後に有効になります：",
                     ["工具箱:设置_长路径复制按钮"] = "コマンドをコピー",
                     ["工具箱:设置_长路径已开启"] = "長いパスのサポートは有効です（LongPathsEnabled = 1）",
                     ["工具箱:设置_长路径已复制"] = "コマンドをクリップボードにコピーしました",
                     ["工具箱:设置_长路径复制失败"] = "コピーできませんでした。コマンドを手動で選択してコピーしてください",
+                    ["工具箱:设置_长路径_一键开启"] = "今すぐ有効化",
+                    ["工具箱:设置_长路径_成功标题"] = "長いパスのサポートを有効にしました",
+                    ["工具箱:设置_长路径_成功内容"] = "システム設定に書き込みました。再起動後に有効になります。",
+                    ["工具箱:设置_长路径_失败标题"] = "長いパスの有効化に失敗しました",
+                    ["工具箱:设置_长路径_已取消"] = "管理者の許可が取り消されたため、変更は行われていません。",
+                    ["工具箱:设置_长路径_未生效"] = "コマンドは完了しましたが、設定は有効と読み取れません。再起動後にご確認ください。",
+                    ["工具箱:设置_长路径_失败内容"] = "コマンドの実行に失敗しました。「コマンドをコピー」で手動実行してください（詳細はログ）。",
                     ["工具箱:壁纸墙_全选"] = "すべて選択",
                     ["工具箱:壁纸墙_重新读取"] = "再読み込み",
                     ["工具箱:壁纸墙_排序"] = "並べ替え",

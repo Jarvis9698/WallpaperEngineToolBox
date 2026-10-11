@@ -85,6 +85,7 @@
 
                         <!-- 长路径支持：系统未开启时给可操作引导（本页只读检测，不代替用户改注册表） -->
                         <Border
+                            x:Name="长路径提示块"
                             IsVisible="{Binding 若长路径未开启}"
                             Background="{DynamicResource SemiColorFill0}"
                             BorderBrush="{DynamicResource SemiColorWarning}"
@@ -106,10 +107,18 @@
                                 <TextBlock Opacity="0.85" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_长路径未开启}}" />
                                 <TextBlock Opacity="0.85" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_长路径开启步骤}}" />
                                 <TextBox FontFamily="Consolas" IsReadOnly="True" Text="{Binding 长路径开启命令}" />
-                                <Button
-                                    HorizontalAlignment="Left"
-                                    Click="复制长路径开启命令"
-                                    Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_长路径复制按钮}}" />
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <!-- 一键开启：点完在 UAC 窗口里给一次管理员授权就写完，不用自己开命令行 -->
+                                    <Button
+                                        x:Name="一键开启按钮"
+                                        Classes="accent"
+                                        Command="{Binding 一键开启长路径_异步Command}"
+                                        Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_长路径_一键开启}}"
+                                        IsEnabled="{Binding !若开启长路径中}" />
+                                    <Button
+                                        Click="复制长路径开启命令"
+                                        Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_长路径复制按钮}}" />
+                                </StackPanel>
                             </StackPanel>
                         </Border>
 
