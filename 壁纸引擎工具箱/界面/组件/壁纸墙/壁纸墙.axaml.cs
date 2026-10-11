@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
@@ -36,6 +37,11 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
         {
             Dispatcher.UIThread.Post(应用列数, DispatcherPriority.Send);
         });
+
+        恢复缓存计时器 = new System.Threading.Timer(_ =>
+        {
+            Dispatcher.UIThread.Post(恢复缓存, DispatcherPriority.Send);
+        });
     }
 
     /// <summary>
@@ -68,6 +74,9 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
         set => SetValue(底部操作Property, value);
     }
 
+    /// <summary>列数去抖的静默窗口：只在动画期间压住，动画一结束就落地（动画 0.2s，取 120ms 让落地紧贴动画尾巴，2026-10-11 用户反馈 500ms 体感延迟后再收紧）</summary>
+    private const int 去抖毫秒 = 120;
+
     /// <summary>卡片格宽（与 XAML 里的 ItemWidth 保持一致）</summary>
     private const double 卡片宽 = 117;
 
@@ -77,6 +86,15 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
     /// 实测 Background 会被饿到「好几秒」（用户实测反馈）、Normal / Render 也还要晚 ~270ms；改成线程池计时器（不受界面忙影响），
     /// 到点后用《Send》优先级投回界面线程落地</para></summary>
     private readonly System.Threading.Timer _列数去抖;
+
+    /// <summary>重排后还原网格缓存的计时器</summary>
+    private readonly System.Threading.Timer 恢复缓存计时器;
+
+    /// <summary>重排后多久还原缓存（够那一下重排过去即可）</summary>
+    private const int 恢复缓存毫秒 = 200;
+
+    /// <summary>网格平时的缓存长度（前后各半屏）</summary>
+    private const double 默认缓存长度 = 0.5;
 
     /// <summary>去抖期间攒下来的最新可用宽度</summary>
     private double _最新可用宽;
@@ -121,8 +139,32 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
 
         _有待应用的变化 = true;
         _待应用列数 = 目标列数;
-        _列数去抖.Change(250, Timeout.Infinite);      // 每次变化重新计时（重入安全：threading 计时器可并发 Change）
+        _列数去抖.Change(去抖毫秒, Timeout.Infinite);      // 每次变化重新计时（重入安全：threading 计时器可并发 Change）
     }
+
+    /// <summary>
+    /// 降缓存再落地：列数一变会全量回收重物化，先把网格的《CacheLength》压到 0（只物化视口内的那几排），
+    /// 落地后由《恢复缓存》计时器还原 —— 少物化约半屏卡片，重排那一下的代价就小一截
+    /// </summary>
+    private void 降缓存再重排(壁纸墙视图模型 视图模型, int 列数)
+    {
+        if (取网格() is { } 网格)
+            网格.CacheLength = 0;
+
+        视图模型.列数 = 列数;
+        恢复缓存计时器.Change(恢复缓存毫秒, Timeout.Infinite);
+    }
+
+    /// <summary>还原网格的缓存长度（重排过去了）</summary>
+    private void 恢复缓存()
+    {
+        if (取网格() is { } 网格)
+            网格.CacheLength = 默认缓存长度;
+    }
+
+    /// <summary>取网格（卡片墙的 Ursa 虚拟化网格）</summary>
+    private Ursa.Controls.VirtualizingUniformGrid? 取网格()
+        => this.GetVisualDescendants().OfType<Ursa.Controls.VirtualizingUniformGrid>().FirstOrDefault();
 
     /// <summary>按攒下来的宽度算列数（永远 ≥ 1：Ursa 网格的 Columns 校验为正数）</summary>
     private int 算列数() => Math.Max(1, (int)(_最新可用宽 / 卡片宽));
@@ -140,8 +182,11 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
 
         int 列数 = 算列数();
 
-        if (列数 != 视图模型.列数)
-            视图模型.列数 = 列数;
+        if (列数 == 视图模型.列数)
+            return;
+
+        // 列数一变，Ursa 网格会把已物化卡片全部回收重物化：把缓存长度降到 0 再落地，少物化一批卡（视口外那半屏）
+        降缓存再重排(视图模型, 列数);
     }
 
     /// <summary>页面被显示：确保加载并重建（幂等）</summary>
