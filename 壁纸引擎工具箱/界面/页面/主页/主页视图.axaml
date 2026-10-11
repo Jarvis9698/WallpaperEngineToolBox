@@ -11,6 +11,22 @@
     x:DataType="local:主页视图模型"
     x:CompileBindings="True"
     >
+    <UserControl.Styles>
+        <!-- 页入口卡片：整张可点（悬停浅底、手型光标），卡上不再放按钮 -->
+        <Style Selector="Button.入口卡片">
+            <Setter Property="Background" Value="{DynamicResource SemiColorFill0}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.入口卡片:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SemiColorFill1}" />
+        </Style>
+    </UserControl.Styles>
+
     <ScrollViewer>
         <StackPanel Margin="10,0,0,0" Spacing="16">
             <!-- 标题 + 简介 + 版本 -->
@@ -23,69 +39,173 @@
                 <TextBlock Opacity="0.6" Text="{Binding 版本^}" />
             </StackPanel>
 
-            <!-- 功能概念图：三个壁纸仓库 → 解包 / 同步 / 回滚 → 解包目录 与 差异变更 -->
+            <!-- 功能概念图：左边四个目录（各自的角色），右边这个工具能做的事 -->
             <Border
                 Padding="16"
                 Background="{DynamicResource SemiColorFill0}"
                 CornerRadius="8">
-                <StackPanel Spacing="10">
+                <StackPanel Spacing="12">
                     <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念标题}}" />
 
-                    <TextBlock
-                        HorizontalAlignment="Center"
-                        Opacity="0.6"
-                        Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念来源}}" />
+                    <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="14">
+                        <StackPanel Grid.Column="0" Spacing="8">
+                            <TextBlock FontSize="12" Opacity="0.6" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念目录标题}}" />
 
-                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="10">
-                        <Border
-                            Padding="14,8"
-                            Background="{DynamicResource SemiColorBackground0}"
-                            BorderBrush="{DynamicResource SemiColorBorder}"
-                            BorderThickness="1"
-                            CornerRadius="6">
-                            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.仓库_订阅}}" />
-                        </Border>
-                        <Border
-                            Padding="14,8"
-                            Background="{DynamicResource SemiColorBackground0}"
-                            BorderBrush="{DynamicResource SemiColorBorder}"
-                            BorderThickness="1"
-                            CornerRadius="6">
-                            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.仓库_本地备份}}" />
-                        </Border>
-                        <Border
-                            Padding="14,8"
-                            Background="{DynamicResource SemiColorBackground0}"
-                            BorderBrush="{DynamicResource SemiColorBorder}"
-                            BorderThickness="1"
-                            CornerRadius="6">
-                            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.仓库_官方备份}}" />
-                        </Border>
-                    </StackPanel>
+                            <Border
+                                Padding="10,8"
+                                Background="{DynamicResource SemiColorBackground0}"
+                                BorderBrush="{DynamicResource SemiColorBorder}"
+                                BorderThickness="1"
+                                CornerRadius="6">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                    <u:TwoTonePathIcon
+                                        Grid.Column="0"
+                                        Width="16" Height="16"
+                                        VerticalAlignment="Center"
+                                        Data="{StaticResource SemiIconImage}"
+                                        Foreground="{DynamicResource SemiGrey5}"
+                                        StrokeBrush="{DynamicResource SemiGrey5}" />
+                                    <StackPanel Grid.Column="1" Spacing="2">
+                                        <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.仓库_订阅}}" />
+                                        <TextBlock FontSize="12" Opacity="0.6" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念_订阅角色}}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
 
-                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="6">
-                        <TextBlock Opacity="0.6" Text="↓" />
-                        <TextBlock Opacity="0.6" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念流向}}" />
-                    </StackPanel>
+                            <Border
+                                Padding="10,8"
+                                Background="{DynamicResource SemiColorBackground0}"
+                                BorderBrush="{DynamicResource SemiColorBorder}"
+                                BorderThickness="1"
+                                CornerRadius="6">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                    <u:TwoTonePathIcon
+                                        Grid.Column="0"
+                                        Width="16" Height="16"
+                                        VerticalAlignment="Center"
+                                        Data="{StaticResource SemiIconCloud}"
+                                        Foreground="{DynamicResource SemiGrey5}"
+                                        StrokeBrush="{DynamicResource SemiGrey5}" />
+                                    <StackPanel Grid.Column="1" Spacing="2">
+                                        <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.仓库_官方备份}}" />
+                                        <TextBlock FontSize="12" Opacity="0.6" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念_官方角色}}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
 
-                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="10">
-                        <Border
-                            Padding="14,8"
-                            Background="{DynamicResource SemiColorFill1}"
-                            CornerRadius="6">
-                            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念解包}}" />
-                        </Border>
-                        <Border
-                            Padding="14,8"
-                            Background="{DynamicResource SemiColorFill1}"
-                            CornerRadius="6">
-                            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念差异}}" />
-                        </Border>
-                    </StackPanel>
+                            <Border
+                                Padding="10,8"
+                                Background="{DynamicResource SemiColorBackground0}"
+                                BorderBrush="{DynamicResource SemiColorBorder}"
+                                BorderThickness="1"
+                                CornerRadius="6">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                    <u:TwoTonePathIcon
+                                        Grid.Column="0"
+                                        Width="16" Height="16"
+                                        VerticalAlignment="Center"
+                                        Data="{StaticResource SemiIconArchive}"
+                                        Foreground="{DynamicResource SemiGrey5}"
+                                        StrokeBrush="{DynamicResource SemiGrey5}" />
+                                    <StackPanel Grid.Column="1" Spacing="2">
+                                        <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.仓库_本地备份}}" />
+                                        <TextBlock FontSize="12" Opacity="0.6" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念_本地角色}}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <Border
+                                Padding="10,8"
+                                Background="{DynamicResource SemiColorBackground0}"
+                                BorderBrush="{DynamicResource SemiColorBorder}"
+                                BorderThickness="1"
+                                CornerRadius="6">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                    <u:TwoTonePathIcon
+                                        Grid.Column="0"
+                                        Width="16" Height="16"
+                                        VerticalAlignment="Center"
+                                        Data="{StaticResource SemiIconBox}"
+                                        Foreground="{DynamicResource SemiGrey5}"
+                                        StrokeBrush="{DynamicResource SemiGrey5}" />
+                                    <StackPanel Grid.Column="1" Spacing="2">
+                                        <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.仓库_解包}}" />
+                                        <TextBlock FontSize="12" Opacity="0.6" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念_解包角色}}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+
+                        <TextBlock
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            FontSize="22"
+                            Opacity="0.45"
+                            Text="➜" />
+
+                        <StackPanel Grid.Column="2" Spacing="8">
+                            <TextBlock FontSize="12" Opacity="0.6" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念功能标题}}" />
+
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                <u:TwoTonePathIcon
+                                    Grid.Column="0"
+                                    Width="16" Height="16"
+                                    VerticalAlignment="Top"
+                                    Data="{StaticResource SemiIconEyeOpened}"
+                                    Foreground="{DynamicResource SemiGrey5}"
+                                    StrokeBrush="{DynamicResource SemiGrey5}" />
+                                <TextBlock Grid.Column="1" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念_功能1}}" TextWrapping="Wrap" />
+                            </Grid>
+
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                <u:TwoTonePathIcon
+                                    Grid.Column="0"
+                                    Width="16" Height="16"
+                                    VerticalAlignment="Top"
+                                    Data="{StaticResource SemiIconFilter}"
+                                    Foreground="{DynamicResource SemiGrey5}"
+                                    StrokeBrush="{DynamicResource SemiGrey5}" />
+                                <TextBlock Grid.Column="1" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念_功能2}}" TextWrapping="Wrap" />
+                            </Grid>
+
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                <u:TwoTonePathIcon
+                                    Grid.Column="0"
+                                    Width="16" Height="16"
+                                    VerticalAlignment="Top"
+                                    Data="{StaticResource SemiIconBox}"
+                                    Foreground="{DynamicResource SemiGrey5}"
+                                    StrokeBrush="{DynamicResource SemiGrey5}" />
+                                <TextBlock Grid.Column="1" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念_功能3}}" TextWrapping="Wrap" />
+                            </Grid>
+
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                <u:TwoTonePathIcon
+                                    Grid.Column="0"
+                                    Width="16" Height="16"
+                                    VerticalAlignment="Top"
+                                    Data="{StaticResource SemiIconDelete}"
+                                    Foreground="{DynamicResource SemiGrey5}"
+                                    StrokeBrush="{DynamicResource SemiGrey5}" />
+                                <TextBlock Grid.Column="1" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念_功能4}}" TextWrapping="Wrap" />
+                            </Grid>
+
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                <u:TwoTonePathIcon
+                                    Grid.Column="0"
+                                    Width="16" Height="16"
+                                    VerticalAlignment="Top"
+                                    Data="{StaticResource SemiIconSync}"
+                                    Foreground="{DynamicResource SemiGrey5}"
+                                    StrokeBrush="{DynamicResource SemiGrey5}" />
+                                <TextBlock Grid.Column="1" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_概念_功能5}}" TextWrapping="Wrap" />
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
                 </StackPanel>
             </Border>
 
-            <!-- 页入口卡片 -->
+            <!-- 页入口卡片（整张可点） -->
             <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_入口标题}}" />
 
             <ItemsControl ItemsSource="{Binding 页面卡片}">
@@ -96,12 +216,12 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="local:主页卡片">
-                        <Border
+                        <Button
+                            Classes="入口卡片"
                             Width="304"
                             Margin="0,0,10,10"
-                            Padding="12"
-                            Background="{DynamicResource SemiColorFill0}"
-                            CornerRadius="8">
+                            Command="{Binding $parent[UserControl].((local:主页视图模型)DataContext).打开Command}"
+                            CommandParameter="{Binding}">
                             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
                                 <u:TwoTonePathIcon
                                     Grid.Column="0"
@@ -118,14 +238,9 @@
                                         Opacity="0.7"
                                         Text="{Binding 说明^}"
                                         TextWrapping="Wrap" />
-                                    <Button
-                                        HorizontalAlignment="Left"
-                                        Command="{Binding $parent[UserControl].((local:主页视图模型)DataContext).打开Command}"
-                                        CommandParameter="{Binding}"
-                                        Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_打开页面}}" />
                                 </StackPanel>
                             </Grid>
-                        </Border>
+                        </Button>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>

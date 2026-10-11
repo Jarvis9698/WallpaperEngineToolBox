@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(146)
+                ["工具箱"] = () => new Dictionary<string, string>(152)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -53,12 +53,18 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:排序_更新时间升序"] = "时间 ↑",
                     ["工具箱:排序_更新时间降序"] = "时间 ↓",
                     ["工具箱:主页_概念标题"] = "功能概念图",
-                    ["工具箱:主页_概念来源"] = "三个壁纸仓库（各自一个管理页）",
-                    ["工具箱:主页_概念流向"] = "解包 · 同步 · 回滚",
-                    ["工具箱:主页_概念解包"] = "解包目录（scene 产物，一个管理页）",
-                    ["工具箱:主页_概念差异"] = "差异变更（比对 + 同步 / 回滚）",
+                    ["工具箱:主页_概念目录标题"] = "壁纸放在哪（四个目录）",
+                    ["工具箱:主页_概念功能标题"] = "这个工具能做什么",
+                    ["工具箱:主页_概念_订阅角色"] = "来源 · Steam 工坊下载的壁纸",
+                    ["工具箱:主页_概念_官方角色"] = "来源 / 目标 · Wallpaper Engine 自带的备份目录",
+                    ["工具箱:主页_概念_本地角色"] = "目标 · 同步与回滚都写这里",
+                    ["工具箱:主页_概念_解包角色"] = "产物 · scene.pkg 解出来的素材",
+                    ["工具箱:主页_概念_功能1"] = "浏览与预览：四个仓库各有一页，缩略图墙 + 详情面板",
+                    ["工具箱:主页_概念_功能2"] = "分级筛选 · 七种排序 · 左键查看 / 右键勾选",
+                    ["工具箱:主页_概念_功能3"] = "解包：把 scene 壁纸的 .pkg 解成可用素材",
+                    ["工具箱:主页_概念_功能4"] = "清理与备份：删除进回收站，一键复制到官方备份",
+                    ["工具箱:主页_概念_功能5"] = "差异变更：比对「订阅 + 官方备份」与「本地备份」，批量同步或回滚",
                     ["工具箱:主页_入口标题"] = "页面入口",
-                    ["工具箱:主页_打开页面"] = "打开",
                     ["工具箱:主页_步骤标题"] = "使用步骤",
                     ["工具箱:主页_步骤内容"] = "① 在「设置」页配置四个目录；② 在「订阅 / 本地备份 / 官方备份」三个管理页浏览、筛选并勾选壁纸；③ 勾选后解包 / 删除 / 添加到官方备份；④ 在「差异变更」页比对并同步，在「解包壁纸管理」页查看解包产物。",
                     ["工具箱:主页_进度标题"] = "开发进度",
@@ -214,7 +220,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(146)
+                ["工具箱"] = () => new Dictionary<string, string>(152)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -232,12 +238,18 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:排序_更新时间升序"] = "Updated ↑",
                     ["工具箱:排序_更新时间降序"] = "Updated ↓",
                     ["工具箱:主页_概念标题"] = "How it fits together",
-                    ["工具箱:主页_概念来源"] = "Three wallpaper folders (one page each)",
-                    ["工具箱:主页_概念流向"] = "Unpack · Sync · Roll back",
-                    ["工具箱:主页_概念解包"] = "Unpack folder (scene output, one page)",
-                    ["工具箱:主页_概念差异"] = "Diff & changes (compare + sync / roll back)",
+                    ["工具箱:主页_概念目录标题"] = "Where wallpapers live (four folders)",
+                    ["工具箱:主页_概念功能标题"] = "What this tool does",
+                    ["工具箱:主页_概念_订阅角色"] = "Source · wallpapers downloaded from the Steam Workshop",
+                    ["工具箱:主页_概念_官方角色"] = "Source / target · the backup folder shipped with Wallpaper Engine",
+                    ["工具箱:主页_概念_本地角色"] = "Target · sync and roll back both write here",
+                    ["工具箱:主页_概念_解包角色"] = "Output · assets extracted from scene.pkg",
+                    ["工具箱:主页_概念_功能1"] = "Browse and preview: one page per folder, thumbnail wall plus a details panel",
+                    ["工具箱:主页_概念_功能2"] = "Age-rating filters, seven sort orders, left-click to view and right-click to check",
+                    ["工具箱:主页_概念_功能3"] = "Unpack: turn a scene wallpaper's .pkg into usable assets",
+                    ["工具箱:主页_概念_功能4"] = "Clean up and back up: delete to the Recycle Bin, copy to the official backup in one click",
+                    ["工具箱:主页_概念_功能5"] = "Diff and changes: compare subscribed + official backup against the local backup, then sync or roll back in bulk",
                     ["工具箱:主页_入口标题"] = "Pages",
-                    ["工具箱:主页_打开页面"] = "Open",
                     ["工具箱:主页_步骤标题"] = "Getting started",
                     ["工具箱:主页_步骤内容"] = "1. Configure the four folders on the Settings page; 2. Browse, filter and select wallpapers on the subscribed / local / official pages; 3. Unpack, delete or copy them to the official backup; 4. Compare and sync on the Diff page and review the unpacked output on the Unpacked page.",
                     ["工具箱:主页_进度标题"] = "Progress",
@@ -393,7 +405,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(146)
+                ["工具箱"] = () => new Dictionary<string, string>(152)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -411,12 +423,18 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:排序_更新时间升序"] = "更新日時 ↑",
                     ["工具箱:排序_更新时间降序"] = "更新日時 ↓",
                     ["工具箱:主页_概念标题"] = "機能の全体像",
-                    ["工具箱:主页_概念来源"] = "3 つの壁紙フォルダー（それぞれ専用ページ）",
-                    ["工具箱:主页_概念流向"] = "展開・同期・ロールバック",
-                    ["工具箱:主页_概念解包"] = "展開先フォルダー（scene の成果物、専用ページ）",
-                    ["工具箱:主页_概念差异"] = "差分と変更（比較・同期／ロールバック）",
+                    ["工具箱:主页_概念目录标题"] = "壁紙の置き場所（4 つのフォルダー）",
+                    ["工具箱:主页_概念功能标题"] = "このツールでできること",
+                    ["工具箱:主页_概念_订阅角色"] = "取得元・Steam ワークショップからダウンロードした壁紙",
+                    ["工具箱:主页_概念_官方角色"] = "取得元／出力先・Wallpaper Engine 付属のバックアップフォルダー",
+                    ["工具箱:主页_概念_本地角色"] = "出力先・同期とロールバックの書き込み先",
+                    ["工具箱:主页_概念_解包角色"] = "成果物・scene.pkg から展開した素材",
+                    ["工具箱:主页_概念_功能1"] = "閲覧とプレビュー：4 つのフォルダーそれぞれにページ、サムネイルウォールと詳細パネル",
+                    ["工具箱:主页_概念_功能2"] = "年齢区分の絞り込み・7 種類の並べ替え・左クリックで閲覧／右クリックで選択",
+                    ["工具箱:主页_概念_功能3"] = "展開：scene 壁紙の .pkg を使える素材に展開",
+                    ["工具箱:主页_概念_功能4"] = "整理とバックアップ：削除はごみ箱へ、公式バックアップへワンクリックでコピー",
+                    ["工具箱:主页_概念_功能5"] = "差分と変更：「購読＋公式バックアップ」と「ローカルバックアップ」を比較し、一括で同期またはロールバック",
                     ["工具箱:主页_入口标题"] = "ページ一覧",
-                    ["工具箱:主页_打开页面"] = "開く",
                     ["工具箱:主页_步骤标题"] = "使い方",
                     ["工具箱:主页_步骤内容"] = "① 「設定」で 4 つのフォルダーを設定。② 「購読／ローカル／公式」の各ページで閲覧・絞り込み・選択。③ 展開／削除／公式バックアップへコピー。④ 「差分と変更」で比較・同期し、「展開済み壁紙の管理」で成果物を確認します。",
                     ["工具箱:主页_进度标题"] = "開発状況",
