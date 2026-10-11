@@ -106,7 +106,7 @@
                 Padding="12,10"
                 Background="{DynamicResource SemiColorFill0}"
                 CornerRadius="8">
-                <StackPanel Orientation="Horizontal" Spacing="16">
+                <WrapPanel ItemSpacing="16" LineSpacing="6">
                     <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
                         <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_大众级}}" IsChecked="{Binding 含大众级}" />
                         <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_限制级}}" IsChecked="{Binding 含限制级}" />
@@ -124,7 +124,7 @@
                         Command="{Binding 撤销_异步Command}"
                         Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_撤销更改}}"
                         IsEnabled="{Binding 是否可操作}" />
-                </StackPanel>
+                </WrapPanel>
             </Border>
         </Grid>
 

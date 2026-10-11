@@ -34,7 +34,7 @@
                 Background="{DynamicResource SemiColorFill0}"
                 CornerRadius="8">
                 <StackPanel Spacing="8">
-                    <StackPanel Orientation="Horizontal" Spacing="16">
+                    <WrapPanel ItemSpacing="16" LineSpacing="6">
                         <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
                             <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_大众级}}" IsChecked="{Binding 含大众级}" />
                             <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_限制级}}" IsChecked="{Binding 含限制级}" />
@@ -53,7 +53,7 @@
 
                         <!-- 页面操作按钮（删除 / 解包 / 添加到官方备份…）由各管理页注入，落在同一条工具条里（照旧版） -->
                         <ContentPresenter Content="{Binding 底部操作, ElementName=墙}" VerticalAlignment="Center" />
-                    </StackPanel>
+                    </WrapPanel>
                 </StackPanel>
             </Border>
 
