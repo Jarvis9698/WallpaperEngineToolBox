@@ -1,0 +1,86 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱.界面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="480"
+    x:Class="_壁纸引擎工具箱.界面.差异栏"
+    x:DataType="local:差异栏视图模型"
+    x:CompileBindings="True"
+    >
+    <UserControl.Styles>
+        <!-- 列表行：紧凑一点，去掉 ListBoxItem 默认的多余内边距 -->
+        <Style Selector="ListBoxItem">
+            <Setter Property="Padding" Value="4,3" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border
+        Background="{DynamicResource SemiColorFill0}"
+        BorderBrush="{DynamicResource SemiColorBorder}"
+        BorderThickness="1"
+        CornerRadius="8"
+        ClipToBounds="True">
+        <Grid Margin="8,8,8,6" RowDefinitions="Auto,Auto,*" RowSpacing="6">
+            <TextBlock
+                FontWeight="SemiBold"
+                HorizontalAlignment="Center"
+                Text="{Binding 标题^}" />
+
+            <StackPanel
+                Grid.Row="1"
+                HorizontalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="8">
+                <Button Command="{Binding 全选Command}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_全选}}" />
+                <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 合计文本^}" />
+                <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 已选文本^}" />
+            </StackPanel>
+
+            <ListBox
+                Grid.Row="2"
+                ItemsSource="{Binding 条目集}"
+                SelectedItem="{Binding 当前选中, Mode=TwoWay}"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="local:差异栏条目">
+                        <Grid
+                            ColumnDefinitions="Auto,Auto,*"
+                            ColumnSpacing="8"
+                            AttachedToVisualTree="当行进入视口"
+                            DoubleTapped="当行双击">
+                            <CheckBox
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                IsChecked="{Binding 是否勾选, Mode=TwoWay}" />
+                            <Border
+                                Grid.Column="1"
+                                Width="44" Height="44"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource SemiColorFill1}"
+                                ClipToBounds="True"
+                                CornerRadius="4">
+                                <Image Source="{Binding 缩略图}" Stretch="UniformToFill" />
+                            </Border>
+                            <StackPanel
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                Spacing="1">
+                                <TextBlock Text="{Binding 名称}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock
+                                    FontSize="12"
+                                    Opacity="0.6"
+                                    Text="{Binding 标识}"
+                                    TextTrimming="CharacterEllipsis" />
+                                <TextBlock FontSize="12" Opacity="0.6" Text="{Binding 时间文本}" />
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+    </Border>
+</UserControl>

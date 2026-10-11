@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(133)
+                ["工具箱"] = () => new Dictionary<string, string>(138)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -83,9 +83,14 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:导航_差异变更"] = "差异变更",
                     ["工具箱:差异变更_标题"] = "差异变更",
                     ["工具箱:差异变更_说明"] = "比对 订阅 + 官方备份 与 本地备份 的差异，并批量同步或撤销更改（从旧版的本地备份子标签页独立出来）。",
-                    ["工具箱:差异变更_计划_1"] = "· 以壁纸标识为键的三源比对（含修改时间判断）",
-                    ["工具箱:差异变更_计划_2"] = "· 三栏列表：新增 / 变更 / 已删除（各栏全选 + 合计 · 已选）",
-                    ["工具箱:差异变更_计划_3"] = "· 同步到本地备份与撤销更改（操作前确认、操作后刷新）",
+                    ["工具箱:差异变更_列_新增"] = "新增",
+                    ["工具箱:差异变更_列_变更"] = "变更",
+                    ["工具箱:差异变更_列_已删除"] = "已删除",
+                    ["工具箱:差异变更_比对中"] = "正在比对三个仓库…",
+                    ["工具箱:差异变更_空栏"] = "没有",
+                    ["工具箱:差异变更_来源"] = "来源：{0}",
+                    ["工具箱:差异变更_最后更新"] = "最后更新：{0}",
+                    ["工具箱:差异变更_提示"] = "单击行选中查看详情，双击打开目录，勾选框勾选或取消。",
                     ["工具箱:导航_解包壁纸管理"] = "解包壁纸管理",
                     ["工具箱:解包壁纸管理_标题"] = "解包壁纸管理",
                     ["工具箱:解包壁纸管理_说明"] = "解包产物仓库的浏览与管理（解包动作在订阅 / 本地备份 / 官方备份三个管理页里）。",
@@ -201,7 +206,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(133)
+                ["工具箱"] = () => new Dictionary<string, string>(138)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -249,9 +254,14 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:导航_差异变更"] = "Diff & changes",
                     ["工具箱:差异变更_标题"] = "Diff & changes",
                     ["工具箱:差异变更_说明"] = "Compares subscribed + official backups against the local backup and syncs or rolls back in bulk (hoisted out of the old local-backup sub-tab).",
-                    ["工具箱:差异变更_计划_1"] = "· Three-source diff keyed by wallpaper id (with modified-time checks)",
-                    ["工具箱:差异变更_计划_2"] = "· Three columns: added / changed / removed, each with select-all and totals",
-                    ["工具箱:差异变更_计划_3"] = "· Sync to the local backup and roll back (confirm first, refresh after)",
+                    ["工具箱:差异变更_列_新增"] = "Added",
+                    ["工具箱:差异变更_列_变更"] = "Changed",
+                    ["工具箱:差异变更_列_已删除"] = "Removed",
+                    ["工具箱:差异变更_比对中"] = "Comparing the three folders…",
+                    ["工具箱:差异变更_空栏"] = "None",
+                    ["工具箱:差异变更_来源"] = "From: {0}",
+                    ["工具箱:差异变更_最后更新"] = "Last updated: {0}",
+                    ["工具箱:差异变更_提示"] = "Click a row to see details, double-click opens the folder, the checkbox checks or unchecks.",
                     ["工具箱:导航_解包壁纸管理"] = "Unpacked wallpapers",
                     ["工具箱:解包壁纸管理_标题"] = "Unpacked wallpapers",
                     ["工具箱:解包壁纸管理_说明"] = "Browsing and managing the unpacked output (unpacking itself happens on the subscribed / local / official pages).",
@@ -367,7 +377,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(133)
+                ["工具箱"] = () => new Dictionary<string, string>(138)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -415,9 +425,14 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:导航_差异变更"] = "差分と変更",
                     ["工具箱:差异变更_标题"] = "差分と変更",
                     ["工具箱:差异变更_说明"] = "購読＋公式バックアップとローカルバックアップを比較し、一括で同期またはロールバックします（旧版のサブタブから独立）。",
-                    ["工具箱:差异变更_计划_1"] = "· 壁紙 ID をキーにした 3 者比較（更新日時の判定つき）",
-                    ["工具箱:差异变更_计划_2"] = "· 3 列のリスト：追加／変更／削除（各列に全選択と合計）",
-                    ["工具箱:差异变更_计划_3"] = "· ローカルバックアップへの同期とロールバック（実行前に確認、実行後に更新）",
+                    ["工具箱:差异变更_列_新增"] = "追加",
+                    ["工具箱:差异变更_列_变更"] = "変更",
+                    ["工具箱:差异变更_列_已删除"] = "削除",
+                    ["工具箱:差异变更_比对中"] = "3 つのフォルダーを比較中…",
+                    ["工具箱:差异变更_空栏"] = "なし",
+                    ["工具箱:差异变更_来源"] = "取得元：{0}",
+                    ["工具箱:差异变更_最后更新"] = "更新日時：{0}",
+                    ["工具箱:差异变更_提示"] = "行をクリックで詳細表示、ダブルクリックでフォルダーを開く、チェックボックスで選択・解除。",
                     ["工具箱:导航_解包壁纸管理"] = "展開済み壁紙の管理",
                     ["工具箱:解包壁纸管理_标题"] = "展開済み壁紙の管理",
                     ["工具箱:解包壁纸管理_说明"] = "展開済みフォルダーの閲覧と管理（展開の実行は購読／ローカル／公式の各ページから行います）。",

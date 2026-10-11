@@ -112,7 +112,12 @@ public partial class 工具箱根视图 : UserControl
     /// </summary>
     private static void 通知生命周期(Control 页面视图, bool 显示)
     {
-        foreach (var 组件 in 页面视图.GetVisualDescendants().OfType<接口_页面生命周期>())
+        List<接口_页面生命周期> 组件集 = 页面视图.GetVisualDescendants().OfType<接口_页面生命周期>().ToList();
+
+        if (页面视图 is 接口_页面生命周期 页面自身)
+            组件集.Insert(0, 页面自身);
+
+        foreach (var 组件 in 组件集)
         {
             if (显示)
                 _ = 组件.当页面显示_异步();

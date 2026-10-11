@@ -1,45 +1,126 @@
-<UserControl
+﻿<UserControl
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:local="clr-namespace:_壁纸引擎工具箱.界面"
     xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
-    mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="600"
+    xmlns:u="https://irihi.tech/ursa"
+    mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="560"
     x:Class="_壁纸引擎工具箱.界面.差异变更视图"
     x:DataType="local:差异变更视图模型"
     x:CompileBindings="True"
     >
-    <Grid Margin="10,0,0,0" RowDefinitions="Auto,Auto" RowSpacing="16">
-        <StackPanel Grid.Row="0" Spacing="8">
-            <TextBlock FontSize="20" FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异变更_标题}}" />
-            <TextBlock TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异变更_说明}}" />
-        </StackPanel>
+    <Panel>
+        <Grid Margin="10,0,0,0" RowDefinitions="Auto,*,Auto" RowSpacing="8">
+            <StackPanel Grid.Row="0" Spacing="4">
+                <TextBlock
+                    FontSize="20"
+                    FontWeight="SemiBold"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异变更_标题}}" />
+                <TextBlock
+                    Opacity="0.75"
+                    TextWrapping="Wrap"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异变更_说明}}" />
+            </StackPanel>
 
-        <StackPanel Grid.Row="1" Spacing="12">
+            <Grid Grid.Row="1" ColumnDefinitions="*,204" ColumnSpacing="10">
+                <!-- 三栏：新增 / 变更 / 已删除（每栏各自的标题、全选、合计 · 已选） -->
+                <Grid Grid.Column="0" ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    <local:差异栏 DataContext="{Binding 新增栏}" />
+                    <local:差异栏 Grid.Column="1" DataContext="{Binding 变更栏}" />
+                    <local:差异栏 Grid.Column="2" DataContext="{Binding 已删除栏}" />
+                </Grid>
+
+                <!-- 信息列：详情（占满剩余空间）+ 提示（贴底） -->
+                <Grid Grid.Column="1" RowDefinitions="*,Auto" RowSpacing="10">
+                    <Border
+                        Grid.Row="0"
+                        Padding="12"
+                        Background="{DynamicResource SemiColorFill0}"
+                        BorderBrush="{DynamicResource SemiColorBorder}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <StackPanel HorizontalAlignment="Center" Spacing="10">
+                            <TextBlock
+                                FontWeight="SemiBold"
+                                HorizontalAlignment="Center"
+                                Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_详情_标题}}" />
+
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Opacity="0.75"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap"
+                                Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_详情_未选择}}"
+                                IsVisible="{Binding !若已选详情}" />
+
+                            <StackPanel Spacing="8" IsVisible="{Binding 若已选详情}">
+                                <Border
+                                    Width="180" Height="180"
+                                    HorizontalAlignment="Center"
+                                    Background="{DynamicResource SemiColorFill1}"
+                                    ClipToBounds="True"
+                                    CornerRadius="6">
+                                    <Image Source="{Binding 详情缩略图}" Stretch="UniformToFill" />
+                                </Border>
+                                <TextBlock
+                                    FontWeight="SemiBold"
+                                    HorizontalAlignment="Center"
+                                    Text="{Binding 详情条目.名称}"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情大小文本}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情分级文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情类型文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情来源文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情时间文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border
+                        Grid.Row="1"
+                        Padding="12,10"
+                        Background="{DynamicResource SemiColorFill0}"
+                        CornerRadius="8">
+                        <StackPanel HorizontalAlignment="Center" Spacing="6">
+                            <TextBlock
+                                FontWeight="SemiBold"
+                                HorizontalAlignment="Center"
+                                Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_提示_标题}}" />
+                            <TextBlock
+                                FontSize="12"
+                                Opacity="0.6"
+                                Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异变更_提示}}"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- 底部工具条：分级三开关 + 重新读取（同步 / 撤销在 4-3 / 4-4 接） -->
             <Border
+                Grid.Row="2"
+                Padding="12,10"
                 Background="{DynamicResource SemiColorFill0}"
-                CornerRadius="8"
-                Padding="16">
-                <StackPanel Spacing="8">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <PathIcon
-                            Width="16" Height="16"
-                            VerticalAlignment="Center"
-                            Data="{DynamicResource SemiIconInfoCircle}"
-                            Foreground="{DynamicResource SemiColorPrimary}" />
-                        <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.页面_建设中标题}}" />
+                CornerRadius="8">
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                        <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_大众级}}" IsChecked="{Binding 含大众级}" />
+                        <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_限制级}}" IsChecked="{Binding 含限制级}" />
+                        <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_成人级}}" IsChecked="{Binding 含成人级}" />
                     </StackPanel>
-                    <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.页面_建设中说明}}" />
+                    <Button
+                        Command="{Binding 重新读取_异步Command}"
+                        Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_重新读取}}"
+                        IsEnabled="{Binding !若比对中}" />
                 </StackPanel>
             </Border>
+        </Grid>
 
-            <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.页面_计划标题}}" />
-            <StackPanel Spacing="6">
-                <TextBlock TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异变更_计划_1}}" />
-                <TextBlock TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异变更_计划_2}}" />
-                <TextBlock TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异变更_计划_3}}" />
-            </StackPanel>
-        </StackPanel>
-    </Grid>
+        <!-- 遮罩式比对：宿主只覆盖本页内容（导航栏在外，仍可切页） -->
+        <u:OverlayDialogHost HostId="差异变更内容层级" />
+    </Panel>
 </UserControl>
