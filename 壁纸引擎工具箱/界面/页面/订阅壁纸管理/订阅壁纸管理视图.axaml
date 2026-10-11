@@ -10,7 +10,7 @@
     x:DataType="local:订阅壁纸管理视图模型"
     x:CompileBindings="True"
     >
-    <Grid Margin="10,0,0,0" RowDefinitions="Auto,Auto,*" RowSpacing="8">
+    <Grid Margin="10,0,0,0" RowDefinitions="Auto,*" RowSpacing="8">
         <StackPanel Grid.Row="0" Spacing="4">
             <TextBlock
                 FontSize="20"
@@ -22,26 +22,31 @@
                 Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.订阅壁纸管理_说明}}" />
         </StackPanel>
 
-        <!-- 操作按钮：删除（3-3）/ 添加到官方备份（3-4）已接线；解包待 3-5 -->
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
-                <Button
-                    Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_解包}}"
-                    IsEnabled="False" />
-                <Button
-                    Command="{Binding 删除已选_异步Command}"
-                    Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_删除}}"
-                    IsEnabled="{Binding 壁纸墙.若有勾选}" />
-                <Button
-                    Command="{Binding 添加到官方备份_异步Command}"
-                    Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_添加到官方备份}}"
-                    IsEnabled="{Binding 壁纸墙.若有勾选}" />
-            <TextBlock
-                VerticalAlignment="Center"
-                FontSize="12"
-                Opacity="0.6"
-                Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.管理页_操作待接入}}" />
-        </StackPanel>
-
-        <local:壁纸墙 Grid.Row="2" DataContext="{Binding 壁纸墙}" />
+        <!-- 操作按钮注入壁纸墙的底部工具条（照旧版：筛选 / 排序 / 操作同一条）；删除（3-3）与添加到官方备份（3-4）已接线，解包待 3-5 -->
+        <local:壁纸墙 Grid.Row="1" DataContext="{Binding 壁纸墙}">
+            <local:壁纸墙.底部操作>
+                <StackPanel
+                    DataContext="{Binding $parent[local:订阅壁纸管理视图].((local:订阅壁纸管理视图模型)DataContext)}"
+                    Orientation="Horizontal"
+                    Spacing="8">
+                    <Button
+                        Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_解包}}"
+                        IsEnabled="False" />
+                    <Button
+                        Command="{Binding 删除已选_异步Command}"
+                        Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_删除}}"
+                        IsEnabled="{Binding 壁纸墙.若有勾选}" />
+                    <Button
+                        Command="{Binding 添加到官方备份_异步Command}"
+                        Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_添加到官方备份}}"
+                        IsEnabled="{Binding 壁纸墙.若有勾选}" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="12"
+                        Opacity="0.6"
+                        Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.管理页_操作待接入}}" />
+                </StackPanel>
+            </local:壁纸墙.底部操作>
+        </local:壁纸墙>
     </Grid>
 </UserControl>

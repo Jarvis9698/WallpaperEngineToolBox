@@ -29,7 +29,18 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
         InitializeComponent();
     }
 
+    /// <summary>底部工具条上的《页面操作》插槽：各管理页把「删除 / 解包 / 添加到官方备份…」按钮注入这里（照旧版同一条工具条）</summary>
+    public static readonly StyledProperty<object?> 底部操作Property =
+        AvaloniaProperty.Register<壁纸墙, object?>(nameof(底部操作));
+
     private 壁纸墙视图模型? 模型 => DataContext as 壁纸墙视图模型;
+
+    /// <summary>底部工具条的操作按钮内容（由管理页注入；内容自己的 DataContext 由页面指定）</summary>
+    public object? 底部操作
+    {
+        get => GetValue(底部操作Property);
+        set => SetValue(底部操作Property, value);
+    }
 
     /// <summary>卡片格宽（与 XAML 里的 ItemWidth 保持一致）</summary>
     private const double 卡片宽 = 122;

@@ -10,6 +10,7 @@
     xmlns:u="https://irihi.tech/ursa"
     mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="560"
     x:Class="_壁纸引擎工具箱.界面.壁纸墙"
+    x:Name="墙"
     x:DataType="local:壁纸墙视图模型"
     x:CompileBindings="True"
     >
@@ -24,11 +25,11 @@
     <Panel>
         <!-- 右侧详情面板：宽度按预览图定（180 + 左右内边距 12×2），内容整体居中 -->
         <Grid ColumnDefinitions="*,204" ColumnSpacing="10">
-        <Grid Grid.Column="0" RowDefinitions="Auto,*" RowSpacing="10">
+        <Grid Grid.Column="0" RowDefinitions="*,Auto" RowSpacing="10">
 
-            <!-- 工具条：分级三开关 / 排序 / 全选 / 重新读取 + 进度与计数 -->
+            <!-- 底部工具条（照旧版：筛选 / 排序 / 操作同一条）：分级三开关 / 排序 / 全选 / 重新读取 + 页面注入的操作按钮 -->
             <Border
-                Grid.Row="0"
+                Grid.Row="1"
                 Padding="12,10"
                 Background="{DynamicResource SemiColorFill0}"
                 CornerRadius="8">
@@ -49,24 +50,16 @@
                         </StackPanel>
                         <Button Command="{Binding 全选Command}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_全选}}" />
                         <Button Command="{Binding 重新读取_异步Command}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_重新读取}}" />
-                    </StackPanel>
 
-                    <StackPanel Orientation="Horizontal" Spacing="16">
-                        <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 合计文本^}" />
-                        <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 已选文本^}" />
+                        <!-- 页面操作按钮（删除 / 解包 / 添加到官方备份…）由各管理页注入，落在同一条工具条里（照旧版） -->
+                        <ContentPresenter Content="{Binding 底部操作, ElementName=墙}" VerticalAlignment="Center" />
                     </StackPanel>
-
-                    <TextBlock
-                        FontSize="12"
-                        Opacity="0.6"
-                        TextWrapping="Wrap"
-                        Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_提示}}" />
                 </StackPanel>
             </Border>
 
             <!-- 卡片墙（虚拟化换行网格）/ 空态 -->
             <Border
-                Grid.Row="1"
+                Grid.Row="0"
                 Background="{DynamicResource SemiColorFill0}"
                 BorderBrush="{DynamicResource SemiColorBorder}"
                 BorderThickness="1"
@@ -143,9 +136,10 @@
             </Border>
         </Grid>
 
-        <!-- 详情面板 -->
+        <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*" RowSpacing="10">
+        <!-- 详情面板（旧版叫"壁纸信息"） -->
         <Border
-            Grid.Column="1"
+            Grid.Row="0"
             Padding="12"
             Background="{DynamicResource SemiColorFill0}"
             BorderBrush="{DynamicResource SemiColorBorder}"
@@ -189,6 +183,25 @@
                 </StackPanel>
             </StackPanel>
         </Border>
+
+        <!-- 合计 / 已选 + 操作提示（照旧版放壁纸信息下面） -->
+        <Border
+            Grid.Row="1"
+            Padding="12,10"
+            Background="{DynamicResource SemiColorFill0}"
+            CornerRadius="8">
+            <StackPanel HorizontalAlignment="Center" Spacing="6">
+                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 合计文本^}" TextAlignment="Center" />
+                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 已选文本^}" TextAlignment="Center" />
+                <TextBlock
+                    FontSize="12"
+                    Opacity="0.6"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_提示}}"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+        </Grid>
         </Grid>
 
         <!-- 遮罩式加载：宿主只覆盖本组件（= 页面内容），导航栏在外不受影响 -->
