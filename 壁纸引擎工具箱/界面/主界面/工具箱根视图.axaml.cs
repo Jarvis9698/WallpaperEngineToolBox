@@ -10,6 +10,7 @@ using _壁纸引擎工具箱.数据结构;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using _壁纸引擎工具箱.核心.界面;

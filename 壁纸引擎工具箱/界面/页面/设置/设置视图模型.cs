@@ -54,27 +54,27 @@ internal sealed partial class 设置视图模型 : ObservableObject
 
     #region 客户端设置
 
-    /// <summary>语言选项（显示语言自名，不随当前语言翻译）</summary>
-    public IReadOnlyList<设置选项<枚举_语言>> 语言选项 { get; } =
+    /// <summary>语言选项（显示语言自名，不随当前语言翻译 → 用《可选项.固定项》）</summary>
+    public IReadOnlyList<可选项<枚举_语言>> 语言选项 { get; } =
     [
-        new(本地化管理器.可观察文本(() => 语言显示名.获取(枚举_语言.中文)), 枚举_语言.中文),
-        new(本地化管理器.可观察文本(() => 语言显示名.获取(枚举_语言.英文)), 枚举_语言.英文),
-        new(本地化管理器.可观察文本(() => 语言显示名.获取(枚举_语言.日文)), 枚举_语言.日文),
+        可选项<枚举_语言>.固定项(语言显示名.获取(枚举_语言.中文), 枚举_语言.中文),
+        可选项<枚举_语言>.固定项(语言显示名.获取(枚举_语言.英文), 枚举_语言.英文),
+        可选项<枚举_语言>.固定项(语言显示名.获取(枚举_语言.日文), 枚举_语言.日文),
     ];
 
-    /// <summary>界面语言（切换即保存，由本地设置管理器落盘）</summary>
-    public 设置选项<枚举_语言> 选中语言
+    /// <summary>界面语言（切换即保存，由本地设置管理器落盘）；暴露的是**值**，控件按值匹配选项</summary>
+    public 枚举_语言 选中语言
     {
-        get => 语言选项.First(选项 => 选项.值 == 本地化管理器.当前语言);
+        get => 本地化管理器.当前语言;
         set
         {
-            if (value is not null && value.值 != 本地化管理器.当前语言)
-                本地化管理器.切换语言(value.值);
+            if (value != 本地化管理器.当前语言)
+                本地化管理器.切换语言(value);
         }
     }
 
     /// <summary>主题选项（null = 跟随系统）</summary>
-    public IReadOnlyList<设置选项<bool?>> 主题选项 { get; } =
+    public IReadOnlyList<可选项<bool?>> 主题选项 { get; } =
     [
         new(本地化键_框架.跟随系统, null),
         new(本地化键_框架.浅色模式, true),
@@ -82,18 +82,18 @@ internal sealed partial class 设置视图模型 : ObservableObject
     ];
 
     /// <summary>界面主题（切换即保存，由本地设置管理器落盘）</summary>
-    public 设置选项<bool?> 选中主题
+    public bool? 选中主题
     {
-        get => 主题选项.First(选项 => 选项.值 == 主题管理器.当前主题状态);
+        get => 主题管理器.当前主题状态;
         set
         {
-            if (value is not null && value.值 != 主题管理器.当前主题状态)
-                主题管理器.切换主题(value.值);
+            if (value != 主题管理器.当前主题状态)
+                主题管理器.切换主题(value);
         }
     }
 
     /// <summary>关窗行为选项</summary>
-    public IReadOnlyList<设置选项<枚举_关窗行为>> 关窗行为选项 { get; } =
+    public IReadOnlyList<可选项<枚举_关窗行为>> 关窗行为选项 { get; } =
     [
         new(本地化键_框架.每次询问, 枚举_关窗行为.每次询问),
         new(本地化键_框架.直接关闭, 枚举_关窗行为.直接关闭),
@@ -101,18 +101,18 @@ internal sealed partial class 设置视图模型 : ObservableObject
     ];
 
     /// <summary>关闭主窗口时的行为（改动即落盘）</summary>
-    public 设置选项<枚举_关窗行为> 选中关窗行为
+    public 枚举_关窗行为 选中关窗行为
     {
-        get => 关窗行为选项.First(选项 => 选项.值 == 当前设置.关窗行为);
+        get => 当前设置.关窗行为;
         set
         {
-            if (value is not null && value.值 != 当前设置.关窗行为)
-                本地设置管理器.设置关窗行为(value.值);
+            if (value != 当前设置.关窗行为)
+                本地设置管理器.设置关窗行为(value);
         }
     }
 
     /// <summary>加载线程数选项（自动 = 0，取 min(4, CPU 核数)；其余 1~16）</summary>
-    public IReadOnlyList<设置选项<int>> 加载线程数选项 { get; } =
+    public IReadOnlyList<可选项<int>> 加载线程数选项 { get; } =
     [
         new(本地化管理器.可观察文本(本地化键_工具箱.设置_线程数_自动), 0),
         new(本地化管理器.可观察文本(() => "1"), 1),
@@ -122,16 +122,16 @@ internal sealed partial class 设置视图模型 : ObservableObject
         new(本地化管理器.可观察文本(() => "16"), 16),
     ];
 
-    /// <summary>加载线程数（改动即保存；设置文件里是别的值时显示"自动"，不强行改文件）</summary>
-    public 设置选项<int> 选中加载线程数
+    /// <summary>加载线程数（改动即保存；设置文件里是表里没有的值时控件会显示为空选中）</summary>
+    public int 选中加载线程数
     {
-        get => 加载线程数选项.FirstOrDefault(选项 => 选项.值 == 当前设置.加载线程数) ?? 加载线程数选项[0];
+        get => 当前设置.加载线程数;
         set
         {
-            if (value is null || value.值 == 当前设置.加载线程数)
+            if (value == 当前设置.加载线程数)
                 return;
 
-            当前设置.加载线程数 = value.值;
+            当前设置.加载线程数 = value;
             OnPropertyChanged(nameof(选中加载线程数));
             _ = 保存_异步();
         }
