@@ -14,9 +14,10 @@
     x:CompileBindings="True"
     >
     <UserControl.Styles>
-        <!-- 悬停反馈：卡片底色叠一层白色 10%，只做指针反馈、不表达状态（2026-10-10 定稿「A+D」的 D 部分） -->
-        <Style Selector="扩展|图文按钮:pointerover">
-            <Setter Property="Background" Value="#1AFFFFFF" />
+        <!-- 卡片选中：《图文按钮》的选中颜色置空（控件默认用主色 12% 底，偏蓝），改由《:checked》伪类画中性灰底。
+             底色用 Semi 的语义色《Text3》（明色主题≈深灰、暗色主题≈浅灰，换主题自动跟着变），不写死色号 -->
+        <Style Selector="扩展|图文按钮:checked">
+            <Setter Property="Background" Value="{DynamicResource SemiColorText3}" />
         </Style>
     </UserControl.Styles>
 
@@ -96,8 +97,8 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="local:壁纸墙条目">
                                     <Grid Margin="3" AttachedToVisualTree="当卡片进入视口" DetachedFromVisualTree="当卡片离开视口">
-                                        <!-- 用框架《图文按钮》的选择模式：勾选＝主色半透明底 + 右下角勾选角标（仅背景、无描边）；文本超宽由它自己省略号
-                                             当前查看（详情面板对应的那张）卡片不上色；悬停＝白色 10% 底（2026-10-10 定稿「A+D」） -->
+                                        <!-- 用框架《图文按钮》的选择模式：勾选＝本组件的《:checked》样式画中性灰底（随主题）+ 右下角勾选角标；文本超宽由它自己省略号
+                                             当前查看（详情面板对应的那张）卡片不上色；悬停＝框架默认的《填充 1》（随主题）（2026-10-10 定稿「A+D」） -->
                                         <扩展:图文按钮
                                             图片="{Binding 缩略图}"
                                             动图="{Binding 卡片动图源}"
@@ -108,6 +109,7 @@
                                             图片高度="106"
                                             启用选择="True"
                                             是否选中="{Binding 框架是否选中, Mode=TwoWay}"
+                                            选中颜色="{x:Null}"
                                             选中效果="仅背景"
                                             VerticalAlignment="Top"
                                             ToolTip.Tip="{Binding 名称}"
