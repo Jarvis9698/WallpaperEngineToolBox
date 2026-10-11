@@ -65,6 +65,9 @@ public sealed class 壁纸加载器
     /// <summary>数据版本号：每次灌入完成 +1（视图侧据此判断"要不要重建列表"，避免页面来回切换时重复重建）</summary>
     public int 数据版本 { get; private set; }
 
+    /// <summary>最近一次加载失败的原因（成功 / 进行中时为空；界面把它显示在空态里，用户不用翻日志就知道为什么）</summary>
+    public string 最近失败原因 { get; private set; } = "";
+
     /// <summary>
     /// 设置目录：目录变化会取消当前加载、清空数据并回到"未加载"
     /// </summary>
@@ -247,6 +250,7 @@ public sealed class 壁纸加载器
                 await 回填_异步(本次代次, 最终列表, 跳过数);
 
                 if (若仍是本次(本次代次))
+                    最近失败原因 = "";
                     日志.记录($"仓库<{仓库}>加载完成：{最终列表.Count} 条，跳过 {跳过数} 条，并行度 {并行度}，耗时 {计时.ElapsedMilliseconds} ms");
             }
         }
@@ -258,6 +262,10 @@ public sealed class 壁纸加载器
         catch (Exception 异常)
         {
             日志.报错($"仓库<{仓库}>加载失败。异常信息如下:\n{异常}");
+
+            string 原因 = 异常.Message.Trim();
+            最近失败原因 = 原因.Length > 200 ? 原因[..200] + "…" : 原因;
+
             置状态(枚举_加载状态.失败, 限定代次: 本次代次);
         }
     }

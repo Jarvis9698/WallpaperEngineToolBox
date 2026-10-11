@@ -233,6 +233,8 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 壁纸墙_加载中 = "工具箱:壁纸墙_加载中";
         /// <summary>「工具箱:壁纸墙_加载失败」= 读取失败，请查看日志。</summary>
         public const string 壁纸墙_加载失败 = "工具箱:壁纸墙_加载失败";
+        /// <summary>「工具箱:壁纸墙_加载失败_带原因」= 读取失败：{0}（详见日志）</summary>
+        public const string 壁纸墙_加载失败_带原因 = "工具箱:壁纸墙_加载失败_带原因";
         /// <summary>「工具箱:壁纸墙_未配置」= 还没有配置这个目录。</summary>
         public const string 壁纸墙_未配置 = "工具箱:壁纸墙_未配置";
         /// <summary>「工具箱:壁纸墙_空目录」= 这个目录里还没有壁纸。</summary>
@@ -289,7 +291,7 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 壁纸墙_加载弹窗内容 = "工具箱:壁纸墙_加载弹窗内容";
         /// <summary>「工具箱:操作_进度内容」= 正在处理 {0} / {1}…</summary>
         public const string 操作_进度内容 = "工具箱:操作_进度内容";
-        /// <summary>「工具箱:操作_完成内容」= 成功 {0} 个，失败 {1} 个</summary>
+        /// <summary>「工具箱:操作_完成内容」= 成功 {0} 个，失败 {1} 个（明细见日志）</summary>
         public const string 操作_完成内容 = "工具箱:操作_完成内容";
         /// <summary>「工具箱:操作_取消内容」= 已取消：完成 {0} / 共 {1}</summary>
         public const string 操作_取消内容 = "工具箱:操作_取消内容";

@@ -541,7 +541,13 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     private string 取空态文本()
     {
         if (_加载器.状态 == 枚举_加载状态.失败)
-            return 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_加载失败);
+        {
+            string 原因 = _加载器.最近失败原因;
+
+            return string.IsNullOrWhiteSpace(原因)
+                ? 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_加载失败)
+                : 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_加载失败_带原因, 原因);
+        }
 
         return 目录可用()
             ? 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_空目录)
