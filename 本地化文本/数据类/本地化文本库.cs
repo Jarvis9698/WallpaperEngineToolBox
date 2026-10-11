@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(149)
+                ["工具箱"] = () => new Dictionary<string, string>(150)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -96,6 +96,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:差异变更_来源"] = "来源：{0}",
                     ["工具箱:差异变更_最后更新"] = "最后更新：{0}",
                     ["工具箱:差异变更_提示"] = "单击行选中查看详情，双击打开目录，勾选框勾选或取消。",
+                    ["工具箱:差异变更_目录未就绪"] = "差异变更需要先把这三个目录配好：{0}。",
                     ["工具箱:导航_解包壁纸管理"] = "解包壁纸管理",
                     ["工具箱:解包壁纸管理_标题"] = "解包壁纸管理",
                     ["工具箱:解包壁纸管理_说明"] = "解包产物仓库的浏览与管理（解包动作在订阅 / 本地备份 / 官方备份三个管理页里）。",
@@ -217,7 +218,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(149)
+                ["工具箱"] = () => new Dictionary<string, string>(150)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -278,6 +279,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:差异变更_来源"] = "From: {0}",
                     ["工具箱:差异变更_最后更新"] = "Last updated: {0}",
                     ["工具箱:差异变更_提示"] = "Click a row to see details, double-click opens the folder, the checkbox checks or unchecks.",
+                    ["工具箱:差异变更_目录未就绪"] = "Diff & changes needs these three folders configured first: {0}.",
                     ["工具箱:导航_解包壁纸管理"] = "Unpacked wallpapers",
                     ["工具箱:解包壁纸管理_标题"] = "Unpacked wallpapers",
                     ["工具箱:解包壁纸管理_说明"] = "Browsing and managing the unpacked output (unpacking itself happens on the subscribed / local / official pages).",
@@ -399,7 +401,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(149)
+                ["工具箱"] = () => new Dictionary<string, string>(150)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -460,6 +462,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:差异变更_来源"] = "取得元：{0}",
                     ["工具箱:差异变更_最后更新"] = "更新日時：{0}",
                     ["工具箱:差异变更_提示"] = "行をクリックで詳細表示、ダブルクリックでフォルダーを開く、チェックボックスで選択・解除。",
+                    ["工具箱:差异变更_目录未就绪"] = "差分と変更には次の 3 つのフォルダーを先に設定する必要があります：{0}。",
                     ["工具箱:导航_解包壁纸管理"] = "展開済み壁紙の管理",
                     ["工具箱:解包壁纸管理_标题"] = "展開済み壁紙の管理",
                     ["工具箱:解包壁纸管理_说明"] = "展開済みフォルダーの閲覧と管理（展開の実行は購読／ローカル／公式の各ページから行います）。",

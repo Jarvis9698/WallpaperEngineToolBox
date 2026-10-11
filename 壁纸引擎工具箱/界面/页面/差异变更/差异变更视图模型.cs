@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Media.Imaging;
@@ -11,6 +12,7 @@ using _壁纸引擎工具箱.本地化文本;
 using _壁纸引擎工具箱.核心;
 using _壁纸引擎工具箱.核心.本地化系统;
 using _壁纸引擎工具箱.核心.界面;
+using _壁纸引擎工具箱.核心.本地设置系统;
 using _壁纸引擎工具箱.数据结构;
 using _壁纸引擎工具箱.扩展.界面;
 
@@ -33,6 +35,7 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
     private const int 详情目标宽 = 180;
 
     private readonly 进度条对话框模型 _比对框 = new(宿主: 遮罩宿主);
+    private readonly 可观察文本 _未就绪文本;
     private readonly 可观察文本 _详情来源文本;
     private readonly 可观察文本 _详情时间文本;
     private readonly 可观察文本 _详情分级文本;
@@ -56,6 +59,8 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
         _详情类型文本 = new 可观察文本(() => 详情条目 is null
             ? ""
             : 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_详情_类型, 详情条目.差异.壁纸.类型));
+
+        _未就绪文本 = new 可观察文本(取未就绪文本);
 
         新增栏.PropertyChanged += 当栏变化;
         变更栏.PropertyChanged += 当栏变化;
@@ -116,8 +121,21 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
     /// <summary>三栏已勾选总数</summary>
     public int 已选总数 => 新增栏.已选标识.Count + 变更栏.已选标识.Count + 已删除栏.已选标识.Count;
 
-    /// <summary>同步 / 撤销按钮是否可用（三栏里任意一项被勾选就可用）</summary>
-    public bool 是否可操作 => 已选总数 > 0;
+    /// <summary>
+    /// 目录就绪：订阅 / 官方备份 / 本地备份 **三个目录都配好且存在**
+    /// <para>差异变更是三源比对（订阅 + 官方备份 对 本地备份），少任何一个都没有可比性 —— 整页锁住不给用，见《功能/流程锁定》</para>
+    /// </summary>
+    [ObservableProperty]
+    private bool _若目录就绪;
+
+    /// <summary>未就绪提示文本（列出缺哪几个目录，随语言刷新）</summary>
+    public IObservable<string?> 未就绪文本 => _未就绪文本;
+
+    /// <summary>本页的表格与工具条能不能动（目录就绪且没在比对）</summary>
+    public bool 若可调整 => 若目录就绪 && !若比对中;
+
+    /// <summary>同步 / 撤销按钮是否可用（目录就绪、没在比对，且三栏里任意一项被勾选）</summary>
+    public bool 是否可操作 => 若可调整 && 已选总数 > 0;
 
     /// <summary>是否正在比对（工具栏按钮用）</summary>
     [ObservableProperty]
@@ -129,6 +147,14 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
         _本页取消?.Cancel();
         _本页取消?.Dispose();
         _本页取消 = new CancellationTokenSource();
+
+        刷新目录就绪();
+
+        if (!若目录就绪)
+        {
+            清空三栏();      // 三个目录没配全：没有可比的数据，三栏留空并给提示
+            return;
+        }
 
         if (壁纸变更管理器.实例.上次比对时间 == DateTime.MinValue)
             await 比对_异步();
@@ -154,6 +180,9 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
     [RelayCommand]
     private async Task 同步_异步()
     {
+        if (!若可调整)
+            return;
+
         IReadOnlyList<壁纸差异项> 目标 = 取已勾选();
         if (目标.Count == 0)
             return;
@@ -170,6 +199,9 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
     [RelayCommand]
     private async Task 撤销_异步()
     {
+        if (!若可调整)
+            return;
+
         IReadOnlyList<壁纸差异项> 目标 = 取已勾选();
         if (目标.Count == 0)
             return;
@@ -193,11 +225,29 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
     private void 当勾选变化()
     {
         OnPropertyChanged(nameof(已选总数));
+        刷新可用性();
+    }
+
+    /// <summary>目录就绪 / 比对中 / 勾选数变化 → 刷新按钮可用性</summary>
+    private void 刷新可用性()
+    {
+        OnPropertyChanged(nameof(若可调整));
         OnPropertyChanged(nameof(是否可操作));
     }
 
     private async Task 比对_异步()
     {
+        刷新目录就绪();
+
+        if (!若目录就绪)
+        {
+            清空三栏();
+            窗口通知.警告_高亮(
+                本地化管理器.获取本地化文本(本地化键_工具箱.差异变更_标题),
+                取未就绪文本());
+            return;
+        }
+
         若比对中 = true;
         开启比对框();
 
@@ -224,6 +274,60 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
         刷新三栏();
     }
 
+    /// <summary>三栏清空（目录没配全时用：不留旧数据，免得看着像能用）</summary>
+    private void 清空三栏()
+    {
+        IReadOnlyList<壁纸差异项> 空 = Array.Empty<壁纸差异项>();
+
+        新增栏.重建(空, 含大众级, 含限制级, 含成人级);
+        变更栏.重建(空, 含大众级, 含限制级, 含成人级);
+        已删除栏.重建(空, 含大众级, 含限制级, 含成人级);
+        详情条目 = null;
+    }
+
+    /// <summary>刷新「三个目录配全了没有」与未就绪提示</summary>
+    private void 刷新目录就绪()
+    {
+        若目录就绪 = 缺目录列表().Count == 0;
+        _未就绪文本.刷新();
+    }
+
+    /// <summary>还缺哪些目录（三个都得配好；顺序：订阅、官方备份、本地备份）</summary>
+    private static List<string> 缺目录列表()
+    {
+        本地设置 设置 = 本地设置管理器.当前本地设置;
+        List<string> 缺 = new();
+
+        if (!目录就绪(设置.订阅壁纸目录))
+            缺.Add(仓库名(枚举_壁纸仓库.订阅));
+
+        if (!目录就绪(设置.官方备份目录))
+            缺.Add(仓库名(枚举_壁纸仓库.官方备份));
+
+        if (!目录就绪(设置.本地备份目录))
+            缺.Add(仓库名(枚举_壁纸仓库.本地备份));
+
+        return 缺;
+    }
+
+    private static string 仓库名(枚举_壁纸仓库 仓库) => 本地化管理器.获取本地化文本(壁纸仓库常量.转换为词条键(仓库));
+
+    /// <summary>路径非空且目录真的在</summary>
+    private static bool 目录就绪(string 路径) => !string.IsNullOrWhiteSpace(路径) && Directory.Exists(路径);
+
+    private string 取未就绪文本()
+    {
+        List<string> 缺 = 缺目录列表();
+
+        return 缺.Count == 0
+            ? string.Empty
+            : 本地化管理器.获取本地化文本(本地化键_工具箱.差异变更_目录未就绪, string.Join("、", 缺));
+    }
+
+    /// <summary>空态里的「去设置」入口（请求外壳切到设置页）</summary>
+    [RelayCommand]
+    private static void 去设置() => 界面导航.请求打开设置();
+
     /// <summary>按当前分级开关重建三栏（勾选按标识保留）</summary>
     private void 刷新三栏()
     {
@@ -231,6 +335,10 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
         变更栏.重建(壁纸变更管理器.实例.变更, 含大众级, 含限制级, 含成人级);
         已删除栏.重建(壁纸变更管理器.实例.已删除, 含大众级, 含限制级, 含成人级);
     }
+
+    partial void On若目录就绪Changed(bool value) => 刷新可用性();
+
+    partial void On若比对中Changed(bool value) => 刷新可用性();
 
     partial void On含大众级Changed(bool value) => 刷新三栏();
 

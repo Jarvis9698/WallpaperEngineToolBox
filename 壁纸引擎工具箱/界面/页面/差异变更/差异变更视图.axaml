@@ -22,11 +22,33 @@
                     Opacity="0.75"
                     TextWrapping="Wrap"
                     Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异变更_说明}}" />
+
+                <!-- 三个目录没配全：整页锁住（工具条与三栏都不给动），这里说清缺哪几个 -->
+                <Border
+                    x:Name="未就绪提示"
+                    Margin="0,4,0,0"
+                    Padding="12,8"
+                    Background="{DynamicResource SemiColorFill0}"
+                    BorderBrush="{DynamicResource SemiColorWarning}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    IsVisible="{Binding !若目录就绪}">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Foreground="{DynamicResource SemiColorWarning}"
+                            Text="{Binding 未就绪文本^}"
+                            TextWrapping="Wrap" />
+                        <Button
+                            Command="{Binding 去设置Command}"
+                            Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_去设置}}" />
+                    </StackPanel>
+                </Border>
             </StackPanel>
 
             <Grid Grid.Row="1" ColumnDefinitions="*,204" ColumnSpacing="10">
                 <!-- 三栏：新增 / 变更 / 已删除（每栏各自的标题、全选、合计 · 已选） -->
-                <Grid Grid.Column="0" ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <Grid x:Name="三栏区" Grid.Column="0" ColumnDefinitions="*,*,*" ColumnSpacing="10" IsEnabled="{Binding 若可调整}">
                     <local:差异栏 DataContext="{Binding 新增栏}" />
                     <local:差异栏 Grid.Column="1" DataContext="{Binding 变更栏}" />
                     <local:差异栏 Grid.Column="2" DataContext="{Binding 已删除栏}" />
@@ -100,10 +122,13 @@
                 </Grid>
             </Grid>
 
-            <!-- 底部工具条：分级三开关 + 重新读取（同步 / 撤销在 4-3 / 4-4 接） -->
+            <!-- 底部工具条：分级三开关 + 重新读取 + 同步 / 撤销
+                 整条锁不锁看《若可调整》= 三目录就绪（缺目录没数据可比）且没在比对 -->
             <Border
+                x:Name="工具条"
                 Grid.Row="2"
                 Padding="12,10"
+                IsEnabled="{Binding 若可调整}"
                 Background="{DynamicResource SemiColorFill0}"
                 CornerRadius="8">
                 <WrapPanel ItemSpacing="16" LineSpacing="6">
@@ -114,8 +139,7 @@
                     </StackPanel>
                     <Button
                         Command="{Binding 重新读取_异步Command}"
-                        Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_重新读取}}"
-                        IsEnabled="{Binding !若比对中}" />
+                        Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_重新读取}}" />
                     <Button
                         Command="{Binding 同步_异步Command}"
                         Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_同步}}"

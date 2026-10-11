@@ -161,8 +161,19 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     [ObservableProperty]
     private bool _若空态需去设置;
 
+    /// <summary>目录就绪：路径非空且目录存在（「有没有活可干」的前提）</summary>
+    [ObservableProperty]
+    private bool _若目录就绪;
+
     /// <summary>是否已选中某个壁纸（详情面板切换用）</summary>
     public bool 若已选详情 => 当前详情条目 is not null;
+
+    /// <summary>
+    /// 本页的配置能不能动：**目录就绪且没在读取**
+    /// <para>工具条整条（分级三开关 / 排序 / 全选 / 重新读取 / 页面注入的操作按钮）都看它：
+    /// ① 目录没配 = 没有数据可加载，读也白读；② 读取中 = 不许改路径与筛选条件（要改等读完）——见《功能/流程锁定》</para>
+    /// </summary>
+    public bool 若可操作 => 若目录就绪 && !若加载中;
 
     /// <summary>已勾选数量</summary>
     public int 已选数 => 条目集.Count(条目 => 条目.是否勾选);
@@ -528,12 +539,12 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
 
     private void 刷新状态()
     {
-        bool 若目录可用 = 目录可用();
+        若目录就绪 = 目录可用();
 
         若加载中 = _加载器.状态 == 枚举_加载状态.加载中;
         若显示墙 = 条目集.Count > 0;
         若显示空态 = !若加载中 && 条目集.Count == 0;
-        若空态需去设置 = 若显示空态 && !若目录可用 && _加载器.状态 != 枚举_加载状态.加载中;
+        若空态需去设置 = 若显示空态 && !若目录就绪 && _加载器.状态 != 枚举_加载状态.加载中;
 
         _空态文本.刷新();
         _合计文本.刷新();
@@ -560,6 +571,10 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
             ? 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_空目录)
             : 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_未配置);
     }
+
+    partial void On若目录就绪Changed(bool value) => OnPropertyChanged(nameof(若可操作));
+
+    partial void On若加载中Changed(bool value) => OnPropertyChanged(nameof(若可操作));
 
     partial void On含大众级Changed(bool value) => 重建条目();
 

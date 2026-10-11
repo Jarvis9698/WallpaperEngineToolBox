@@ -127,6 +127,8 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 差异变更_最后更新 = "工具箱:差异变更_最后更新";
         /// <summary>「工具箱:差异变更_提示」= 单击行选中查看详情，双击打开目录，勾选框勾选或取消。</summary>
         public const string 差异变更_提示 = "工具箱:差异变更_提示";
+        /// <summary>「工具箱:差异变更_目录未就绪」= 差异变更需要先把这三个目录配好：{0}。</summary>
+        public const string 差异变更_目录未就绪 = "工具箱:差异变更_目录未就绪";
         /// <summary>「工具箱:导航_解包壁纸管理」= 解包壁纸管理</summary>
         public const string 导航_解包壁纸管理 = "工具箱:导航_解包壁纸管理";
         /// <summary>「工具箱:解包壁纸管理_标题」= 解包壁纸管理</summary>

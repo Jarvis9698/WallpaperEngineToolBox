@@ -27,10 +27,13 @@
         <Grid ColumnDefinitions="*,204" ColumnSpacing="10">
         <Grid Grid.Column="0" RowDefinitions="*,Auto" RowSpacing="10">
 
-            <!-- 底部工具条（照旧版：筛选 / 排序 / 操作同一条）：分级三开关 / 排序 / 全选 / 重新读取 + 页面注入的操作按钮 -->
+            <!-- 底部工具条（照旧版：筛选 / 排序 / 操作同一条）：分级三开关 / 排序 / 全选 / 重新读取 + 页面注入的操作按钮
+                 整条锁不锁看《若可操作》= 目录就绪（没配目录就没数据可读）且没在读取（读的时候不许改条件） -->
             <Border
+                x:Name="工具条"
                 Grid.Row="1"
                 Padding="12,10"
+                IsEnabled="{Binding 若可操作}"
                 Background="{DynamicResource SemiColorFill0}"
                 CornerRadius="8">
                 <StackPanel Spacing="8">
