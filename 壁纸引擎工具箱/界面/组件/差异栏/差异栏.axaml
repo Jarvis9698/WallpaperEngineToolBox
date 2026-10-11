@@ -15,6 +15,15 @@
         <Style Selector="ListBoxItem">
             <Setter Property="Padding" Value="4,3" />
             <Setter Property="MinHeight" Value="0" />
+            <Setter Property="CornerRadius" Value="6" />
+        </Style>
+
+        <!-- 行被点开（= 当前详情）时的底色：与仓库页卡片「被勾选」的底色统一（中性灰 SemiColorText3，随主题） -->
+        <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SemiColorText3}" />
+        </Style>
+        <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SemiColorText3}" />
         </Style>
     </UserControl.Styles>
 
@@ -51,18 +60,24 @@
                             ColumnDefinitions="Auto,Auto,*"
                             ColumnSpacing="8"
                             AttachedToVisualTree="当行进入视口"
+                            DetachedFromVisualTree="当行离开视口"
                             DoubleTapped="当行双击">
+                            <!-- 勾选框只作展示：勾选只走右键（与仓库页卡片一致），左键留给「点开看详情 / 双击打开目录」，
+                                 免得点一下就被勾上、双击时误触 -->
                             <CheckBox
                                 Grid.Column="0"
                                 VerticalAlignment="Center"
-                                IsChecked="{Binding 是否勾选, Mode=TwoWay}" />
+                                IsChecked="{Binding 是否勾选, Mode=TwoWay}"
+                                IsHitTestVisible="False"
+                                Focusable="False"
+                                IsTabStop="False" />
                             <Border
                                 Grid.Column="1"
                                 Width="44" Height="44"
                                 VerticalAlignment="Center"
                                 Background="{DynamicResource SemiColorFill1}"
                                 ClipToBounds="True"
-                                CornerRadius="4">
+                                CornerRadius="6">
                                 <Image Source="{Binding 缩略图}" Stretch="UniformToFill" />
                             </Border>
                             <StackPanel

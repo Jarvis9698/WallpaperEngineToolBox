@@ -60,7 +60,7 @@
 工具箱:差异变更_空栏,没有,None,なし,
 工具箱:差异变更_来源,来源：{0},From: {0},取得元：{0},
 工具箱:差异变更_最后更新,最后更新：{0},Last updated: {0},更新日時：{0},
-工具箱:差异变更_提示,单击行选中查看详情，双击打开目录，勾选框勾选或取消。,"Click a row to see details, double-click opens the folder, the checkbox checks or unchecks.",行をクリックで詳細表示、ダブルクリックでフォルダーを開く、チェックボックスで選択・解除。,
+工具箱:差异变更_提示,左键单击选中查看详情，双击打开目录，右键勾选或取消（与壁纸页一致）。,"Left-click to see details, double-click opens the folder, right-click checks or unchecks.",左クリックで詳細表示、ダブルクリックでフォルダーを開く、右クリックで選択・解除。,
 工具箱:差异变更_目录未就绪,差异变更需要先把这三个目录配好：{0}。,"Diff & changes needs these three folders configured first: {0}.",差分と変更には次の 3 つのフォルダーを先に設定する必要があります：{0}。,
 工具箱:导航_解包壁纸管理,解包壁纸管理,Unpacked wallpapers,展開済み壁紙の管理,
 工具箱:解包壁纸管理_标题,解包壁纸管理,Unpacked wallpapers,展開済み壁紙の管理,
