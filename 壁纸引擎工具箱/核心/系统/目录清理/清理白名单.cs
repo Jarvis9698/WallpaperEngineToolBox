@@ -57,13 +57,34 @@ public static class 清理白名单
     /// </summary>
     public static async Task 剔除失效_异步()
     {
-        int 剔除数 = 本地设置管理器.当前本地设置.清理白名单.RemoveAll(项 =>
-        {
-            string 目录 = 壁纸管理器.实例.取加载器(项.仓库).目录;
+        var 白名单 = 本地设置管理器.当前本地设置.清理白名单;
 
-            return string.IsNullOrWhiteSpace(目录)
-                || !System.IO.Directory.Exists(System.IO.Path.Combine(目录, 项.目录名));
-        });
+        if (白名单.Count == 0)
+            return;
+
+        // 逐条查目录是否存在 = 文件系统调用：这种「按条数循环的 IO」一律放后台线程
+        // （界面线程只做界面的事，否则慢盘 / 大列表会把界面拖住；见 memory/FACT.md）
+        System.Collections.Generic.HashSet<string> 失效集合 = await Task.Run(
+            () =>
+            {
+                System.Collections.Generic.HashSet<string> 集合 = new(StringComparer.Ordinal);
+
+                foreach (清理白名单项 项 in 白名单)
+                {
+                    string 目录 = 壁纸管理器.实例.取加载器(项.仓库).目录;
+
+                    if (string.IsNullOrWhiteSpace(目录)
+                        || !System.IO.Directory.Exists(System.IO.Path.Combine(目录, 项.目录名)))
+                        集合.Add(取键(项.仓库, 项.目录名));
+                }
+
+                return 集合;
+            });
+
+        if (失效集合.Count == 0)
+            return;
+
+        int 剔除数 = 白名单.RemoveAll(项 => 失效集合.Contains(取键(项.仓库, 项.目录名)));
 
         if (剔除数 == 0)
             return;
@@ -71,6 +92,11 @@ public static class 清理白名单
         await 保存_异步();
         日志.记录($"目录清理：白名单里剔除了 {剔除数} 个已不存在的目录。");
     }
+
+    /// <summary>白名单项的键（仓库 + 目录名）：判断在后台线程做、删除在界面线程做，用字符串键对上号</summary>
+    /// <param name="仓库">所在仓库</param>
+    /// <param name="目录名">目录名</param>
+    private static string 取键(枚举_壁纸仓库 仓库, string 目录名) => $"{仓库}|{目录名}";
 
     private static async Task 保存_异步()
     {

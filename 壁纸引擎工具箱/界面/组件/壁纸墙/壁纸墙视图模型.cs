@@ -87,8 +87,13 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     /// </summary>
     public string 遮罩宿主 { get; }
 
-    /// <summary>卡片集（内容 = 过滤 + 排序后的视图结果）</summary>
-    public ObservableCollection<壁纸墙条目> 条目集 { get; } = new();
+    /// <summary>
+    /// 卡片集（内容 = 过滤 + 排序后的视图结果）
+    /// <para>**整体替换**：重建时赋一个新集合，而不是逐条 Add —— 几百张卡片逐条加会在界面线程上刷几百次集合通知
+    /// （实测订阅仓库 398 张时一次重建最大停顿 125ms），一次替换只让面板做一次 Reset（2026-10-12 巡检）</para>
+    /// </summary>
+    [ObservableProperty]
+    private ObservableCollection<壁纸墙条目> _条目集 = new();
 
     /// <summary>排序选项（框架《可选项》，标题随语言刷新）</summary>
     public IReadOnlyList<可选项<枚举_排序类型>> 排序选项 { get; } = 枚举选项.构建<枚举_排序类型>(排序常量.转换为词条键);
@@ -215,7 +220,7 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
                 else
                     await _加载器.加载_异步(_本页取消.Token);
 
-                重建条目();                        // 列表重建（几百张卡片）也算加载的一部分：遮罩等它建完再收
+                await 重建条目_异步();             // 列表重建（几百张卡片）也算加载的一部分：遮罩等它建完再收
             }
             finally
             {
@@ -224,7 +229,7 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         }
         else
         {
-            重建条目();
+            await 重建条目_异步();
         }
 
         _ = 预热首屏_异步(_本页取消.Token);
@@ -254,7 +259,7 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         {
             await 界面绘制.等一帧_异步();     // 等遮罩真正画到屏幕上（见《核心/工具/界面绘制》）
             await _加载器.重新加载_异步(令牌);
-            重建条目();
+            await 重建条目_异步();
         }
         finally
         {
@@ -485,12 +490,15 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     private string _上次条件 = "";
     private int _上次数据版本 = -1;
 
+    /// <summary>重建代次：连着来两次重建时（后台建行还没回来又来新请求）只认最后一次的结果</summary>
+    private int _重建代次;
+
     /// <summary>
     /// 按当前开关与排序重建卡片集（勾选与范围锚点清空；详情尽可能保留）
     /// <para>条件与数据版本都没变时直接返回：切页回来不该重建卡片（重建会让虚拟化网格把所有卡片重新物化，
     /// 挂着调试器时能卡好几秒），勾选与详情也就能跨页面保留</para>
     /// </summary>
-    private void 重建条目()
+    private async Task 重建条目_异步()
     {
         string 条件 = $"{含大众级}|{含限制级}|{含成人级}|{选中排序}";
 
@@ -504,8 +512,25 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         _上次条件 = 条件;
         _上次数据版本 = _加载器.数据版本;
 
+        int 本次代次 = ++_重建代次;
         IReadOnlyList<壁纸> 视图 = _加载器.取视图(new 壁纸取用条件(含大众级, 含限制级, 含成人级, 选中排序));
         string 详情标识 = 当前详情条目?.数据.标识 ?? "";
+
+        // 行对象（几百个 + 各自的文本格式化）放后台线程建：界面线程只做一次「整体换集合」
+        List<壁纸墙条目> 新集 = await Task.Run(
+            () =>
+            {
+                List<壁纸墙条目> 列表 = new(视图.Count);
+                int 下标 = 0;
+
+                foreach (壁纸 数据 in 视图)
+                    列表.Add(new 壁纸墙条目(数据, 下标++));
+
+                return 列表;
+            });
+
+        if (本次代次 != _重建代次)
+            return;      // 期间又要求重建：这次结果作废（等最后一次落地）
 
         if (当前详情条目 is not null)
             当前详情条目.是否选中 = false;
@@ -513,20 +538,21 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         当前详情条目 = null;
         详情缩略图 = null;
         详情动图源 = null;
-        条目集.Clear();
 
-        int 下标 = 0;
-        foreach (壁纸 数据 in 视图)
+        ObservableCollection<壁纸墙条目> 集合 = new(新集);
+        条目集 = 集合;
+
+        if (详情标识.Length > 0)
         {
-            壁纸墙条目 条目 = new(数据, 下标++);
-
-            if (详情标识.Length > 0 && 数据.标识 == 详情标识)
+            foreach (壁纸墙条目 条目 in 集合)
             {
+                if (条目.数据.标识 != 详情标识)
+                    continue;
+
                 条目.是否选中 = true;
                 当前详情条目 = 条目;
+                break;
             }
-
-            条目集.Add(条目);
         }
 
         _上次勾选下标 = -1;
@@ -584,11 +610,11 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
 
     partial void On若加载中Changed(bool value) => OnPropertyChanged(nameof(若可操作));
 
-    partial void On含大众级Changed(bool value) => 重建条目();
+    partial void On含大众级Changed(bool value) => _ = 重建条目_异步();
 
-    partial void On含限制级Changed(bool value) => 重建条目();
+    partial void On含限制级Changed(bool value) => _ = 重建条目_异步();
 
-    partial void On含成人级Changed(bool value) => 重建条目();
+    partial void On含成人级Changed(bool value) => _ = 重建条目_异步();
 
     /// <summary>
     /// 排序变化：按大小排序时先等目录大小补算完（没算完就排会把一堆 0 当成大小，顺序是错的）
@@ -602,7 +628,7 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
             return;
         }
 
-        重建条目();
+        _ = 重建条目_异步();
     }
 
     private static bool 若需先补算(枚举_排序类型 排序类型)
@@ -635,7 +661,7 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
             关闭加载框();
         }
 
-        重建条目();
+        await 重建条目_异步();
     }
 
     partial void On详情动图源Changed(IGifSource? value) => OnPropertyChanged(nameof(若详情有动图));
@@ -652,7 +678,7 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         if (变化仓库 != 仓库)
             return;
 
-        切回界面线程(重建条目);
+        切回界面线程(() => _ = 重建条目_异步());
     }
 
     /// <summary>补算好一个壁纸的目录大小 → 若正是详情面板上的那张，把「统计中…」换成真实大小</summary>
@@ -675,7 +701,7 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         切回界面线程(() =>
         {
             if (若需先补算(选中排序) && _加载器.若统计完成)
-                重建条目();
+                _ = 重建条目_异步();
         });
     }
 
@@ -700,7 +726,7 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         切回界面线程(() =>
         {
             if (状态 == 枚举_加载状态.已加载)
-                重建条目();
+                _ = 重建条目_异步();
             else
                 刷新状态();
         });

@@ -31,7 +31,11 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
     {
         InitializeComponent();
         同步遮罩宿主();
-        DataContextChanged += (_, _) => 同步遮罩宿主();
+        DataContextChanged += (_, _) =>
+        {
+            同步遮罩宿主();
+            重订阅模型();
+        };
 
         _列数去抖 = new System.Threading.Timer(_ =>
         {
@@ -160,6 +164,36 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
     {
         if (取网格() is { } 网格)
             网格.CacheLength = 默认缓存长度;
+    }
+
+    /// <summary>已订阅的视图模型（换页 / 重建时重新订阅）</summary>
+    private 壁纸墙视图模型? _已订阅模型;
+
+    /// <summary>把《条目集》整体换掉的那一刻订阅上：重建卡片集是一次 Reset，物化全部重建 —— 先把缓存压到 0 少物化半屏（同列数变化那一套）</summary>
+    private void 重订阅模型()
+    {
+        if (_已订阅模型 is not null)
+        {
+            _已订阅模型.PropertyChanged -= 当模型属性变化;
+            _已订阅模型 = null;
+        }
+
+        _已订阅模型 = DataContext as 壁纸墙视图模型;
+
+        if (_已订阅模型 is not null)
+            _已订阅模型.PropertyChanged += 当模型属性变化;
+    }
+
+    private void 当模型属性变化(object? 发送者, System.ComponentModel.PropertyChangedEventArgs 参数)
+    {
+        if (参数.PropertyName != nameof(壁纸墙视图模型.条目集))
+            return;
+
+        // 布局还没跑（当回合只发通知）：这里压缓存赶得上，少物化视口外那半屏卡片
+        if (取网格() is { } 网格)
+            网格.CacheLength = 0;
+
+        恢复缓存计时器.Change(恢复缓存毫秒, Timeout.Infinite);
     }
 
     /// <summary>取网格（卡片墙的 Ursa 虚拟化网格）</summary>

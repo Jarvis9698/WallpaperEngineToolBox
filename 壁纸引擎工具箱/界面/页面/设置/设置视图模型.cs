@@ -240,8 +240,10 @@ internal sealed partial class 设置视图模型 : ObservableObject
         OnPropertyChanged(nameof(若官方备份锁定));
         OnPropertyChanged(nameof(若解包锁定));
         OnPropertyChanged(nameof(若订阅壁纸可改));
+        OnPropertyChanged(nameof(若订阅可识别));
         OnPropertyChanged(nameof(若本地备份可改));
         OnPropertyChanged(nameof(若官方备份可改));
+        OnPropertyChanged(nameof(若官方备份可识别));
         OnPropertyChanged(nameof(若解包可改));
     }
 
@@ -249,9 +251,9 @@ internal sealed partial class 设置视图模型 : ObservableObject
     /// 自动识别创意工坊目录（订阅壁纸，Wallpaper Engine 的 myprojects），并写入设置
     /// </summary>
     [RelayCommand]
-    private void 自动识别创意工坊目录()
+    private async Task 自动识别创意工坊目录_异步()
     {
-        识别并写入目录(
+        await 识别并写入目录_异步(
             枚举_壁纸仓库.订阅,
             壁纸引擎定位.定位订阅壁纸目录,
             目录 => 订阅壁纸目录 = 目录,
@@ -263,9 +265,9 @@ internal sealed partial class 设置视图模型 : ObservableObject
     /// 自动识别官方备份目录（安装目录 + projects\backup），并写入设置
     /// </summary>
     [RelayCommand]
-    private void 自动识别官方备份目录()
+    private async Task 自动识别官方备份目录_异步()
     {
-        识别并写入目录(
+        await 识别并写入目录_异步(
             枚举_壁纸仓库.官方备份,
             定位并创建官方备份目录,
             目录 => 官方备份目录 = 目录,
@@ -275,13 +277,15 @@ internal sealed partial class 设置视图模型 : ObservableObject
 
     /// <summary>
     /// 识别目录并写入设置：成功弹提示；识别不到 / 读取出错时弹对应通知
+    /// <para>**定位放后台线程**：定位链要读注册表、枚举进程、读 Steam 库清单（都是文件系统 / 系统调用），
+    /// 属于「花时间的活」——放界面线程上跑，越是慢设备越像卡死（见 memory/FACT.md 的「界面线程只做界面的事」）</para>
     /// </summary>
     /// <param name="仓库">要识别的仓库（被锁住时直接拒绝）</param>
     /// <param name="定位">定位委托（取不到返回 null）</param>
     /// <param name="应用">写入设置（走统一写入链路，即改即存）</param>
     /// <param name="成功标题键">成功通知的标题词条键</param>
     /// <param name="失败内容键">失败通知的内容词条键</param>
-    private void 识别并写入目录(枚举_壁纸仓库 仓库, Func<string?> 定位, Action<string> 应用, string 成功标题键, string 失败内容键)
+    private async Task 识别并写入目录_异步(枚举_壁纸仓库 仓库, Func<string?> 定位, Action<string> 应用, string 成功标题键, string 失败内容键)
     {
         string 标题 = 本地化管理器.获取本地化文本(本地化键_工具箱.设置_识别失败标题);
 
@@ -291,25 +295,52 @@ internal sealed partial class 设置视图模型 : ObservableObject
             return;
         }
 
+        if (若识别中)
+            return;      // 防连点：识别期间按钮已经置灰，这里再兜一道
+
+        若识别中 = true;
+
         try
         {
-            if (定位() is not string 目录)
+            string? 目录 = await Task.Run(定位);
+
+            if (目录 is not string 命中)
             {
                 窗口通知.警告_高亮(标题, 本地化管理器.获取本地化文本(失败内容键));
                 return;
             }
 
-            应用(目录);
+            应用(命中);
 
             窗口通知.成功_高亮(
                 本地化管理器.获取本地化文本(成功标题键),
-                本地化管理器.获取本地化文本(本地化键_工具箱.设置_识别成功内容, 目录));
+                本地化管理器.获取本地化文本(本地化键_工具箱.设置_识别成功内容, 命中));
         }
         catch (Exception 异常)
         {
             日志.报错($"自动识别目录失败（{成功标题键}）: {异常}");
             窗口通知.报错_高亮(标题, 本地化管理器.获取本地化文本(本地化键_工具箱.设置_识别失败_异常));
         }
+        finally
+        {
+            若识别中 = false;
+        }
+    }
+
+    /// <summary>是否正在自动识别（识别期间两个「自动识别」按钮置灰）</summary>
+    [ObservableProperty]
+    private bool _若识别中;
+
+    /// <summary>订阅壁纸的「自动识别」可用（未锁定且没在识别）</summary>
+    public bool 若订阅可识别 => 若订阅壁纸可改 && !若识别中;
+
+    /// <summary>官方备份的「自动识别」可用（未锁定且没在识别）</summary>
+    public bool 若官方备份可识别 => 若官方备份可改 && !若识别中;
+
+    partial void On若识别中Changed(bool value)
+    {
+        OnPropertyChanged(nameof(若订阅可识别));
+        OnPropertyChanged(nameof(若官方备份可识别));
     }
 
     /// <summary>

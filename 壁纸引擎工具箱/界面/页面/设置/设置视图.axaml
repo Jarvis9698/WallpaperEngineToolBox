@@ -157,8 +157,8 @@
                                 </u:PathPicker>
                                 <Button
                                     Grid.Column="1"
-                                    IsEnabled="{Binding 若订阅壁纸可改}"
-                                    Command="{Binding 自动识别创意工坊目录Command}"
+                                    IsEnabled="{Binding 若订阅可识别}"
+                                    Command="{Binding 自动识别创意工坊目录_异步Command}"
                                     Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_自动识别}}" />
                             </Grid>
                             <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding 若订阅壁纸锁定}">
@@ -204,8 +204,8 @@
                                 </u:PathPicker>
                                 <Button
                                     Grid.Column="1"
-                                    IsEnabled="{Binding 若官方备份可改}"
-                                    Command="{Binding 自动识别官方备份目录Command}"
+                                    IsEnabled="{Binding 若官方备份可识别}"
+                                    Command="{Binding 自动识别官方备份目录_异步Command}"
                                     Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_自动识别}}" />
                             </Grid>
                             <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding 若官方备份锁定}">
