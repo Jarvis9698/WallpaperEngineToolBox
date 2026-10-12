@@ -244,15 +244,24 @@ public sealed class 壁纸加载器
             using (仓库路径锁.锁定(仓库))
             {
                 // ① 枚举：哪些子目录算壁纸（规矩交给《仓库规则》，加载流程不写 if(仓库==解包)）
-                List<string> 壁纸目录集 = new();
+                //    跑在后台线程：目录枚举 + 每个子目录一次存在性检查是几百次文件系统调用，
+                //    放在调用方（界面线程）上跑会正好堵住「遮罩刚开、还没画出来」的那一帧（2026-10-12 用户反馈重新读取卡在进度条之前）
+                List<string> 壁纸目录集 = await Task.Run(
+                    () =>
+                    {
+                        List<string> 命中 = new();
 
-                foreach (string 子目录 in Directory.EnumerateDirectories(当前目录))
-                {
-                    令牌.ThrowIfCancellationRequested();
+                        foreach (string 子目录 in Directory.EnumerateDirectories(当前目录))
+                        {
+                            令牌.ThrowIfCancellationRequested();
 
-                    if (_规则.若是壁纸目录(子目录))
-                        壁纸目录集.Add(子目录);
-                }
+                            if (_规则.若是壁纸目录(子目录))
+                                命中.Add(子目录);
+                        }
+
+                        return 命中;
+                    },
+                    令牌);
 
                 int 总数 = 壁纸目录集.Count;
                 报告进度(0, 总数);

@@ -267,7 +267,11 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
 
         try
         {
+            await 界面绘制.等一帧_异步();     // 先把比对遮罩画出来，再开始比对（见《核心/工具/界面绘制》）
+
             await 壁纸变更管理器.实例.比对_异步(_本页取消?.Token ?? default);
+
+            刷新三栏();                        // 重建三栏（每栏几百行）也算比对的一部分：遮罩等它建完再收
         }
         catch (OperationCanceledException)
         {
@@ -284,8 +288,6 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
             关闭比对框();
             若比对中 = false;
         }
-
-        刷新三栏();
     }
 
     /// <summary>三栏清空（目录没配全时用：不留旧数据，免得看着像能用）</summary>

@@ -276,12 +276,16 @@ internal sealed partial class 目录清理视图模型 : ObservableObject, 接�
 
         try
         {
+            await 界面绘制.等一帧_异步();     // 先把扫描遮罩画出来，再开始扫（见《核心/工具/界面绘制》）
+
             await 清理白名单.剔除失效_异步();
 
             _上次结果 = await 无用目录扫描.扫描_异步(
                 四仓库,
                 进度 => 更新扫描进度(进度.已完成, 进度.总数),
                 _本页取消?.Token ?? default);
+
+            应用筛选();                        // 建三列的列表也算扫描的一部分：遮罩等它建完再收
         }
         catch (OperationCanceledException)
         {
@@ -298,8 +302,6 @@ internal sealed partial class 目录清理视图模型 : ObservableObject, 接�
             关闭扫描框();
             若扫描中 = false;
         }
-
-        应用筛选();
     }
 
     /// <summary>按当前筛选把候选分到三列（白名单项默认不显示）</summary>
