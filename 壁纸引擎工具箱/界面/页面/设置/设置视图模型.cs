@@ -135,6 +135,23 @@ internal sealed partial class 设置视图模型 : ObservableObject
         }
     }
 
+    /// <summary>壁纸墙卡片是否播动图（改动即保存；只影响卡片墙，壁纸信息里的动图照常播）</summary>
+    public bool 若壁纸墙播放动图
+    {
+        get => 当前设置.壁纸墙播放动图;
+        set
+        {
+            if (value == 当前设置.壁纸墙播放动图)
+                return;
+
+            当前设置.壁纸墙播放动图 = value;
+            OnPropertyChanged(nameof(若壁纸墙播放动图));
+
+            壁纸墙动图.通知变化();       // 各处墙立刻调整（关 = 摘掉已挂的动图源）
+            _ = 保存_异步();
+        }
+    }
+
     private void 当语言更新时(枚举_语言 语言)
     {
         OnPropertyChanged(nameof(选中语言));

@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(210)
+                ["工具箱"] = () => new Dictionary<string, string>(213)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -178,6 +178,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_语言说明"] = "界面语言；切换后立即生效并保存。",
                     ["工具箱:设置_线程数"] = "加载线程数",
                     ["工具箱:设置_线程数说明"] = "壁纸加载时的并行线程数上限；磁盘是共享资源，调大不一定更快。",
+                    ["工具箱:设置_壁纸墙动图"] = "壁纸墙动图",
+                    ["工具箱:设置_壁纸墙动图_开"] = "卡片播放动图",
+                    ["工具箱:设置_壁纸墙动图_说明"] = "关掉后卡片只显示静态预览帧（省内存 / 省 CPU）；右侧壁纸信息里的动图照常播放。",
                     ["工具箱:设置_线程数_自动"] = "自动",
                     ["工具箱:设置_主题"] = "主题",
                     ["工具箱:设置_主题说明"] = "跟随系统，或固定为浅色 / 深色；切换即保存。",
@@ -278,7 +281,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(210)
+                ["工具箱"] = () => new Dictionary<string, string>(213)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -421,6 +424,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_语言说明"] = "UI language, applied and saved right away.",
                     ["工具箱:设置_线程数"] = "Loading threads",
                     ["工具箱:设置_线程数说明"] = "Upper limit of parallel threads while loading wallpapers; the disk is shared, so more threads is not always faster.",
+                    ["工具箱:设置_壁纸墙动图"] = "Wallpaper wall animation",
+                    ["工具箱:设置_壁纸墙动图_开"] = "Play GIF previews on cards",
+                    ["工具箱:设置_壁纸墙动图_说明"] = "Turn it off to show a static preview frame on cards (saves memory and CPU); the animation in the wallpaper info panel on the right keeps playing.",
                     ["工具箱:设置_线程数_自动"] = "Auto",
                     ["工具箱:设置_主题"] = "Theme",
                     ["工具箱:设置_主题说明"] = "Follow the system, or force light / dark; changes are saved immediately.",
@@ -521,7 +527,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(210)
+                ["工具箱"] = () => new Dictionary<string, string>(213)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -664,6 +670,9 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_语言说明"] = "表示言語。切り替えると即時反映され保存されます。",
                     ["工具箱:设置_线程数"] = "読み込みスレッド数",
                     ["工具箱:设置_线程数说明"] = "壁紙読み込み時の並列スレッド数の上限。ディスクを共有するため、増やせば速くなるとは限りません。",
+                    ["工具箱:设置_壁纸墙动图"] = "壁紙ウォールのアニメーション",
+                    ["工具箱:设置_壁纸墙动图_开"] = "カードで GIF を再生",
+                    ["工具箱:设置_壁纸墙动图_说明"] = "オフにするとカードは静止プレビューになります（メモリと CPU を節約）。右側の壁紙情報のアニメーションはそのまま再生されます。",
                     ["工具箱:设置_线程数_自动"] = "自動",
                     ["工具箱:设置_主题"] = "テーマ",
                     ["工具箱:设置_主题说明"] = "システムに従うか、ライト／ダークを固定します。切り替えは即時保存されます。",

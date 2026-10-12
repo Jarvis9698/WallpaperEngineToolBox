@@ -73,6 +73,13 @@
                                 选中值="{Binding 选中加载线程数, Mode=TwoWay}" />
                             <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_线程数说明}}" />
                         </StackPanel>
+
+                        <!-- 壁纸墙卡片动图（性能选项：关掉后卡片只显示静态预览帧；右侧壁纸信息里的动图照常播） -->
+                        <StackPanel Spacing="6">
+                            <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_壁纸墙动图}}" />
+                            <CheckBox IsChecked="{Binding 若壁纸墙播放动图, Mode=TwoWay}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_壁纸墙动图_开}}" />
+                            <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.设置_壁纸墙动图_说明}}" />
+                        </StackPanel>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>

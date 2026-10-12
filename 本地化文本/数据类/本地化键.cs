@@ -291,6 +291,12 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 设置_线程数 = "工具箱:设置_线程数";
         /// <summary>「工具箱:设置_线程数说明」= 壁纸加载时的并行线程数上限；磁盘是共享资源，调大不一定更快。</summary>
         public const string 设置_线程数说明 = "工具箱:设置_线程数说明";
+        /// <summary>「工具箱:设置_壁纸墙动图」= 壁纸墙动图</summary>
+        public const string 设置_壁纸墙动图 = "工具箱:设置_壁纸墙动图";
+        /// <summary>「工具箱:设置_壁纸墙动图_开」= 卡片播放动图</summary>
+        public const string 设置_壁纸墙动图_开 = "工具箱:设置_壁纸墙动图_开";
+        /// <summary>「工具箱:设置_壁纸墙动图_说明」= 关掉后卡片只显示静态预览帧（省内存 / 省 CPU）；右侧壁纸信息里的动图照常播放。</summary>
+        public const string 设置_壁纸墙动图_说明 = "工具箱:设置_壁纸墙动图_说明";
         /// <summary>「工具箱:设置_线程数_自动」= 自动</summary>
         public const string 设置_线程数_自动 = "工具箱:设置_线程数_自动";
         /// <summary>「工具箱:设置_主题」= 主题</summary>
