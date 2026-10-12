@@ -1,4 +1,4 @@
-﻿<Application 
+<Application 
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:semi="https://irihi.tech/semi"
@@ -11,6 +11,8 @@
         <FluentTheme />
         <semi:SemiTheme Locale="zh-CN" />
         <semi:UrsaSemiTheme Locale="zh-CN" />
+        <!-- 类型标签（Semi《TagLabel》Solid）的配色覆写：按主题挑深一档，保证白字对比度（见文件内注释） -->
+        <StyleInclude Source="/资源/资源字典/类型标签配色.axaml" />
     </Application.Styles>
     <Application.Resources>
         <ResourceDictionary>
