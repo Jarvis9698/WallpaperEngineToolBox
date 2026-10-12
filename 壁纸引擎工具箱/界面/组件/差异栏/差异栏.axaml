@@ -5,6 +5,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:local="clr-namespace:_壁纸引擎工具箱.界面"
     xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    xmlns:扩展="using:_壁纸引擎工具箱.扩展.界面"
     mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="480"
     x:Class="_壁纸引擎工具箱.界面.差异栏"
     x:DataType="local:差异栏视图模型"
@@ -24,6 +25,18 @@
         </Style>
         <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="Background" Value="{DynamicResource SemiColorText3}" />
+        </Style>
+
+        <!-- 行体用框架《图文按钮》排「图 + 三段文本」：底色与悬停都交回列表项（控件的《选中效果》= 无、
+             《显示勾选角标》= 假、勾选由行自己管），所以这里把控件默认的悬停 / 按下底色抹平 -->
+        <Style Selector="扩展|图文按钮">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="扩展|图文按钮:pointerover">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="扩展|图文按钮:pressed">
+            <Setter Property="Background" Value="Transparent" />
         </Style>
     </UserControl.Styles>
 
@@ -58,7 +71,7 @@
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="local:差异栏条目">
                         <Grid
-                            ColumnDefinitions="Auto,Auto,*"
+                            ColumnDefinitions="Auto,*"
                             ColumnSpacing="8"
                             Background="Transparent"
                             AttachedToVisualTree="当行进入视口"
@@ -72,27 +85,28 @@
                                 IsHitTestVisible="False"
                                 Focusable="False"
                                 IsTabStop="False" />
-                            <Border
+                            <!-- 行体：图片在左 + 三段文本（名称 / 标识 / 时间），横排、宽度自适应与省略号交给框架《图文按钮》
+                                 （2026-10-12 框架 0.1.0.3 的《文本位置》新能力；勾选触发=无 = 控件不碰任何状态，勾选仍走列表上的右键隧道）；
+                                 勾选框留在行体外面 —— 控件的《勾选指示器》只在勾选态可见，当一个「永远看得见、点不动的勾选位」不合适 -->
+                            <扩展:图文按钮
                                 Grid.Column="1"
-                                Width="44" Height="44"
-                                VerticalAlignment="Center"
-                                Background="{DynamicResource SemiColorFill1}"
-                                ClipToBounds="True"
-                                CornerRadius="6">
-                                <Image Source="{Binding 缩略图}" Stretch="UniformToFill" />
-                            </Border>
-                            <StackPanel
-                                Grid.Column="2"
-                                VerticalAlignment="Center"
-                                Spacing="1">
-                                <TextBlock Text="{Binding 名称}" TextTrimming="CharacterEllipsis" />
-                                <TextBlock
-                                    FontSize="12"
-                                    Opacity="0.6"
-                                    Text="{Binding 标识}"
-                                    TextTrimming="CharacterEllipsis" />
-                                <TextBlock FontSize="12" Opacity="0.6" Text="{Binding 时间文本}" />
-                            </StackPanel>
+                                Padding="0"
+                                图片="{Binding 缩略图}"
+                                文本="{Binding 名称}"
+                                副文本="{Binding 标识}"
+                                副文本集="{Binding 附加信息}"
+                                文本位置="左"
+                                文本对齐="Left"
+                                图片形状="圆角矩形"
+                                图片宽度="44"
+                                图片高度="44"
+                                图片圆角="6"
+                                图文间距="8"
+                                勾选触发="无"
+                                显示勾选角标="False"
+                                选中效果="无"
+                                HorizontalAlignment="Stretch"
+                                Click="当行点击" />
                         </Grid>
                     </DataTemplate>
                 </ListBox.ItemTemplate>

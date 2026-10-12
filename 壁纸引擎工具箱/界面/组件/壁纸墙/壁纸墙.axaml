@@ -94,7 +94,8 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="local:壁纸墙条目">
                                     <Grid Margin="1.5" AttachedToVisualTree="当卡片进入视口" DetachedFromVisualTree="当卡片离开视口">
-                                        <!-- 用框架《图文按钮》的选择模式：勾选＝本组件的《:checked》样式画中性灰底（随主题）+ 右下角勾选角标；文本超宽由它自己省略号
+                                        <!-- 用框架《图文按钮》（0.1.0.3 起「选中 / 勾选」可分离）：勾选＝本组件的《:checked》样式画中性灰底（随主题）+ 右下角勾选角标；文本超宽由它自己省略号
+                                             《勾选触发》= 无 = 控件完全不碰状态（左键只抛 Click），勾选只走卡片上的右键隧道；选中视觉跟着《是否勾选》走（不再需要「影子选中态」）
                                              当前查看（详情面板对应的那张）卡片不上色；悬停＝框架默认的《填充 1》（随主题）（2026-10-10 定稿「A+D」） -->
                                         <扩展:图文按钮
                                             图片="{Binding 缩略图}"
@@ -107,7 +108,9 @@
                                             Padding="3"
                                             图文间距="3"
                                             启用选择="True"
-                                            是否选中="{Binding 框架是否选中, Mode=TwoWay}"
+                                            勾选与选中合一="False"
+                                            勾选触发="无"
+                                            是否选中="{Binding 是否勾选}"
                                             选中颜色="{x:Null}"
                                             选中效果="仅背景"
                                             VerticalAlignment="Top"

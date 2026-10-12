@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using _壁纸引擎工具箱.核心.本地化系统;
@@ -25,6 +26,7 @@ internal sealed partial class 差异栏条目 : ObservableObject
 
         来源文本 = 本地化管理器.获取本地化文本(壁纸仓库常量.转换为词条键(差异.来源));
         时间文本 = 差异.壁纸.最后修改时间.ToString("yyyy-MM-dd HH:mm");
+        附加信息 = new[] { 时间文本 };
     }
 
     /// <summary>对应的差异记录（同步 / 回滚要交回《壁纸变更管理器》）</summary>
@@ -44,6 +46,9 @@ internal sealed partial class 差异栏条目 : ObservableObject
 
     /// <summary>最后更新时间（取 project.json 写入时间，与比对口径一致）</summary>
     public string 时间文本 { get; }
+
+    /// <summary>行里第三段起（《图文按钮》的《副文本集》）：时间；顺序 = 名称 → 标识 → 时间</summary>
+    public IReadOnlyList<string?> 附加信息 { get; }
 
     /// <summary>缩略图（行进入视口才请求）</summary>
     [ObservableProperty]

@@ -266,10 +266,7 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         bool 目标 = 已选数 < 条目集.Count;
 
         foreach (壁纸墙条目 条目 in 条目集)
-        {
             条目.是否勾选 = 目标;
-            条目.同步选择视觉();
-        }
 
         _上次勾选下标 = -1;
         刷新计数();
@@ -315,9 +312,6 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
             条目.是否勾选 = !条目.是否勾选;
             _上次勾选下标 = 条目.下标;
         }
-
-        foreach (壁纸墙条目 项 in 条目集)
-            项.同步选择视觉();
 
         刷新计数();
     }
