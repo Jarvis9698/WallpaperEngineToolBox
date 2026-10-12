@@ -77,42 +77,44 @@ All documents are written in Chinese.
 
 | Document | Contents |
 | --- | --- |
-| [框架说明](项目文档/框架/开发文档/框架说明.md) | Positioning, capabilities, startup flow, business integration point, logging and settings |
-| [接手与改名指南](项目文档/框架/开发文档/接手与改名指南.md) | Renaming steps, verification method and pitfalls when adopting this framework |
-| [主窗口使用说明](项目文档/框架/开发文档/窗口/主窗口使用说明.md) | Startup chain, main window structure, content area, notifications and overlay layers |
-| [演示客户端](项目文档/框架/开发文档/演示客户端.md) | Bundled demo: structure, how it hooks in, switching to your own first view, one-click removal |
-| [窗口装饰使用与自定义](项目文档/框架/开发文档/窗口/窗口装饰使用与自定义.md) | Title bar and fullscreen popover: structure, platform wiring constraints, tooltips and customization |
-| [可选文本](项目文档/框架/开发文档/组件/可选文本.md) | Selectable text block (toggleable selection) plus a scroll viewer where selection and scrolling coexist |
-| [对话框文本块](项目文档/框架/开发文档/组件/对话框文本块.md) | View + model for the dialog body text (selectable, auto-scrolls when oversized; unrelated to notifications) |
-| [窗口通知](项目文档/框架/开发文档/组件/窗口通知.md) | Highlighted notification cards at the top-right of the main window (info / success / warning / error) |
-| [对话框](项目文档/框架/开发文档/组件/对话框.md) | Overlay dialogs for text notices and forms (icons, button styles, callbacks, validation) |
-| [进度条对话框](项目文档/框架/开发文档/组件/进度条对话框.md) | Masked loading indicator (indeterminate or with progress, reusable) |
-| [装饰层下拉按钮](项目文档/框架/开发文档/组件/装饰层下拉按钮.md) | Generic "click to drop down" component for the decoration layer (anchored popup, expansion direction, mask interaction) (Chinese only) |
-| [图文按钮](项目文档/框架/开发文档/组件/图文按钮.md) | Card-style image (static / GIF) + text button: four shapes, numeric / dot / check badges, selectable and plain modes, adjustable margin and scaling (Chinese only) |
-| [标题栏按钮](项目文档/框架/开发文档/组件/标题栏按钮.md) | Base button for decoration-layer buttons: tooltip text key + hover tooltip, hand cursor and decoration element role (Chinese only) |
-| [主题切换按钮](项目文档/框架/开发文档/组件/主题切换按钮.md) | Title-bar theme toggle cycling system / light / dark through the theme manager (multi-instance sync + persisted setting) (Chinese only) |
-| [装饰层提示](项目文档/框架/开发文档/组件/装饰层提示.md) | Hover tooltip mechanism for decoration-layer elements (drives the standard ToolTip through a content-tree anchor) (Chinese only) |
-| [视图定位器使用说明](项目文档/框架/开发文档/机制/视图定位器使用说明.md) | How view location works, usage, and three pitfalls |
-| [转换器使用说明](项目文档/框架/开发文档/机制/转换器使用说明.md) | Built-in value converters: semantics, usage examples and conventions |
-| [本地化系统](项目文档/框架/开发文档/机制/本地化系统.md) | Four-layer architecture, API, **UI usage (`{本地化 key}` markup extension / stream binding / event channel)**, CSV table format, export tool usage and untranslated handling |
-| [启动系统](项目文档/框架/开发文档/机制/启动系统.md) | Registers each module's initialization as startup steps: layered ordering, duplicate rejection and failure handling (Chinese only) |
-| [管理器规范](项目文档/框架/开发文档/机制/管理器规范.md) | Unified manager interface (接口_管理器), hard conventions, instance/initialization and startup registration (Chinese only) |
-| [本地设置系统](项目文档/框架/开发文档/机制/本地设置系统.md) | File/system dual storage channels, operations (read/save/reset/clear), field conventions, failure semantics and platform strategy |
-| [迁移记录](项目文档/框架/项目管理/迁移记录.md) | Origin, stripping decisions, verification results and known leftovers |
-| [规范落地说明](项目文档/框架/项目管理/规范落地说明.md) | Project-level rulings and exemptions for the C# naming standard (decision write-back for #22–#24) |
-| [本地化系统迁移记录](项目文档/框架/项目管理/本地化系统迁移记录.md) | Localization system: origin, reference structure, adaptations, decision history and TODOs |
-| [演示客户端接入记录](项目文档/框架/项目管理/演示客户端接入记录.md) | Requirements, design trade-offs, implementation notes and removal drill results |
-| [窗口通知接入记录](项目文档/框架/项目管理/窗口通知接入记录.md) | Investigation vs Ursa's message infrastructure, the keep-as-wrapper decision and version check |
-| [开发计划](项目文档/框架/项目管理/开发计划.md) | The single place for open work: actionable items (priority order), deferred items with restart conditions and upstream-blocked items (Chinese only) |
-| [Ursa 本地化方案分析](项目文档/框架/项目管理/Ursa 本地化方案分析.md) | External reference: how Ursa / Irihi.Lingua handle localization, mapped against our approach (Chinese only) |
-| [Ursa/Semi Markdown 能力分析](项目文档/框架/项目管理/Ursa Markdown 能力分析.md) | Review of the MarkdownLine control and the options for full Markdown rendering (official Pro / community packages / DIY) (Chinese only) |
-| [Upstream issue: Avalonia.Labs.Gif decode exceptions](项目文档/框架/项目管理/上游问题-Avalonia.Labs.Gif 动图解码异常.md) | Upstream GIF decode-exception burst on attach: measurements, ruled-out causes, our temporary mitigation and a ready-to-paste issue report (IDE-only symptom, not a must-fix) (Chinese only) |
+| [框架说明](项目文档/开发文档/框架说明.md) | Positioning, capabilities, startup flow, business integration point, logging and settings |
+| [接手与改名指南](项目文档/开发文档/接手与改名指南.md) | Renaming steps, verification method and pitfalls when adopting this framework |
+| [主窗口使用说明](项目文档/开发文档/窗口/主窗口使用说明.md) | Startup chain, main window structure, content area, notifications and overlay layers |
+| [演示客户端](项目文档/开发文档/演示客户端.md) | Bundled demo: structure, how it hooks in, switching to your own first view, one-click removal |
+| [窗口装饰使用与自定义](项目文档/开发文档/窗口/窗口装饰使用与自定义.md) | Title bar and fullscreen popover: structure, platform wiring constraints, tooltips and customization |
+| [可选文本](项目文档/开发文档/组件/可选文本.md) | Selectable text block (toggleable selection) plus a scroll viewer where selection and scrolling coexist |
+| [对话框文本块](项目文档/开发文档/组件/对话框文本块.md) | View + model for the dialog body text (selectable, auto-scrolls when oversized; unrelated to notifications) |
+| [窗口通知](项目文档/开发文档/组件/窗口通知.md) | Highlighted notification cards at the top-right of the main window (info / success / warning / error) |
+| [对话框](项目文档/开发文档/组件/对话框.md) | Overlay dialogs for text notices and forms (icons, button styles, callbacks, validation) |
+| [进度条对话框](项目文档/开发文档/组件/进度条对话框.md) | Masked loading indicator (indeterminate or with progress, reusable) |
+| [装饰层下拉按钮](项目文档/开发文档/组件/装饰层下拉按钮.md) | Generic "click to drop down" component for the decoration layer (anchored popup, expansion direction, mask interaction) (Chinese only) |
+| [图文按钮](项目文档/开发文档/组件/图文按钮.md) | Card-style image (static / GIF) + text button: four shapes, numeric / dot / check badges; horizontal rows (text position bottom / top / left / right with primary + secondary text lines), merged or split selection/check state, replaceable and positionable check indicator, adjustable margin and scaling (Chinese only) |
+| [标题栏按钮](项目文档/开发文档/组件/标题栏按钮.md) | Base button for decoration-layer buttons: tooltip text key + hover tooltip, hand cursor and decoration element role (Chinese only) |
+| [主题切换按钮](项目文档/开发文档/组件/主题切换按钮.md) | Title-bar theme toggle cycling system / light / dark through the theme manager (multi-instance sync + persisted setting) (Chinese only) |
+| [装饰层提示](项目文档/开发文档/组件/装饰层提示.md) | Hover tooltip mechanism for decoration-layer elements (drives the standard ToolTip through a content-tree anchor) (Chinese only) |
+| [视图定位器使用说明](项目文档/开发文档/机制/视图定位器使用说明.md) | How view location works, usage, and three pitfalls |
+| [转换器使用说明](项目文档/开发文档/机制/转换器使用说明.md) | Built-in value converters: semantics, usage examples and conventions |
+| [本地化系统](项目文档/开发文档/机制/本地化系统.md) | Four-layer architecture, API, **UI usage (`{本地化 key}` markup extension / stream binding / event channel)**, CSV table format, export tool usage and untranslated handling |
+| [启动系统](项目文档/开发文档/机制/启动系统.md) | Registers each module's initialization as startup steps: layered ordering, duplicate rejection and failure handling (Chinese only) |
+| [管理器规范](项目文档/开发文档/机制/管理器规范.md) | Unified manager interface (接口_管理器), hard conventions, instance/initialization and startup registration (Chinese only) |
+| [本地设置系统](项目文档/开发文档/机制/本地设置系统.md) | File/system dual storage channels, operations (read/save/reset/clear), field conventions, failure semantics and platform strategy |
+| [UI warm-up](项目文档/开发文档/机制/界面预热.md) | Moves the first-use cost of overlays (notification card / dialogs / progress dialog / title-bar dropdown) into a background pass after startup: first use drops from ~100ms to ~10ms (Chinese only) |
+| [迁移记录](项目文档/项目管理/迁移记录.md) | Origin, stripping decisions, verification results and known leftovers |
+| [规范落地说明](项目文档/项目管理/规范落地说明.md) | Project-level rulings and exemptions for the C# naming standard (decision write-back for #22–#24) |
+| [本地化系统迁移记录](项目文档/项目管理/本地化系统迁移记录.md) | Localization system: origin, reference structure, adaptations, decision history and TODOs |
+| [演示客户端接入记录](项目文档/项目管理/演示客户端接入记录.md) | Requirements, design trade-offs, implementation notes and removal drill results |
+| [窗口通知接入记录](项目文档/项目管理/窗口通知接入记录.md) | Investigation vs Ursa's message infrastructure, the keep-as-wrapper decision and version check |
+| [开发计划](项目文档/项目管理/开发计划.md) | The single place for open work: actionable items (priority order), deferred items with restart conditions and upstream-blocked items (Chinese only) |
+| [Ursa 本地化方案分析](项目文档/项目管理/Ursa 本地化方案分析.md) | External reference: how Ursa / Irihi.Lingua handle localization, mapped against our approach (Chinese only) |
+| [Ursa/Semi Markdown 能力分析](项目文档/项目管理/Ursa Markdown 能力分析.md) | Review of the MarkdownLine control and the options for full Markdown rendering (official Pro / community packages / DIY) (Chinese only) |
+| [Upstream issue: Avalonia.Labs.Gif decode exceptions](项目文档/项目管理/上游问题-Avalonia.Labs.Gif 动图解码异常.md) | Upstream GIF decode-exception burst on attach: measurements, ruled-out causes, our temporary mitigation and a ready-to-paste issue report (IDE-only symptom, not a must-fix) (Chinese only) |
+| [Components: option item, option list and option combo box](项目文档/开发文档/组件/可选项与选项列表.md) | Option-list toolkit: the `可选项<T>` data item (value + title refreshed with language), `框架选项集` (language / close behaviour / UI theme) and two template-free controls with value-based selection (Chinese only) |
 
 > Folder split: `开发文档/` describes the current state only (for framework users); history and decision records live under `项目管理/`.
 
 ## Starting a New Project from This Framework
 
-Copy the repository → rename it → start writing business code. See the [takeover and rename guide](项目文档/框架/开发文档/接手与改名指南.md) for the full commands and verification.
+Copy the repository → rename it → start writing business code. See the [takeover and rename guide](项目文档/开发文档/接手与改名指南.md) for the full commands and verification.
 
 Four things to remember:
 

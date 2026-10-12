@@ -26,49 +26,80 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}"
                         Padding="{TemplateBinding Padding}">
-                    <StackPanel Name="PART_内容堆" Orientation="Vertical" Spacing="{TemplateBinding 图文间距}">
-                        <Panel Name="PART_图片区" Margin="{TemplateBinding 图片边距}">
-                            <Border Name="PART_图片框"
-                                    ClipToBounds="True"
-                                    Background="{DynamicResource SemiColorFill0}">
-                                <Panel>
-                                    <Image Name="PART_静态图" Stretch="{TemplateBinding 图片缩放}" />
-                                    <gif:GifImage Name="PART_动图" Stretch="{TemplateBinding 图片缩放}" />
-                                    <Border Name="PART_勾选角标"
-                                            Width="20" Height="20" CornerRadius="10"
-                                            HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                                            Margin="0,0,6,6"
-                                            IsVisible="False"
-                                            Background="{DynamicResource SemiColorPrimary}">
-                                        <PathIcon Data="{DynamicResource SemiIconTick}" Width="12" Height="12" Foreground="White" />
-                                    </Border>
-                                </Panel>
-                            </Border>
-                            <!-- 数字徽章：右上角外挂（不受图片形状裁剪影响） -->
-                            <Border Name="PART_徽章数字"
-                                    MinWidth="18" Height="18" CornerRadius="9" Padding="5,0"
-                                    HorizontalAlignment="Right" VerticalAlignment="Top"
-                                    Margin="0,-5,-5,0"
-                                    IsVisible="False"
-                                    Background="#E8453C">
-                                <TextBlock Name="PART_徽章文本"
-                                           Foreground="White" FontSize="11"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            </Border>
-                            <!-- 红点 -->
-                            <Border Name="PART_红点"
-                                    Width="8" Height="8" CornerRadius="4"
-                                    HorizontalAlignment="Right" VerticalAlignment="Top"
-                                    Margin="0,-1,-1,0"
-                                    IsVisible="False"
-                                    Background="#E8453C" />
-                        </Panel>
-                        <TextBlock Name="PART_文本"
-                                   Width="{TemplateBinding 图片宽度}"
-                                   Text="{TemplateBinding 文本}"
-                                   TextAlignment="Center"
-                                   TextTrimming="CharacterEllipsis" />
-                    </StackPanel>
+                    <!-- 行：图片外指示器 + 内容堆（列定义与列位由控件按《勾选指示器位置》切换） -->
+                    <Grid Name="PART_行" ColumnDefinitions="Auto,*">
+                        <ContentControl Name="PART_外指示器"
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        IsHitTestVisible="False"
+                                        IsVisible="False" />
+                        <!-- 内容堆：行列定义与元素位置由控件按《文本位置》切换 -->
+                        <Grid Name="PART_内容堆" Grid.Column="1"
+                              RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*">
+                            <Panel Name="PART_图片区" Grid.Row="0" Grid.Column="0"
+                                   Margin="{TemplateBinding 图片边距}">
+                                <Border Name="PART_图片框"
+                                        ClipToBounds="True"
+                                        Background="{DynamicResource SemiColorFill0}">
+                                    <Panel>
+                                        <Image Name="PART_静态图" Stretch="{TemplateBinding 图片缩放}" />
+                                        <gif:GifImage Name="PART_动图" Stretch="{TemplateBinding 图片缩放}" />
+                                    </Panel>
+                                </Border>
+                                <!-- 图片内勾选指示器（四角由控件切换；内容为空时由控件塞内置角标） -->
+                                <ContentControl Name="PART_图内指示器"
+                                                Margin="{TemplateBinding 勾选指示器边距}"
+                                                HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                                IsHitTestVisible="False"
+                                                IsVisible="False" />
+                                <!-- 数字徽章：右上角外挂（不受图片形状裁剪影响） -->
+                                <Border Name="PART_徽章数字"
+                                        MinWidth="18" Height="18" CornerRadius="9" Padding="5,0"
+                                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                                        Margin="0,-5,-5,0"
+                                        IsVisible="False"
+                                        Background="#E8453C">
+                                    <TextBlock Name="PART_徽章文本"
+                                               Foreground="White" FontSize="11"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <!-- 红点 -->
+                                <Border Name="PART_红点"
+                                        Width="8" Height="8" CornerRadius="4"
+                                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                                        Margin="0,-1,-1,0"
+                                        IsVisible="False"
+                                        Background="#E8453C" />
+                            </Panel>
+                            <!-- 文本区：主文本 + 副文本 + 副文本集（宽度与位置由控件按《文本位置》切换） -->
+                            <StackPanel Name="PART_文本堆" Grid.Row="1" Grid.Column="0" Spacing="2">
+                                <TextBlock Name="PART_主文本"
+                                           Text="{TemplateBinding 文本}"
+                                           TextAlignment="{TemplateBinding 文本对齐}"
+                                           TextTrimming="CharacterEllipsis" />
+                                <TextBlock Name="PART_副文本"
+                                           Text="{TemplateBinding 副文本}"
+                                           FontSize="{TemplateBinding 副文本字号}"
+                                           Opacity="{TemplateBinding 副文本透明度}"
+                                           TextAlignment="{TemplateBinding 文本对齐}"
+                                           TextTrimming="CharacterEllipsis"
+                                           IsVisible="False" />
+                                <ItemsControl Name="PART_副文本集"
+                                              ItemsSource="{TemplateBinding 副文本集}"
+                                              IsVisible="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}"
+                                                       FontSize="{Binding $parent[本地:图文按钮].副文本字号}"
+                                                       Opacity="{Binding $parent[本地:图文按钮].副文本透明度}"
+                                                       TextAlignment="{Binding $parent[本地:图文按钮].文本对齐}"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
                 </Border>
             </ControlTemplate>
         </Setter>
