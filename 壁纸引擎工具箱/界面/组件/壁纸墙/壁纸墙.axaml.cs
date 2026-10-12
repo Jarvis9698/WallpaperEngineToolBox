@@ -254,11 +254,19 @@ public partial class 壁纸墙 : UserControl, 接口_页面生命周期
         模型?.卡片进入视口(条目);
     }
 
-    /// <summary>卡片离开视口：把登记簿里的卡片清掉（虚拟化回收后元素会复用，重新挂载时再登记）</summary>
+    /// <summary>
+    /// 卡片离开视口：把登记簿里的卡片清掉（虚拟化回收后元素会复用，重新挂载时再登记），并让视图模型**摘掉动图源**
+    /// <para>动图只在可见期间挂着：内容读进内存后一直挂着的话，滚动一圈就留下几百份 GIF 内容（2026-10-12 用户要求）</para>
+    /// </summary>
     private void 当卡片离开视口(object? 发送者, VisualTreeAttachmentEventArgs 事件参数)
     {
-        if (发送者 is Control 控件)
-            _已挂事件.Remove(控件);
+        if (发送者 is not Control 控件)
+            return;
+
+        _已挂事件.Remove(控件);
+
+        if (控件.DataContext is 壁纸墙条目 条目)
+            模型?.卡片离开视口(条目);
     }
 
     /// <summary>

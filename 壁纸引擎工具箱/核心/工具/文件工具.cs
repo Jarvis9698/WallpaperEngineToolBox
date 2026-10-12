@@ -62,7 +62,7 @@ public static class 文件工具
 
                         try
                         {
-                            删除单项(路径);
+                            删除单项带重试(路径);
                             成功数++;
                             日志.记录($"已移入回收站：<{路径}>");
                         }
@@ -95,6 +95,55 @@ public static class 文件工具
 
             return new 文件操作结果(成功数, 失败项);
         }, 令牌);
+    }
+
+    /// <summary>文件被短暂占用时的重试次数与间隔（复制 / 回收站删除共用）</summary>
+    private const int 重试次数 = 3;
+    private const int 重试间隔毫秒 = 150;
+
+    /// <summary>
+    /// 这个失败值不值得重试：只重试「文件被占用」这一类（共享冲突 / 锁冲突 / 回收站被占用），
+    /// 权限、路径、磁盘满之类重试多少次都一样，别白等
+    /// </summary>
+    /// <param name="异常">失败原因</param>
+    private static bool 若值得重试(Exception 异常)
+        => 异常.HResult is unchecked((int)0x80070020) or unchecked((int)0x80070021) or unchecked((int)0x80270028);
+
+    /// <summary>删除单项（占用类失败自动重试几次；其它失败立刻抛给调用方）</summary>
+    /// <param name="路径">要删除的路径</param>
+    private static void 删除单项带重试(string 路径)
+    {
+        for (int 次 = 1; ; 次++)
+        {
+            try
+            {
+                删除单项(路径);
+                return;
+            }
+            catch (Exception 异常) when (次 < 重试次数 && 若值得重试(异常))
+            {
+                Thread.Sleep(重试间隔毫秒);
+            }
+        }
+    }
+
+    /// <summary>复制单个文件（占用类失败自动重试几次）</summary>
+    /// <param name="源文件">源文件</param>
+    /// <param name="目标文件">目标文件</param>
+    private static void 带重试复制(string 源文件, string 目标文件)
+    {
+        for (int 次 = 1; ; 次++)
+        {
+            try
+            {
+                File.Copy(源文件, 目标文件, overwrite: true);
+                return;
+            }
+            catch (Exception 异常) when (次 < 重试次数 && 若值得重试(异常))
+            {
+                Thread.Sleep(重试间隔毫秒);
+            }
+        }
     }
 
     /// <summary>
@@ -209,7 +258,7 @@ public static class 文件工具
 
             try
             {
-                File.Copy(文件, 目标文件, overwrite: true);
+                带重试复制(文件, 目标文件);
                 成功数++;
             }
             catch (Exception 异常)
