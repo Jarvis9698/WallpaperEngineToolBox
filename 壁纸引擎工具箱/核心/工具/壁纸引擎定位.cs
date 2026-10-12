@@ -62,9 +62,8 @@ public static class 壁纸引擎定位
     }
 
     /// <summary>
-    /// 定位订阅壁纸目录：**优先 Steam 工坊内容目录**（<c>&lt;Steam 库&gt;\steamapps\workshop\content\431960</c>，这才是 Steam 实际下载订阅壁纸的地方），
-    /// 找不到时回落《定位创意工坊目录》（<c>&lt;安装目录&gt;\projects\myprojects</c>，即「我的项目」）
-    /// <para>**只认创意工坊内容目录**：订阅壁纸就是创意工坊的壁纸，识别不到就返回 null（宁可空着，也不把「我的项目」myprojects 当订阅目录）</para>
+    /// 定位订阅壁纸目录：**只认 Steam 工坊内容目录**（<c>&lt;Steam 库&gt;\steamapps\workshop\content\431960</c>，这才是 Steam 实际下载订阅壁纸的地方）
+    /// <para>识别不到就返回 null：宁可空着，也不把「我的项目」myprojects 当订阅目录（2026-10-10 用户决策）</para>
     /// </summary>
     public static string? 定位订阅壁纸目录()
     {
