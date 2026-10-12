@@ -102,7 +102,7 @@
 工具箱:设置_语言,语言,Language,言語,
 工具箱:设置_语言说明,界面语言；切换后立即生效并保存。,"UI language, applied and saved right away.",表示言語。切り替えると即時反映され保存されます。,
 工具箱:设置_线程数,加载线程数,Loading threads,読み込みスレッド数,
-工具箱:设置_线程数说明,壁纸加载时的并行线程数；磁盘是共享资源，调大不一定更快。,"Parallel threads used while loading wallpapers; the disk is shared, so more threads is not always faster.",壁紙読み込み時の並列スレッド数。ディスクを共有するため、増やせば速くなるとは限りません。,
+工具箱:设置_线程数说明,壁纸加载时的并行线程数上限；磁盘是共享资源，调大不一定更快。,"Upper limit of parallel threads while loading wallpapers; the disk is shared, so more threads is not always faster.",壁紙読み込み時の並列スレッド数の上限。ディスクを共有するため、増やせば速くなるとは限りません。,
 工具箱:设置_线程数_自动,自动,Auto,自動,
 工具箱:设置_主题,主题,Theme,テーマ,
 工具箱:设置_主题说明,跟随系统，或固定为浅色 / 深色；切换即保存。,"Follow the system, or force light / dark; changes are saved immediately.",システムに従うか、ライト／ダークを固定します。切り替えは即時保存されます。,

@@ -18,7 +18,7 @@ public partial class 本地设置
     /// <summary>壁纸解包导出目录</summary>
     public string 解包目录 { get; set; } = "";
 
-    /// <summary>壁纸加载的并行线程数（0 = 自动，取 min(4, CPU 核数)；其余按 1~16 收敛）</summary>
+    /// <summary>壁纸加载的并行线程数**上限**（0 = 自动，取 min(4, CPU 核数)；具体数字实际开 min(值, 核数)）</summary>
     public int 加载线程数 { get; set; }
 
     /// <summary>左侧导航是否收纳（true = 只显示图标；界面上的收纳按钮切换后即时落盘，重启保持上次状态）</summary>

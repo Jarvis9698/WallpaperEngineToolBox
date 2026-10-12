@@ -444,13 +444,17 @@ public sealed class 壁纸加载器
             return _代次 == 代次;
     }
 
+    /// <summary>
+    /// 取并行度：设置值是**上限**——自动（0）取 min(4, 核数)；具体数字最多开到核数（设备开不满就按实际来）
+    /// </summary>
     private static int 取并行度()
     {
         int 设置值 = 本地设置管理器.当前本地设置.加载线程数;
+        int 核数 = Math.Max(1, Environment.ProcessorCount);
 
         return 设置值 <= 0
-            ? Math.Clamp(Math.Min(4, Environment.ProcessorCount), 1, 16)
-            : Math.Clamp(设置值, 1, 16);
+            ? Math.Clamp(Math.Min(4, 核数), 1, 16)
+            : Math.Clamp(Math.Min(设置值, 核数), 1, 16);
     }
 
     private void 报告进度(int 已完成, int 总数)

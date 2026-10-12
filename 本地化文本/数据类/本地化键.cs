@@ -213,7 +213,7 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 设置_语言说明 = "工具箱:设置_语言说明";
         /// <summary>「工具箱:设置_线程数」= 加载线程数</summary>
         public const string 设置_线程数 = "工具箱:设置_线程数";
-        /// <summary>「工具箱:设置_线程数说明」= 壁纸加载时的并行线程数；磁盘是共享资源，调大不一定更快。</summary>
+        /// <summary>「工具箱:设置_线程数说明」= 壁纸加载时的并行线程数上限；磁盘是共享资源，调大不一定更快。</summary>
         public const string 设置_线程数说明 = "工具箱:设置_线程数说明";
         /// <summary>「工具箱:设置_线程数_自动」= 自动</summary>
         public const string 设置_线程数_自动 = "工具箱:设置_线程数_自动";
