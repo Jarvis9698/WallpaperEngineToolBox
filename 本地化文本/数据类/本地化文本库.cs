@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(206)
+                ["工具箱"] = () => new Dictionary<string, string>(210)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -240,6 +240,10 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_进度内容"] = "正在处理 {0} / {1}…",
                     ["工具箱:操作_完成内容"] = "成功 {0} 个，失败 {1} 个（明细见日志）",
                     ["工具箱:操作_取消内容"] = "已取消：完成 {0} / 共 {1}",
+                    ["工具箱:操作_成功标题"] = "{0}成功",
+                    ["工具箱:操作_失败标题"] = "{0}失败",
+                    ["工具箱:操作_取消标题"] = "{0}已取消",
+                    ["工具箱:操作_文件被占用"] = "目标文件被占用，无法覆盖：{0}（{1}）",
                     ["工具箱:操作_删除_确认内容"] = "确定把已勾选的 {0} 个壁纸移入回收站吗？移动后可从回收站恢复。",
                     ["工具箱:操作_添加到官方备份_确认内容"] = "确定把已勾选的 {0} 个壁纸复制到官方备份目录吗？同名的旧备份会先移入回收站。",
                     ["工具箱:操作_添加到官方备份_未配置内容"] = "还没有配置官方备份目录，请先在设置页指定。",
@@ -274,7 +278,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(206)
+                ["工具箱"] = () => new Dictionary<string, string>(210)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -479,6 +483,10 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_进度内容"] = "Processing {0} of {1}…",
                     ["工具箱:操作_完成内容"] = "{0} succeeded, {1} failed (see the log for details)",
                     ["工具箱:操作_取消内容"] = "Cancelled: {0} of {1} done",
+                    ["工具箱:操作_成功标题"] = "{0} succeeded",
+                    ["工具箱:操作_失败标题"] = "{0} failed",
+                    ["工具箱:操作_取消标题"] = "{0} canceled",
+                    ["工具箱:操作_文件被占用"] = "The target file is in use and cannot be overwritten: {0} ({1})",
                     ["工具箱:操作_删除_确认内容"] = "Move the {0} checked wallpapers to the Recycle Bin? They can be restored from there.",
                     ["工具箱:操作_添加到官方备份_确认内容"] = "Copy the {0} checked wallpapers into the official backup folder? Any existing copy with the same name goes to the Recycle Bin first.",
                     ["工具箱:操作_添加到官方备份_未配置内容"] = "The official backup folder is not set yet; pick it on the Settings page first.",
@@ -513,7 +521,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(206)
+                ["工具箱"] = () => new Dictionary<string, string>(210)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -718,6 +726,10 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_进度内容"] = "{0} / {1} を処理中…",
                     ["工具箱:操作_完成内容"] = "成功 {0} 件、失敗 {1} 件（詳細はログ）",
                     ["工具箱:操作_取消内容"] = "キャンセルしました：{0} / {1} 完了",
+                    ["工具箱:操作_成功标题"] = "{0} 成功",
+                    ["工具箱:操作_失败标题"] = "{0} 失敗",
+                    ["工具箱:操作_取消标题"] = "{0} キャンセル",
+                    ["工具箱:操作_文件被占用"] = "対象ファイルが使用中のため上書きできません：{0}（{1}）",
                     ["工具箱:操作_删除_确认内容"] = "選択した {0} 件の壁紙をごみ箱に移動しますか？ごみ箱から復元できます。",
                     ["工具箱:操作_添加到官方备份_确认内容"] = "選択した {0} 件の壁紙を公式バックアップフォルダーにコピーしますか？同名の既存バックアップは先にごみ箱へ移動します。",
                     ["工具箱:操作_添加到官方备份_未配置内容"] = "公式バックアップフォルダーが未設定です。先に設定ページで指定してください。",

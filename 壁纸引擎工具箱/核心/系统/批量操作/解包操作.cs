@@ -34,6 +34,10 @@ public static class 解包操作
     /// <summary>scene 壁纸的场景包文件名（Wallpaper Engine 约定）</summary>
     private const string 包文件名 = "scene.pkg";
 
+    /// <summary>目标文件被占用时的重试次数与间隔（占用多来自本程序正在播的动图 / 资源管理器）</summary>
+    private const int 写重试次数 = 4;
+    private const int 写重试间隔毫秒 = 150;
+
     /// <summary>
     /// 解包（带确认对话框）：解包目录未配置、或勾选项里没有 scene 时给通知并放弃
     /// </summary>
@@ -175,7 +179,7 @@ public static class 解包操作
             if (!string.IsNullOrEmpty(所在目录))
                 Directory.CreateDirectory(所在目录);
 
-            File.WriteAllBytes(落盘路径, 条目.Bytes);
+            带重试写(() => File.WriteAllBytes(落盘路径, 条目.Bytes), 落盘路径);
 
             if (条目.Type != EntryType.Tex)
                 continue;
@@ -206,8 +210,10 @@ public static class 解包操作
 
             ImageResult 图 = 转换器.ConvertToImage(tex);
 
-            File.WriteAllBytes(无扩展名 + "." + 图.Format.GetFileExtension(), 图.Bytes);
-            File.WriteAllText(无扩展名 + ".tex-json", 说明生成器.GenerateInfo(tex));
+            string 图片路径 = 无扩展名 + "." + 图.Format.GetFileExtension();
+
+            带重试写(() => File.WriteAllBytes(图片路径, 图.Bytes), 图片路径);
+            带重试写(() => File.WriteAllText(无扩展名 + ".tex-json", 说明生成器.GenerateInfo(tex)), 无扩展名 + ".tex-json");
 
             return 1;
         }
@@ -229,10 +235,55 @@ public static class 解包操作
 
         string 源清单 = Path.Combine(源目录, "project.json");
         if (File.Exists(源清单))
-            File.Copy(源清单, Path.Combine(目标目录, "project.json"), true);
+            复制文件(源清单, Path.Combine(目标目录, "project.json"));
 
         string 源预览 = 壁纸.预览图完整路径;
         if (!string.IsNullOrWhiteSpace(源预览) && File.Exists(源预览))
-            File.Copy(源预览, Path.Combine(目标目录, Path.GetFileName(源预览)), true);
+            复制文件(源预览, Path.Combine(目标目录, Path.GetFileName(源预览)));
+    }
+
+    /// <summary>
+    /// 覆盖复制一个文件：目标已存在且大小一样就跳过（重新解包同一张时预览图 / 清单没变，
+    /// 既省一次写、也避开「目标正被页面上的动图占着」这个最常见的占用场景），否则带重试地覆盖
+    /// </summary>
+    /// <param name="源文件">源文件完整路径</param>
+    /// <param name="目标文件">目标文件完整路径</param>
+    private static void 复制文件(string 源文件, string 目标文件)
+    {
+        if (File.Exists(目标文件) && new FileInfo(目标文件).Length == new FileInfo(源文件).Length)
+        {
+            日志.调试($"解包：目标文件已存在且大小一致，跳过复制 <{目标文件}>");
+            return;
+        }
+
+        带重试写(() => File.Copy(源文件, 目标文件, true), 目标文件);
+    }
+
+    /// <summary>
+    /// 带重试地执行一次文件写入 / 复制：目标被别的进程（或本程序正在播的动图、资源管理器预览）短暂占用时重试几次；
+    /// 几次都不行就抛一条**能看懂**的异常 —— 由《批量操作服务》记成这一张的失败原因，不影响同批其它壁纸
+    /// </summary>
+    /// <param name="动作">写入动作</param>
+    /// <param name="目标路径">目标路径（只用于报错文案）</param>
+    private static void 带重试写(Action 动作, string 目标路径)
+    {
+        for (int 次 = 1; ; 次++)
+        {
+            try
+            {
+                动作();
+                return;
+            }
+            catch (Exception 异常) when (次 < 写重试次数 && 异常 is IOException or UnauthorizedAccessException)
+            {
+                Thread.Sleep(写重试间隔毫秒);
+            }
+            catch (Exception 异常)
+            {
+                throw new IOException(
+                    本地化管理器.获取本地化文本(本地化键_工具箱.操作_文件被占用, 目标路径, 异常.Message),
+                    异常);
+            }
+        }
     }
 }

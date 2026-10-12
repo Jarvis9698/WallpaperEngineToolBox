@@ -204,7 +204,8 @@ public sealed class 缩略图加载器 : IDisposable
     {
         try
         {
-            using FileStream 流 = File.OpenRead(路径);
+            // 共享方式给足（ReadWrite + Delete）：解码是短时的，但别在这期间把文件锁成「别人不能写 / 删」（同《文件动图源》）
+            using FileStream 流 = new(路径, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
             Bitmap 图 = Bitmap.DecodeToWidth(流, 实际宽);
             Interlocked.Increment(ref _已解码次数);
             return 图;

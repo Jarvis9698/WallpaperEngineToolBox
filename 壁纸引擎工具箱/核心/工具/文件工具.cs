@@ -69,7 +69,7 @@ public static class 文件工具
                         catch (Exception 异常)
                         {
                             string 原因 = 异常 is COMException 通讯异常
-                                ? $"回收站操作失败（HRESULT 0x{通讯异常.HResult:X8}）：{通讯异常.Message}"
+                                ? 取回收站失败原因(通讯异常)
                                 : 异常.Message;
 
                             失败项.Add((路径, 原因));
@@ -95,6 +95,26 @@ public static class 文件工具
 
             return new 文件操作结果(成功数, 失败项);
         }, 令牌);
+    }
+
+    /// <summary>
+    /// 把回收站失败的 HRESULT 翻成人能看懂的一句话（认不出就把原始码原样写出来，别吞掉线索）
+    /// </summary>
+    /// <param name="异常">回收站操作抛出的 COM 异常</param>
+    private static string 取回收站失败原因(COMException 异常)
+    {
+        string 说明 = 异常.HResult switch
+        {
+            unchecked((int)0x80070020) => "文件正被占用（可能被本程序的动图 / 预览图，或资源管理器占着）",
+            unchecked((int)0x80070005) => "没有权限（目标只读，或需要管理员）",
+            unchecked((int)0x80070003) => "路径不存在（可能刚被别处删掉 / 改名）",
+            unchecked((int)0x80270028) => "系统拒绝了这次回收站操作（最常见原因：目标被占用；其次：该盘的回收站不可用）",
+            _ => "",
+        };
+
+        return 说明.Length == 0
+            ? $"回收站操作失败（HRESULT 0x{异常.HResult:X8}）：{异常.Message}"
+            : $"回收站操作失败：{说明}（HRESULT 0x{异常.HResult:X8}）";
     }
 
     /// <summary>

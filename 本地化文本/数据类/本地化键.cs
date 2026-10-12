@@ -415,6 +415,14 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 操作_完成内容 = "工具箱:操作_完成内容";
         /// <summary>「工具箱:操作_取消内容」= 已取消：完成 {0} / 共 {1}</summary>
         public const string 操作_取消内容 = "工具箱:操作_取消内容";
+        /// <summary>「工具箱:操作_成功标题」= {0}成功</summary>
+        public const string 操作_成功标题 = "工具箱:操作_成功标题";
+        /// <summary>「工具箱:操作_失败标题」= {0}失败</summary>
+        public const string 操作_失败标题 = "工具箱:操作_失败标题";
+        /// <summary>「工具箱:操作_取消标题」= {0}已取消</summary>
+        public const string 操作_取消标题 = "工具箱:操作_取消标题";
+        /// <summary>「工具箱:操作_文件被占用」= 目标文件被占用，无法覆盖：{0}（{1}）</summary>
+        public const string 操作_文件被占用 = "工具箱:操作_文件被占用";
         /// <summary>「工具箱:操作_删除_确认内容」= 确定把已勾选的 {0} 个壁纸移入回收站吗？移动后可从回收站恢复。</summary>
         public const string 操作_删除_确认内容 = "工具箱:操作_删除_确认内容";
         /// <summary>「工具箱:操作_添加到官方备份_确认内容」= 确定把已勾选的 {0} 个壁纸复制到官方备份目录吗？同名的旧备份会先移入回收站。</summary>
