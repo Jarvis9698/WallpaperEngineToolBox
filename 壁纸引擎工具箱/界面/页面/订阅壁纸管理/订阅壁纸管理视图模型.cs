@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using _壁纸引擎工具箱.核心;
 using _壁纸引擎工具箱.核心.界面;
+using _壁纸引擎工具箱.本地化文本;
 using _壁纸引擎工具箱.数据结构;
 
 namespace _壁纸引擎工具箱.界面;
@@ -50,4 +51,8 @@ internal sealed partial class 订阅壁纸管理视图模型 : ObservableObject
 
         await 备份操作.添加_异步(壁纸墙.仓库, 目标);
     }
+
+    /// <summary>工具条快捷入口：跳到《目录清理》页（页面里可以按仓库筛选）</summary>
+    [RelayCommand]
+    private static void 去清理() => 界面导航.请求打开页面(本地化键_工具箱.导航_目录清理);
 }

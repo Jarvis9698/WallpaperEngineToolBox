@@ -40,7 +40,10 @@
                         Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_删除}}"
                         IsEnabled="{Binding 壁纸墙.若有勾选}"
                         ToolTip.Tip="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_删除_提示}}" />
-                </StackPanel>
+                                    <Button
+                        Command="{Binding 去清理Command}"
+                        Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.目录清理_快捷入口}}" />
+</StackPanel>
             </local:壁纸墙.底部操作>
         </local:壁纸墙>
     </Grid>

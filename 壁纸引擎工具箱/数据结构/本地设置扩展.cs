@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using _壁纸引擎工具箱.数据结构;
+
 namespace _壁纸引擎工具箱.核心.本地设置系统;
 
 /// <summary>
@@ -23,4 +26,10 @@ public partial class 本地设置
 
     /// <summary>左侧导航是否收纳（true = 只显示图标；界面上的收纳按钮切换后即时落盘，重启保持上次状态）</summary>
     public bool 导航收纳 { get; set; }
+
+    /// <summary>
+    /// 目录清理的白名单（用户点过「保留」的目录；键 = 仓库 + 目录名）
+    /// <para>默认从候选列隐藏，页面上的「包含已保留项」筛选打开后照常显示、可勾选删除（不是免死金牌）</para>
+    /// </summary>
+    public List<清理白名单项> 清理白名单 { get; set; } = new();
 }

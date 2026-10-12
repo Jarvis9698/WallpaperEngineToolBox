@@ -49,6 +49,7 @@ internal partial class 工具箱根视图模型 : ObservableObject
         页条目集.Add(new 页条目(本地化键_工具箱.导航_官方备份管理, () => new 官方备份管理视图模型(), 获取图标("SemiIconCloud")));
         页条目集.Add(new 页条目(本地化键_工具箱.导航_解包壁纸管理, () => new 解包壁纸管理视图模型(), 获取图标("SemiIconBox")));
         页条目集.Add(new 页条目(本地化键_工具箱.导航_差异变更, () => new 差异变更视图模型(), 获取图标("SemiIconSync")));
+        页条目集.Add(new 页条目(本地化键_工具箱.导航_目录清理, () => new 目录清理视图模型(), 获取图标("SemiIconDelete")));
 
         当前页条目 = 页条目集[0];
 

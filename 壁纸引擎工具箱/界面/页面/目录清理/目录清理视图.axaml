@@ -1,0 +1,251 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱.界面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    xmlns:u="https://irihi.tech/ursa"
+    xmlns:扩展="clr-namespace:_壁纸引擎工具箱.扩展.界面"
+    mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="560"
+    x:Class="_壁纸引擎工具箱.界面.目录清理视图"
+    x:DataType="local:目录清理视图模型"
+    x:CompileBindings="True"
+    >
+    <UserControl.Resources>
+        <!-- 一行：勾选框（只展示，勾选走右键）+ 缩略图 + 名称 / 仓库 / 徽标 / 大小 / 时间 -->
+        <DataTemplate x:Key="清理行模板" x:DataType="local:清理行">
+            <Grid
+                Background="Transparent"
+                ColumnDefinitions="Auto,Auto,*"
+                ColumnSpacing="8"
+                AttachedToVisualTree="当行进入视口"
+                DoubleTapped="当行双击">
+                <CheckBox
+                    Grid.Column="0"
+                    VerticalAlignment="Center"
+                    IsChecked="{Binding 是否勾选, Mode=TwoWay}"
+                    IsHitTestVisible="False"
+                    Focusable="False"
+                    IsTabStop="False" />
+                <Border
+                    Grid.Column="1"
+                    Width="44" Height="44"
+                    VerticalAlignment="Center"
+                    Background="{DynamicResource SemiColorFill1}"
+                    ClipToBounds="True"
+                    CornerRadius="6">
+                    <Image Source="{Binding 缩略图}" Stretch="UniformToFill" />
+                </Border>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="1">
+                    <TextBlock Text="{Binding 名称}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock FontSize="12" Opacity="0.6" Text="{Binding 仓库文本}" TextTrimming="CharacterEllipsis" />
+                    <ItemsControl ItemsSource="{Binding 徽标集}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel ItemSpacing="6" LineSpacing="1" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock FontSize="12" Opacity="0.75" Text="{Binding}" TextWrapping="Wrap" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock FontSize="12" Opacity="0.6" Text="{Binding 大小文本}" />
+                    <TextBlock FontSize="12" Opacity="0.6" Text="{Binding 时间文本}" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Panel>
+        <Grid Margin="10,0,0,0" RowDefinitions="Auto,*" RowSpacing="8">
+            <StackPanel Grid.Row="0" Spacing="4">
+                <TextBlock FontSize="20" FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.目录清理_标题}}" />
+                <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.目录清理_说明}}" />
+
+                <!-- 容器目录警告（配错目录的信号；这些目录不进候选列） -->
+                <Border
+                    Padding="12,8"
+                    Background="{DynamicResource SemiColorFill0}"
+                    BorderBrush="{DynamicResource SemiColorWarning}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    IsVisible="{Binding 若容器警告}">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Foreground="{DynamicResource SemiColorWarning}"
+                            Text="{Binding 容器警告文本}"
+                            TextWrapping="Wrap" />
+                        <Button Command="{Binding 去设置Command}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_去设置}}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,204" ColumnSpacing="10">
+                <!-- 左列：三列（三个档）+ 工具条 -->
+                <Grid Grid.Column="0" RowDefinitions="*,Auto" RowSpacing="10">
+                    <Grid Grid.Row="0" ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <Border
+                            Background="{DynamicResource SemiColorFill0}"
+                            BorderBrush="{DynamicResource SemiColorBorder}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            ClipToBounds="True">
+                            <Grid Margin="8,8,8,6" RowDefinitions="Auto,Auto,*" RowSpacing="6">
+                                <TextBlock FontWeight="SemiBold" HorizontalAlignment="Center" Text="{Binding 三栏[0].标题^}" />
+                                <StackPanel Grid.Row="1" HorizontalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                                    <Button Command="{Binding 三栏[0].全选Command}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_全选}}" />
+                                    <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 三栏[0].合计文本^}" />
+                                    <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 三栏[0].已选文本^}" />
+                                </StackPanel>
+                                <ListBox
+                                    x:Name="建议列"
+                                    Grid.Row="2"
+                                    ItemsSource="{Binding 三栏[0].条目集}"
+                                    ItemTemplate="{StaticResource 清理行模板}"
+                                    SelectedItem="{Binding 三栏[0].当前选中, Mode=TwoWay}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.Styles>
+                                        <Style Selector="ListBoxItem">
+                                            <Setter Property="Padding" Value="4,3" />
+                                            <Setter Property="MinHeight" Value="0" />
+                                            <Setter Property="CornerRadius" Value="6" />
+                                        </Style>
+                                        <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+                                            <Setter Property="Background" Value="{DynamicResource SemiColorText3}" />
+                                        </Style>
+                                        <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                            <Setter Property="Background" Value="{DynamicResource SemiColorText3}" />
+                                        </Style>
+                                    </ListBox.Styles>
+                                </ListBox>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Column="1" Background="{DynamicResource SemiColorFill0}" BorderBrush="{DynamicResource SemiColorBorder}" BorderThickness="1" CornerRadius="8" ClipToBounds="True">
+                            <Grid Margin="8,8,8,6" RowDefinitions="Auto,Auto,*" RowSpacing="6">
+                                <TextBlock FontWeight="SemiBold" HorizontalAlignment="Center" Text="{Binding 三栏[1].标题^}" />
+                                <StackPanel Grid.Row="1" HorizontalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                                    <Button Command="{Binding 三栏[1].全选Command}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_全选}}" />
+                                    <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 三栏[1].合计文本^}" />
+                                    <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 三栏[1].已选文本^}" />
+                                </StackPanel>
+                                <ListBox
+                                    x:Name="待确认列"
+                                    Grid.Row="2"
+                                    ItemsSource="{Binding 三栏[1].条目集}"
+                                    ItemTemplate="{StaticResource 清理行模板}"
+                                    SelectedItem="{Binding 三栏[1].当前选中, Mode=TwoWay}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.Styles>
+                                        <Style Selector="ListBoxItem">
+                                            <Setter Property="Padding" Value="4,3" />
+                                            <Setter Property="MinHeight" Value="0" />
+                                            <Setter Property="CornerRadius" Value="6" />
+                                        </Style>
+                                        <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+                                            <Setter Property="Background" Value="{DynamicResource SemiColorText3}" />
+                                        </Style>
+                                    </ListBox.Styles>
+                                </ListBox>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Column="2" Background="{DynamicResource SemiColorFill0}" BorderBrush="{DynamicResource SemiColorBorder}" BorderThickness="1" CornerRadius="8" ClipToBounds="True">
+                            <Grid Margin="8,8,8,6" RowDefinitions="Auto,Auto,*" RowSpacing="6">
+                                <TextBlock FontWeight="SemiBold" HorizontalAlignment="Center" Text="{Binding 三栏[2].标题^}" />
+                                <StackPanel Grid.Row="1" HorizontalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                                    <Button Command="{Binding 三栏[2].全选Command}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_全选}}" />
+                                    <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 三栏[2].合计文本^}" />
+                                    <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 三栏[2].已选文本^}" />
+                                </StackPanel>
+                                <ListBox
+                                    x:Name="只提示列"
+                                    Grid.Row="2"
+                                    ItemsSource="{Binding 三栏[2].条目集}"
+                                    ItemTemplate="{StaticResource 清理行模板}"
+                                    SelectedItem="{Binding 三栏[2].当前选中, Mode=TwoWay}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.Styles>
+                                        <Style Selector="ListBoxItem">
+                                            <Setter Property="Padding" Value="4,3" />
+                                            <Setter Property="MinHeight" Value="0" />
+                                            <Setter Property="CornerRadius" Value="6" />
+                                        </Style>
+                                        <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+                                            <Setter Property="Background" Value="{DynamicResource SemiColorText3}" />
+                                        </Style>
+                                    </ListBox.Styles>
+                                </ListBox>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- 工具条：仓库筛选 · 白名单筛选 · 重新扫描 · 保留所选 · 移出白名单 · 移入回收站 -->
+                    <Border Grid.Row="1" Padding="12,10" Background="{DynamicResource SemiColorFill0}" CornerRadius="8">
+                        <WrapPanel ItemSpacing="16" LineSpacing="6">
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <TextBlock VerticalAlignment="Center" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.目录清理_仓库}}" />
+                                <扩展:选项下拉框 MinWidth="120" ItemsSource="{Binding 仓库选项}" 选中值="{Binding 选中仓库}" />
+                            </StackPanel>
+                            <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.目录清理_包含已保留}}" IsChecked="{Binding 若包含已保留}" />
+                            <Button Command="{Binding 重新扫描_异步Command}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.目录清理_重新扫描}}" />
+                            <Button
+                                Command="{Binding 保留所选_异步Command}"
+                                Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.目录清理_保留所选}}"
+                                IsEnabled="{Binding 若有勾选}" />
+                            <Button
+                                Command="{Binding 移出白名单_异步Command}"
+                                Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.目录清理_移出白名单}}"
+                                IsEnabled="{Binding 若有勾选}" />
+                            <Button
+                                Classes="Warning"
+                                Command="{Binding 移入回收站_异步Command}"
+                                Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.目录清理_操作_移入回收站}}"
+                                IsEnabled="{Binding 若有勾选}" />
+                        </WrapPanel>
+                    </Border>
+                </Grid>
+
+                <!-- 信息列：详情 + 提示 -->
+                <Grid Grid.Column="1" RowDefinitions="*,Auto" RowSpacing="10">
+                    <Border Grid.Row="0" Padding="12" Background="{DynamicResource SemiColorFill0}" BorderBrush="{DynamicResource SemiColorBorder}" BorderThickness="1" CornerRadius="8">
+                        <StackPanel HorizontalAlignment="Center" Spacing="10">
+                            <TextBlock FontWeight="SemiBold" HorizontalAlignment="Center" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.目录清理_详情_标题}}" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Opacity="0.75"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap"
+                                Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.目录清理_详情_未选择}}"
+                                IsVisible="{Binding !当前详情, Converter={x:Static ObjectConverters.IsNull}}" />
+                            <StackPanel Spacing="6" IsVisible="{Binding 当前详情, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <TextBlock FontWeight="SemiBold" HorizontalAlignment="Center" Text="{Binding 当前详情.名称}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情路径文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情内容文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情文件数文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情最大文件文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情时间文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情保留文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <Button HorizontalAlignment="Center" Command="{Binding 打开所选目录Command}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.目录清理_快捷入口}}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="1" Padding="12,10" Background="{DynamicResource SemiColorFill0}" CornerRadius="8">
+                        <StackPanel HorizontalAlignment="Center" Spacing="6">
+                            <TextBlock FontWeight="SemiBold" HorizontalAlignment="Center" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_提示_标题}}" />
+                            <TextBlock FontSize="12" Opacity="0.6" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.目录清理_提示}}" TextAlignment="Center" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- 遮罩式扫描：宿主只覆盖本页内容（导航栏在外，仍可切页） -->
+        <u:OverlayDialogHost HostId="目录清理内容层级" />
+    </Panel>
+</UserControl>
