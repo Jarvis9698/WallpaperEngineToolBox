@@ -28,7 +28,7 @@
     </UserControl.Styles>
 
     <ScrollViewer>
-        <StackPanel Margin="10,0,0,0" Spacing="16">
+        <StackPanel x:Name="内容列" Margin="10,0,0,0" Spacing="16">
             <!-- 标题 + 简介 + 版本 -->
             <StackPanel Spacing="4">
                 <TextBlock
@@ -39,8 +39,10 @@
                 <TextBlock Opacity="0.6" Text="{Binding 版本^}" />
             </StackPanel>
 
-            <!-- 功能概念图：两大区（Wallpaper Engine 显示的壁纸 / 储存在本地的壁纸）+ 四个仓库 + 之间的操作 -->
+            <!-- 功能概念图：两大区（Wallpaper Engine 显示的壁纸 / 储存在本地的壁纸）+ 四个仓库 + 之间的操作
+                 右边距由代码后置按卡片行断行后的右缘动态对齐（见 主页视图.axaml.cs 当内容列尺寸变化） -->
             <Border
+                x:Name="概念图面板"
                 Padding="16"
                 Background="{DynamicResource SemiColorFill0}"
                 CornerRadius="8">
