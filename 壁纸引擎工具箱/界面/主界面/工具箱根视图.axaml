@@ -60,7 +60,7 @@
                  注意：不能用 Ursa 的 NavMenu.CanToggle —— 它挂在 PointerPressed 上，放在 NavMenu.Header 里的按钮实测收不到（点击无反应），改由视图代码后置处理 Click -->
             <u:NavMenu
                 x:Name="导航菜单"
-                ExpandWidth="204"
+                ExpandWidth="180"
                 CollapseWidth="40"
                 IsHorizontalCollapsed="{Binding 若导航收纳, Mode=TwoWay}"
                 ItemsSource="{Binding 页条目集}"
