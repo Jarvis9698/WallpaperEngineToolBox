@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
+using _壁纸引擎工具箱.核心;
 using _壁纸引擎工具箱.核心.本地化系统;
 using _壁纸引擎工具箱.数据结构;
 
@@ -43,6 +44,21 @@ internal sealed partial class 差异栏条目 : ObservableObject
 
     /// <summary>壁纸类型显示文本（首字母大写，缺失给占位符；见《壁纸.类型显示文本》）</summary>
     public string 类型文本 => 差异.壁纸.类型显示文本;
+
+    /// <summary>类型标签配色（一种类型一种颜色；给 XAML 的条件类用）</summary>
+    public bool 若类型蓝 => 类型配色.若蓝(差异.壁纸.类型);
+
+    /// <inheritdoc cref="若类型蓝" />
+    public bool 若类型绿 => 类型配色.若绿(差异.壁纸.类型);
+
+    /// <inheritdoc cref="若类型蓝" />
+    public bool 若类型橙 => 类型配色.若橙(差异.壁纸.类型);
+
+    /// <inheritdoc cref="若类型蓝" />
+    public bool 若类型紫 => 类型配色.若紫(差异.壁纸.类型);
+
+    /// <inheritdoc cref="若类型蓝" />
+    public bool 若类型灰 => 类型配色.若灰(差异.壁纸.类型);
 
     /// <summary>来源文字（订阅 / 官方备份 / 本地备份，随当前语言）</summary>
     public string 来源文本 { get; }

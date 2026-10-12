@@ -125,13 +125,23 @@
                                     TextAlignment="Center"
                                     TextWrapping="Wrap" />
                                 <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情大小文本}" TextAlignment="Center" TextWrapping="Wrap" />
-                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情分级文本^}" TextAlignment="Center" TextWrapping="Wrap" />
-                                <!-- 壁纸类型：Semi《TagLabel》的纯色（Solid）标签（与壁纸墙的信息面板统一；2026-10-12） -->
-                                <Label
+                                <!-- 分级 + 类型同一行：分级在左、类型标签在右（一种类型一种颜色；与壁纸墙的信息面板统一） -->
+                                <StackPanel
                                     HorizontalAlignment="Center"
-                                    Classes="Solid Blue"
-                                    Content="{Binding 详情条目.类型文本}"
-                                    Theme="{DynamicResource TagLabel}" />
+                                    Orientation="Horizontal"
+                                    Spacing="6">
+                                    <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 详情分级文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                                    <Label
+                                        VerticalAlignment="Center"
+                                        Theme="{DynamicResource TagLabel}"
+                                        Classes="Solid"
+                                        Classes.Blue="{Binding 详情条目.若类型蓝}"
+                                        Classes.Green="{Binding 详情条目.若类型绿}"
+                                        Classes.Orange="{Binding 详情条目.若类型橙}"
+                                        Classes.Purple="{Binding 详情条目.若类型紫}"
+                                        Classes.Grey="{Binding 详情条目.若类型灰}"
+                                        Content="{Binding 详情条目.类型文本}" />
+                                </StackPanel>
                                 <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情来源文本^}" TextAlignment="Center" TextWrapping="Wrap" />
                                 <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情时间文本^}" TextAlignment="Center" TextWrapping="Wrap" />
                             </StackPanel>

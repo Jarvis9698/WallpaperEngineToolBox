@@ -1,6 +1,7 @@
 using Avalonia.Labs.Gif;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
+using _壁纸引擎工具箱.核心;
 using _壁纸引擎工具箱.核心.本地化系统;
 using _壁纸引擎工具箱.本地化文本;
 using _壁纸引擎工具箱.数据结构;
@@ -46,6 +47,21 @@ internal sealed partial class 壁纸墙条目 : ObservableObject
 
     /// <summary>类型文本（缺失时显示占位符；真实数据的 type 大小写不统一，统一成「首字母大写」——见《壁纸.类型显示文本》）</summary>
     public string 类型文本 => 数据.类型显示文本;
+
+    /// <summary>类型标签配色（一种类型一种颜色；给 XAML 的条件类用）</summary>
+    public bool 若类型蓝 => 类型配色.若蓝(数据.类型);
+
+    /// <inheritdoc cref="若类型蓝" />
+    public bool 若类型绿 => 类型配色.若绿(数据.类型);
+
+    /// <inheritdoc cref="若类型蓝" />
+    public bool 若类型橙 => 类型配色.若橙(数据.类型);
+
+    /// <inheritdoc cref="若类型蓝" />
+    public bool 若类型紫 => 类型配色.若紫(数据.类型);
+
+    /// <inheritdoc cref="若类型蓝" />
+    public bool 若类型灰 => 类型配色.若灰(数据.类型);
 
     /// <summary>是否勾选（批量操作的对象；右键切换）</summary>
     [ObservableProperty]
