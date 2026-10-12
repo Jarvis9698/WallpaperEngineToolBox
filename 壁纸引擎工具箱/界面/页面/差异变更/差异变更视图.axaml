@@ -126,7 +126,12 @@
                                     TextWrapping="Wrap" />
                                 <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情大小文本}" TextAlignment="Center" TextWrapping="Wrap" />
                                 <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情分级文本^}" TextAlignment="Center" TextWrapping="Wrap" />
-                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情类型文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <!-- 壁纸类型：Semi《TagLabel》的纯色（Solid）标签（与壁纸墙的信息面板统一；2026-10-12） -->
+                                <Label
+                                    HorizontalAlignment="Center"
+                                    Classes="Solid Blue"
+                                    Content="{Binding 详情条目.类型文本}"
+                                    Theme="{DynamicResource TagLabel}" />
                                 <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情来源文本^}" TextAlignment="Center" TextWrapping="Wrap" />
                                 <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情时间文本^}" TextAlignment="Center" TextWrapping="Wrap" />
                             </StackPanel>

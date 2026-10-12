@@ -41,6 +41,9 @@ internal sealed partial class 差异栏条目 : ObservableObject
     /// <summary>壁纸名称</summary>
     public string 名称 => 差异.壁纸.名称;
 
+    /// <summary>壁纸类型显示文本（首字母大写，缺失给占位符；见《壁纸.类型显示文本》）</summary>
+    public string 类型文本 => 差异.壁纸.类型显示文本;
+
     /// <summary>来源文字（订阅 / 官方备份 / 本地备份，随当前语言）</summary>
     public string 来源文本 { get; }
 

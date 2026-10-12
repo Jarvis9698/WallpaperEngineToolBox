@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text.Json.Serialization;
 
@@ -48,6 +49,27 @@ public class 壁纸
     /// <summary>预览图完整路径（文件名缺失时为空串）</summary>
     public string 预览图完整路径
         => string.IsNullOrEmpty(预览图文件名) ? string.Empty : Path.Combine(目录路径, 预览图文件名);
+
+    /// <summary>
+    /// 类型显示文本：统一成「首字母大写」的词 —— project.json 里的 <c>type</c> 大小写不统一（web / Web / WEB），
+    /// 界面上统一成「Web」这种看着舒服的写法；缺失时给占位符「—」
+    /// <para>多个词的（极少见）按空格拆开，各自首字母大写、其余小写</para>
+    /// </summary>
+    public string 类型显示文本
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(类型))
+                return "—";
+
+            List<string> 规范词 = new();
+
+            foreach (string 词 in 类型.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries))
+                规范词.Add(词.Length == 1 ? 词.ToUpperInvariant() : char.ToUpperInvariant(词[0]) + 词[1..].ToLowerInvariant());
+
+            return string.Join(" ", 规范词);
+        }
+    }
 
     /// <summary>
     /// 目录大小文本，自带单位（B / KB / MB / GB），保留一位小数

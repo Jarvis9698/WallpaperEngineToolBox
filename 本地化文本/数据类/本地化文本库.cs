@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(207)
+                ["工具箱"] = () => new Dictionary<string, string>(206)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -217,7 +217,6 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:壁纸墙_详情_标题"] = "壁纸信息",
                     ["工具箱:壁纸墙_提示_标题"] = "提示",
                     ["工具箱:壁纸墙_详情_未选择"] = "未选择壁纸",
-                    ["工具箱:壁纸墙_详情_类型"] = "壁纸类型：{0}",
                     ["工具箱:壁纸墙_目录不存在标题"] = "打开目录失败",
                     ["工具箱:壁纸墙_目录不存在内容"] = "目录不存在或已被移动：{0}",
                     ["工具箱:壁纸墙_提示"] = "左键选择，右键勾选，Shift+右键范围勾选，Ctrl+右键范围取消，双击打开目录。",
@@ -275,7 +274,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(207)
+                ["工具箱"] = () => new Dictionary<string, string>(206)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -457,7 +456,6 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:壁纸墙_详情_标题"] = "Wallpaper info",
                     ["工具箱:壁纸墙_提示_标题"] = "Tips",
                     ["工具箱:壁纸墙_详情_未选择"] = "No wallpaper selected",
-                    ["工具箱:壁纸墙_详情_类型"] = "Type: {0}",
                     ["工具箱:壁纸墙_目录不存在标题"] = "Cannot open the folder",
                     ["工具箱:壁纸墙_目录不存在内容"] = "The folder does not exist or has been moved: {0}",
                     ["工具箱:壁纸墙_提示"] = "Left-click selects, right-click checks, Shift+right-click checks a range, Ctrl+right-click unchecks a range, double-click opens the folder.",
@@ -515,7 +513,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(207)
+                ["工具箱"] = () => new Dictionary<string, string>(206)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -697,7 +695,6 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:壁纸墙_详情_标题"] = "壁紙情報",
                     ["工具箱:壁纸墙_提示_标题"] = "ヒント",
                     ["工具箱:壁纸墙_详情_未选择"] = "壁紙が選択されていません",
-                    ["工具箱:壁纸墙_详情_类型"] = "種類：{0}",
                     ["工具箱:壁纸墙_目录不存在标题"] = "フォルダーを開けません",
                     ["工具箱:壁纸墙_目录不存在内容"] = "フォルダーが存在しないか、移動されています：{0}",
                     ["工具箱:壁纸墙_提示"] = "左クリックで選択、右クリックでチェック、Shift＋右クリックで範囲チェック、Ctrl＋右クリックで範囲解除、ダブルクリックでフォルダーを開きます。",

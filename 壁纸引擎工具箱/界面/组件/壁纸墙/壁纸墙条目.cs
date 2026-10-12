@@ -44,8 +44,8 @@ internal sealed partial class 壁纸墙条目 : ObservableObject
     /// <summary>分级词条键（详情面板用）</summary>
     public string 分级词条键 => 年龄分级常量.转换为词条键(数据.年龄分级);
 
-    /// <summary>类型文本（缺失时显示占位符；真实数据的 type 大小写不统一，这里统一小写显示）</summary>
-    public string 类型文本 => string.IsNullOrWhiteSpace(数据.类型) ? "—" : 数据.类型.Trim().ToLowerInvariant();
+    /// <summary>类型文本（缺失时显示占位符；真实数据的 type 大小写不统一，统一成「首字母大写」——见《壁纸.类型显示文本》）</summary>
+    public string 类型文本 => 数据.类型显示文本;
 
     /// <summary>是否勾选（批量操作的对象；右键切换）</summary>
     [ObservableProperty]

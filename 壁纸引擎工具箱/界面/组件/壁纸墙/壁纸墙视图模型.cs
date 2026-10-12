@@ -45,7 +45,6 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     private readonly 可观察文本 _合计文本;
     private readonly 可观察文本 _已选文本;
     private readonly 可观察文本 _空态文本;
-    private readonly 可观察文本 _详情类型文本;
     private readonly 可观察文本 _详情分级文本;
     private readonly 进度条对话框模型 _加载框;
 
@@ -66,7 +65,6 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
         _合计文本 = new 可观察文本(() => 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_合计, 条目集.Count));
         _已选文本 = new 可观察文本(() => 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_已选, 已选数));
         _空态文本 = new 可观察文本(取空态文本);
-        _详情类型文本 = new 可观察文本(() => 当前详情条目 is null ? "" : 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_详情_类型, 当前详情条目.类型文本));
         _详情分级文本 = new 可观察文本(() => 当前详情条目 is null ? "" : 本地化管理器.获取本地化文本(当前详情条目.分级词条键));
 
         壁纸管理器.实例.当仓库内容变化.订阅(当仓库内容变化);
@@ -107,8 +105,6 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     /// <summary>空态文本（未配置目录 / 空目录 / 加载失败）</summary>
     public IObservable<string?> 空态文本 => _空态文本;
 
-    /// <summary>详情面板：壁纸类型行</summary>
-    public IObservable<string?> 详情类型文本 => _详情类型文本;
 
     /// <summary>详情面板：分级行</summary>
     public IObservable<string?> 详情分级文本 => _详情分级文本;
@@ -669,7 +665,6 @@ internal sealed partial class 壁纸墙视图模型 : ObservableObject
     partial void On当前详情条目Changed(壁纸墙条目? value)
     {
         OnPropertyChanged(nameof(若已选详情));
-        _详情类型文本.刷新();
         _详情分级文本.刷新();
     }
 

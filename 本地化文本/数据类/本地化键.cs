@@ -369,8 +369,6 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 壁纸墙_提示_标题 = "工具箱:壁纸墙_提示_标题";
         /// <summary>「工具箱:壁纸墙_详情_未选择」= 未选择壁纸</summary>
         public const string 壁纸墙_详情_未选择 = "工具箱:壁纸墙_详情_未选择";
-        /// <summary>「工具箱:壁纸墙_详情_类型」= 壁纸类型：{0}</summary>
-        public const string 壁纸墙_详情_类型 = "工具箱:壁纸墙_详情_类型";
         /// <summary>「工具箱:壁纸墙_目录不存在标题」= 打开目录失败</summary>
         public const string 壁纸墙_目录不存在标题 = "工具箱:壁纸墙_目录不存在标题";
         /// <summary>「工具箱:壁纸墙_目录不存在内容」= 目录不存在或已被移动：{0}</summary>

@@ -1,4 +1,4 @@
-// 工具箱词条：壁纸引擎工具箱的界面文案（改表后构建会自动导表）,,,
+﻿// 工具箱词条：壁纸引擎工具箱的界面文案（改表后构建会自动导表）,,,
 文本标识,中文,英文,日文,备注
 工具箱:导航标题,功能导航,Navigation,ナビゲーション,
 工具箱:导航_主页,主页,Home,ホーム,
@@ -180,7 +180,6 @@
 工具箱:壁纸墙_详情_标题,壁纸信息,Wallpaper info,壁紙情報,
 工具箱:壁纸墙_提示_标题,提示,Tips,ヒント,
 工具箱:壁纸墙_详情_未选择,未选择壁纸,No wallpaper selected,壁紙が選択されていません,
-工具箱:壁纸墙_详情_类型,壁纸类型：{0},Type: {0},種類：{0},
 工具箱:壁纸墙_目录不存在标题,打开目录失败,Cannot open the folder,フォルダーを開けません,
 工具箱:壁纸墙_目录不存在内容,目录不存在或已被移动：{0},The folder does not exist or has been moved: {0},フォルダーが存在しないか、移動されています：{0},
 工具箱:壁纸墙_提示,左键选择，右键勾选，Shift+右键范围勾选，Ctrl+右键范围取消，双击打开目录。,"Left-click selects, right-click checks, Shift+right-click checks a range, Ctrl+right-click unchecks a range, double-click opens the folder.",左クリックで選択、右クリックでチェック、Shift＋右クリックで範囲チェック、Ctrl＋右クリックで範囲解除、ダブルクリックでフォルダーを開きます。,旧版 Tips 原文照搬

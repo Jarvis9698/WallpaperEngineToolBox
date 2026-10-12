@@ -40,7 +40,6 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
     private readonly 可观察文本 _详情来源文本;
     private readonly 可观察文本 _详情时间文本;
     private readonly 可观察文本 _详情分级文本;
-    private readonly 可观察文本 _详情类型文本;
     private CancellationTokenSource? _本页取消;
 
     public 差异变更视图模型()
@@ -56,10 +55,6 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
         _详情分级文本 = new 可观察文本(() => 详情条目 is null
             ? ""
             : 本地化管理器.获取本地化文本(年龄分级常量.转换为词条键(详情条目.差异.壁纸.年龄分级)));
-
-        _详情类型文本 = new 可观察文本(() => 详情条目 is null
-            ? ""
-            : 本地化管理器.获取本地化文本(本地化键_工具箱.壁纸墙_详情_类型, 详情条目.差异.壁纸.类型));
 
         _未就绪文本 = new 可观察文本(取未就绪文本);
 
@@ -115,8 +110,6 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
     /// <summary>详情：分级</summary>
     public IObservable<string?> 详情分级文本 => _详情分级文本;
 
-    /// <summary>详情：壁纸类型</summary>
-    public IObservable<string?> 详情类型文本 => _详情类型文本;
 
     /// <summary>详情：目录大小</summary>
     public string 详情大小文本
@@ -370,7 +363,6 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
         _详情来源文本.刷新();
         _详情时间文本.刷新();
         _详情分级文本.刷新();
-        _详情类型文本.刷新();
         _ = 加载详情图_异步(value);
     }
 
