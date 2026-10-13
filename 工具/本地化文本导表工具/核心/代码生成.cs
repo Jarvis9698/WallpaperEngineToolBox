@@ -165,7 +165,7 @@ namespace 本地化文本导表工具.核心
         /// </summary>
         private static string 转义Xml文本(string 文本)
         {
-            return 文本.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;");
+            return 文本.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("\r", "").Replace("\n", " ");
         }
 
         /// <summary>

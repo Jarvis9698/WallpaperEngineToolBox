@@ -224,13 +224,23 @@
                                 IsVisible="{Binding !当前详情, Converter={x:Static ObjectConverters.IsNull}}" />
                             <StackPanel Spacing="6" IsVisible="{Binding 当前详情, Converter={x:Static ObjectConverters.IsNotNull}}">
                                 <TextBlock FontWeight="SemiBold" HorizontalAlignment="Center" Text="{Binding 当前详情.名称}" TextAlignment="Center" TextWrapping="Wrap" />
-                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情路径文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <ItemsControl HorizontalAlignment="Center" ItemsSource="{Binding 当前详情.徽标集}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel ItemSpacing="6" LineSpacing="1" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock FontSize="12" Opacity="0.75" Text="{Binding}" TextWrapping="Wrap" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
                                 <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情内容文本^}" TextAlignment="Center" TextWrapping="Wrap" />
                                 <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情文件数文本^}" TextAlignment="Center" TextWrapping="Wrap" />
                                 <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情最大文件文本^}" TextAlignment="Center" TextWrapping="Wrap" />
                                 <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情时间文本^}" TextAlignment="Center" TextWrapping="Wrap" />
                                 <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情保留文本^}" TextAlignment="Center" TextWrapping="Wrap" />
-                                <Button HorizontalAlignment="Center" Command="{Binding 打开所选目录Command}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.目录清理_快捷入口}}" />
                             </StackPanel>
                         </StackPanel>
                     </Border>

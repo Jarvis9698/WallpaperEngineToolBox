@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -9,6 +9,7 @@ namespace 本地化文本导表工具.核心
     /// 表格读取
     /// <para>解析 CSV：UTF-8，// 开头为注释行，支持双引号包裹含逗号的字段</para>
     /// <para>以 _ 开头的文件视为模板，不参与导表</para>
+    /// <para>字段里写 \n（反斜杠 + n）表示换行：读取时转成真正的换行符，生成物里落成 C# 的 \n 转义</para>
     /// </summary>
     internal static class 表格读取
     {
@@ -103,7 +104,7 @@ namespace 本地化文本导表工具.核心
                         continue;
 
                     string 文本 = j < 字段列表.Count ? 字段列表[j] : "";
-                    各语言文本[列名] = 文本;
+                    各语言文本[列名] = 文本.Replace("\\n", "\n");
                 }
 
                 条目列表.Add(new 文本条目

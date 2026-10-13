@@ -34,7 +34,6 @@ internal sealed partial class 目录清理视图模型 : ObservableObject, 接�
         [枚举_壁纸仓库.订阅, 枚举_壁纸仓库.本地备份, 枚举_壁纸仓库.官方备份, 枚举_壁纸仓库.解包];
 
     private readonly 进度条对话框模型 _扫描框 = new(宿主: 遮罩宿主);
-    private readonly 可观察文本 _详情路径文本;
     private readonly 可观察文本 _详情内容文本;
     private readonly 可观察文本 _详情文件数文本;
     private readonly 可观察文本 _详情最大文件文本;
@@ -45,7 +44,6 @@ internal sealed partial class 目录清理视图模型 : ObservableObject, 接�
 
     public 目录清理视图模型()
     {
-        _详情路径文本 = new 可观察文本(() => 当前详情 is null ? "" : 本地化管理器.获取本地化文本(本地化键_工具箱.目录清理_详情_路径, 当前详情.候选.目录路径));
         _详情内容文本 = new 可观察文本(() => 当前详情 is null ? "" : 本地化管理器.获取本地化文本(本地化键_工具箱.目录清理_详情_内容, 当前详情.候选.内容摘要.Length == 0 ? 本地化管理器.获取本地化文本(本地化键_工具箱.目录清理_空) : 当前详情.候选.内容摘要));
         _详情文件数文本 = new 可观察文本(() => 当前详情 is null ? "" : 本地化管理器.获取本地化文本(本地化键_工具箱.目录清理_详情_文件数, 当前详情.候选.文件数));
         _详情最大文件文本 = new 可观察文本(() => 当前详情 is null ? "" : 本地化管理器.获取本地化文本(本地化键_工具箱.目录清理_详情_最大文件, 当前详情.候选.最大文件));
@@ -110,9 +108,6 @@ internal sealed partial class 目录清理视图模型 : ObservableObject, 接�
     /// <summary>有勾选（工具条按钮的可用性）</summary>
     [ObservableProperty]
     private bool _若有勾选;
-
-    /// <summary>详情：路径</summary>
-    public IObservable<string?> 详情路径文本 => _详情路径文本;
 
     /// <summary>详情：内容摘要</summary>
     public IObservable<string?> 详情内容文本 => _详情内容文本;
@@ -228,14 +223,6 @@ internal sealed partial class 目录清理视图模型 : ObservableObject, 接�
         {
             日志.警告($"打开目录失败（已忽略）。目录<{行.候选.目录路径}>，异常信息如下:\n{异常.Message}");
         }
-    }
-
-    /// <summary>打开详情面板里那个目录</summary>
-    [RelayCommand]
-    private void 打开所选目录()
-    {
-        if (当前详情 is not null)
-            打开目录(当前详情);
     }
 
     /// <summary>取一行的缩略图（有预览图才取；由视图在行进入视口时调用）</summary>
@@ -398,7 +385,6 @@ internal sealed partial class 目录清理视图模型 : ObservableObject, 接�
 
     partial void On当前详情Changed(清理行? value)
     {
-        _详情路径文本.刷新();
         _详情内容文本.刷新();
         _详情文件数文本.刷新();
         _详情最大文件文本.刷新();
