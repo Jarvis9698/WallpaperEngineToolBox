@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(212)
+                ["工具箱"] = () => new Dictionary<string, string>(223)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -180,6 +180,17 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_壁纸墙动图"] = "壁纸墙动图",
                     ["工具箱:设置_壁纸墙动图_开"] = "卡片播放动图",
                     ["工具箱:设置_壁纸墙动图_说明"] = "关掉后卡片只显示静态预览帧（省内存 / 省 CPU）；右侧壁纸信息里的动图照常播放。",
+                    ["工具箱:设置_更新"] = "版本更新",
+                    ["工具箱:设置_更新_自动"] = "启动时自动检测更新",
+                    ["工具箱:设置_更新_说明"] = "勾选后每次启动在后台检测一次（只在发现新版本时提醒）；取消勾选则不再自动检测。",
+                    ["工具箱:设置_更新_立即检测"] = "立即检测更新",
+                    ["工具箱:设置_更新_检测中"] = "正在检测…",
+                    ["工具箱:设置_更新_已最新"] = "当前已是最新版本（{0}）",
+                    ["工具箱:设置_更新_发现新版"] = "发现新版本 {0}（当前 {1}）",
+                    ["工具箱:设置_更新_发现标题"] = "发现新版本",
+                    ["工具箱:设置_更新_发现内容"] = "最新版本 {0}（当前 {1}）。点击前往下载页。",
+                    ["工具箱:设置_更新_无发布"] = "未检测到发布信息（可能还没有发布版本，或网络不可用）",
+                    ["工具箱:设置_更新_失败"] = "检测失败（网络不可用），可稍后重试",
                     ["工具箱:设置_线程数_自动"] = "自动",
                     ["工具箱:设置_主题"] = "主题",
                     ["工具箱:设置_主题说明"] = "跟随系统，或固定为浅色 / 深色；切换即保存。",
@@ -280,7 +291,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(212)
+                ["工具箱"] = () => new Dictionary<string, string>(223)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -425,6 +436,17 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_壁纸墙动图"] = "Wallpaper wall animation",
                     ["工具箱:设置_壁纸墙动图_开"] = "Play GIF previews on cards",
                     ["工具箱:设置_壁纸墙动图_说明"] = "Turn it off to show a static preview frame on cards (saves memory and CPU); the animation in the wallpaper info panel on the right keeps playing.",
+                    ["工具箱:设置_更新"] = "Updates",
+                    ["工具箱:设置_更新_自动"] = "Check for updates on startup",
+                    ["工具箱:设置_更新_说明"] = "When enabled, checks once in the background at every startup (notifies only when a new version exists). Disable to stop automatic checks.",
+                    ["工具箱:设置_更新_立即检测"] = "Check now",
+                    ["工具箱:设置_更新_检测中"] = "Checking…",
+                    ["工具箱:设置_更新_已最新"] = "You are up to date ({0})",
+                    ["工具箱:设置_更新_发现新版"] = "New version {0} is available (current {1})",
+                    ["工具箱:设置_更新_发现标题"] = "New version available",
+                    ["工具箱:设置_更新_发现内容"] = "Latest version {0} (current {1}). Click to open the download page.",
+                    ["工具箱:设置_更新_无发布"] = "No release information found (no published version yet or the network is unavailable)",
+                    ["工具箱:设置_更新_失败"] = "Update check failed (network unavailable). Try again later.",
                     ["工具箱:设置_线程数_自动"] = "Auto",
                     ["工具箱:设置_主题"] = "Theme",
                     ["工具箱:设置_主题说明"] = "Follow the system, or force light / dark; changes are saved immediately.",
@@ -525,7 +547,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(212)
+                ["工具箱"] = () => new Dictionary<string, string>(223)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -670,6 +692,17 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:设置_壁纸墙动图"] = "壁紙ウォールのアニメーション",
                     ["工具箱:设置_壁纸墙动图_开"] = "カードで GIF を再生",
                     ["工具箱:设置_壁纸墙动图_说明"] = "オフにするとカードは静止プレビューになります（メモリと CPU を節約）。右側の壁紙情報のアニメーションはそのまま再生されます。",
+                    ["工具箱:设置_更新"] = "アップデート",
+                    ["工具箱:设置_更新_自动"] = "起動時に更新を自動確認",
+                    ["工具箱:设置_更新_说明"] = "有効にすると起動時に毎回バックグラウンドで確認します（新しいバージョンがある時だけ通知します）。無効にすると自動確認を行いません。",
+                    ["工具箱:设置_更新_立即检测"] = "今すぐ確認",
+                    ["工具箱:设置_更新_检测中"] = "確認中…",
+                    ["工具箱:设置_更新_已最新"] = "最新バージョンです（{0}）",
+                    ["工具箱:设置_更新_发现新版"] = "新しいバージョン {0} があります（現在 {1}）",
+                    ["工具箱:设置_更新_发现标题"] = "新しいバージョンがあります",
+                    ["工具箱:设置_更新_发现内容"] = "最新バージョン {0}（現在 {1}）。クリックするとダウンロードページを開きます。",
+                    ["工具箱:设置_更新_无发布"] = "リリース情報が見つかりません（まだ発版していないか、ネットワークに接続できません）",
+                    ["工具箱:设置_更新_失败"] = "更新確認に失敗しました（ネットワークに接続できません）。後でもう一度お試しください。",
                     ["工具箱:设置_线程数_自动"] = "自動",
                     ["工具箱:设置_主题"] = "テーマ",
                     ["工具箱:设置_主题说明"] = "システムに従うか、ライト／ダークを固定します。切り替えは即時保存されます。",

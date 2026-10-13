@@ -29,6 +29,15 @@ public partial class 工具箱根视图 : UserControl
         DataContextChanged += 当数据上下文变化;
     }
 
+    /// <summary>加载完成：勾了「启动时自动检测更新」就起一次后台检测（只有发现新版本时才会提醒）</summary>
+    protected override void OnLoaded(RoutedEventArgs 事件参数)
+    {
+        base.OnLoaded(事件参数);
+
+        if (本地设置管理器.当前本地设置.自动检测更新)
+            _ = 更新检查.启动后自动检测_异步();
+    }
+
     /// <summary>
     /// 导航收纳开关：点一下收纳 / 展开
     /// <para>状态经《NavMenu.IsHorizontalCollapsed》的双向绑定回到《若导航收纳》，由视图模型落盘到本地设置</para>

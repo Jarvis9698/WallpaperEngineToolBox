@@ -27,6 +27,9 @@ public partial class 本地设置
     /// <summary>左侧导航是否收纳（true = 只显示图标；界面上的收纳按钮切换后即时落盘，重启保持上次状态）</summary>
     public bool 导航收纳 { get; set; }
 
+    /// <summary>启动时自动检测更新（每次启动后台查一次仓库标签；只在发现新版本时提醒。默认开）</summary>
+    public bool 自动检测更新 { get; set; } = true;
+
     /// <summary>
     /// 壁纸墙卡片是否播动图（默认**播**；关掉后卡片显示静态预览帧，用来省内存 / 省 CPU）
     /// <para>只影响卡片墙（滑动框里的《图文按钮》）；右侧壁纸信息里的动图照常播（就一张，占比不大）</para>

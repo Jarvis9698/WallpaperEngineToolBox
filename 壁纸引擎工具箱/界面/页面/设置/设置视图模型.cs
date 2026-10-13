@@ -47,6 +47,7 @@ internal sealed partial class 设置视图模型 : ObservableObject
         OnPropertyChanged(nameof(选中主题));
         OnPropertyChanged(nameof(选中关窗行为));
         OnPropertyChanged(nameof(选中加载线程数));
+        OnPropertyChanged(nameof(若自动检测更新));
         OnPropertyChanged(nameof(若长路径已开启));
         OnPropertyChanged(nameof(若长路径未开启));
         OnPropertyChanged(nameof(若长路径就绪));
@@ -160,6 +161,73 @@ internal sealed partial class 设置视图模型 : ObservableObject
     private void 当主题更新时(bool? 状态)
     {
         OnPropertyChanged(nameof(选中主题));
+    }
+
+    /// <summary>启动时自动检测更新（改动即保存）</summary>
+    public bool 若自动检测更新
+    {
+        get => 当前设置.自动检测更新;
+        set
+        {
+            if (value == 当前设置.自动检测更新)
+                return;
+
+            当前设置.自动检测更新 = value;
+            OnPropertyChanged();
+            _ = 保存_异步();
+        }
+    }
+
+    /// <summary>是否正在检测更新（按钮防连点）</summary>
+    [ObservableProperty]
+    private bool _若检测中;
+
+    /// <summary>更新检测的状态文本（空 = 还没测过）</summary>
+    [ObservableProperty]
+    private string _更新状态文本 = "";
+
+    /// <summary>立即检测更新：结果写状态文本 + 通知（发现新版本时给可点击的下载页入口）</summary>
+    [RelayCommand]
+    private async Task 立即检测更新_异步()
+    {
+        if (若检测中)
+            return;
+
+        若检测中 = true;
+        更新状态文本 = 本地化管理器.获取本地化文本(本地化键_工具箱.设置_更新_检测中);
+
+        try
+        {
+            更新检查结果 结果 = await 更新检查.检测_异步();
+            string 标题 = 本地化管理器.获取本地化文本(本地化键_工具箱.设置_更新);
+
+            switch (结果.状态)
+            {
+                case 枚举_更新检查状态.发现新版本:
+                    更新状态文本 = 本地化管理器.获取本地化文本(本地化键_工具箱.设置_更新_发现新版, 结果.最近版本!, 全局变量.当前版本);
+                    更新检查.若发现新版本_提醒(结果);
+                    break;
+
+                case 枚举_更新检查状态.已是最新:
+                    更新状态文本 = 本地化管理器.获取本地化文本(本地化键_工具箱.设置_更新_已最新, 全局变量.当前版本);
+                    窗口通知.信息_高亮(标题, 更新状态文本);
+                    break;
+
+                case 枚举_更新检查状态.未找到发布:
+                    更新状态文本 = 本地化管理器.获取本地化文本(本地化键_工具箱.设置_更新_无发布);
+                    窗口通知.警告_高亮(标题, 更新状态文本);
+                    break;
+
+                default:
+                    更新状态文本 = 本地化管理器.获取本地化文本(本地化键_工具箱.设置_更新_失败);
+                    窗口通知.警告_高亮(标题, 更新状态文本);
+                    break;
+            }
+        }
+        finally
+        {
+            若检测中 = false;
+        }
     }
 
     #endregion 客户端设置

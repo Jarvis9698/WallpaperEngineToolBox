@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using CommunityToolkit.Mvvm.Input;
-using NLog;
 using _壁纸引擎工具箱.本地化文本;
 using _壁纸引擎工具箱.核心;
 using _壁纸引擎工具箱.核心.界面;
@@ -19,7 +17,6 @@ namespace _壁纸引擎工具箱.界面;
 [视图定位器注册视图(typeof(主页视图))]
 internal sealed partial class 主页视图模型
 {
-    private static readonly Logger 日志 = LogManager.GetCurrentClassLogger();
 
     /// <summary>本项目仓库地址（主页上直接显示、可点击在浏览器打开；以后有 GitHub 镜像再加一条）</summary>
     public const string 仓库地址 = "https://gitee.com/Jarvis_9698/WallpaperEngineToolbox";
@@ -72,13 +69,8 @@ internal sealed partial class 主页视图模型
         if (string.IsNullOrWhiteSpace(地址))
             return;
 
-        try
+        if (!系统浏览器.打开(地址))
         {
-            Process.Start(new ProcessStartInfo { FileName = 地址, UseShellExecute = true });
-        }
-        catch (Exception 异常)
-        {
-            日志.警告($"打开网址失败（已忽略）。地址<{地址}>，异常信息如下:\n{异常.Message}");
             窗口通知.报错_高亮(
                 本地化管理器.获取本地化文本(本地化键_工具箱.主页_链接_打开失败标题),
                 本地化管理器.获取本地化文本(本地化键_工具箱.主页_链接_打开失败内容, 地址));
