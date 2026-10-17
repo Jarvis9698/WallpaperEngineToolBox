@@ -15,7 +15,7 @@ Steam 有时会悄悄删掉订阅的壁纸。这个工具箱帮你把壁纸固�
 
 | 版本 | 地址 |
 |---|---|
-| **新版（本仓库）** | <https://gitee.com/Jarvis_9698/WallpaperEngineToolbox> |
+| **新版（本仓库）** | <https://gitee.com/Jarvis_9698/WallpaperEngineToolbox> · <https://github.com/Jarvis9698/WallpaperEngineToolBox>（镜像） |
 | 旧版（WinForms，仅作参考） | <https://github.com/Jarvis9698/WallpaperToolBox> · <https://gitee.com/Jarvis_9698/wallpaperToolBox> |
 
 ## 技术栈与引用的开源项目

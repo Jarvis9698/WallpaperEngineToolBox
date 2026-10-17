@@ -28,7 +28,8 @@
     </UserControl.Styles>
 
     <ScrollViewer>
-        <StackPanel x:Name="内容列" Margin="10,0,0,0" Spacing="16">
+        <!-- 右边距 16：给滚动条留出空隙（滚动条是叠在内容上的），否则长句子会贴到滚动条上（2026-10-12 用户反馈） -->
+        <StackPanel x:Name="内容列" Margin="10,0,16,0" Spacing="16">
             <!-- 标题 + 简介 + 版本 -->
             <StackPanel Spacing="4">
                 <TextBlock
@@ -239,6 +240,10 @@
                         Command="{Binding 打开链接Command}"
                         CommandParameter="{x:Static local:主页视图模型.仓库地址}"
                         Content="{x:Static local:主页视图模型.仓库地址}" />
+                    <HyperlinkButton
+                        Command="{Binding 打开链接Command}"
+                        CommandParameter="{x:Static local:主页视图模型.仓库地址_GitHub}"
+                        Content="{x:Static local:主页视图模型.仓库地址_GitHub}" />
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" Spacing="8">

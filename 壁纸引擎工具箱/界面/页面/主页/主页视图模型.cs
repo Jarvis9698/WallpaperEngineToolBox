@@ -18,8 +18,11 @@ namespace _壁纸引擎工具箱.界面;
 internal sealed partial class 主页视图模型
 {
 
-    /// <summary>本项目仓库地址（主页上直接显示、可点击在浏览器打开；以后有 GitHub 镜像再加一条）</summary>
+    /// <summary>本项目仓库地址：Gitee（主页上直接显示、可点击在浏览器打开）</summary>
     public const string 仓库地址 = "https://gitee.com/Jarvis_9698/WallpaperEngineToolbox";
+
+    /// <summary>本项目仓库地址：GitHub（另一台设备发布到这里，与《更新检查》里的 GitHub 兜底源同一个仓库）</summary>
+    public const string 仓库地址_GitHub = "https://github.com/Jarvis9698/WallpaperEngineToolBox";
 
     /// <summary>旧版（WinForms，仅作参考）仓库地址：GitHub</summary>
     public const string 旧版仓库地址_GitHub = "https://github.com/Jarvis9698/WallpaperToolBox";
