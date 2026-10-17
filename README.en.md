@@ -13,10 +13,10 @@ Steam sometimes removes subscribed wallpapers without asking. This toolbox pins 
 
 ## Repository
 
-| Version | URL |
+| Platform | URL |
 |---|---|
-| **Current (this repository)** | <https://gitee.com/Jarvis_9698/WallpaperEngineToolbox> · <https://github.com/Jarvis9698/WallpaperEngineToolBox> (mirror) |
-| Old version (WinForms, reference only) | <https://github.com/Jarvis9698/WallpaperToolBox> · <https://gitee.com/Jarvis_9698/wallpaperToolBox> |
+| Gitee | <https://gitee.com/Jarvis_9698/WallpaperEngineToolbox> |
+| GitHub (mirror) | <https://github.com/Jarvis9698/WallpaperEngineToolBox> |
 
 ## Tech stack & open source used
 
