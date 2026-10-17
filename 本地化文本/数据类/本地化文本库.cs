@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(223)
+                ["工具箱"] = () => new Dictionary<string, string>(222)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -65,8 +65,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:主页_步骤标题"] = "使用步骤",
                     ["工具箱:主页_步骤内容"] = "① 在「设置」页配置四个目录；② 在「订阅 / 本地备份 / 官方备份」三个管理页浏览、筛选并勾选壁纸；③ 勾选后解包 / 删除 / 添加到官方备份；④ 在「差异变更」页比对并同步，在「解包壁纸管理」页查看解包产物。",
                     ["工具箱:主页_链接_标题"] = "项目与开源致谢",
-                    ["工具箱:主页_链接_仓库"] = "本项目仓库：",
-                    ["工具箱:主页_链接_旧版"] = "旧版（WinForms，仅作参考）：",
+                    ["工具箱:主页_链接_仓库"] = "本项目仓库",
                     ["工具箱:主页_链接_开源"] = "引用的开源项目：",
                     ["工具箱:主页_链接_许可"] = "完整许可与第三方声明见仓库：第三方库/RePKG/LICENSE、THIRD-PARTY-NOTICES.txt（发布时随包附上）。",
                     ["工具箱:主页_链接_打开失败标题"] = "打开链接失败",
@@ -291,7 +290,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(223)
+                ["工具箱"] = () => new Dictionary<string, string>(222)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -321,8 +320,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:主页_步骤标题"] = "Getting started",
                     ["工具箱:主页_步骤内容"] = "1. Configure the four folders on the Settings page; 2. Browse, filter and select wallpapers on the subscribed / local / official pages; 3. Unpack, delete or copy them to the official backup; 4. Compare and sync on the Diff page and review the unpacked output on the Unpacked page.",
                     ["工具箱:主页_链接_标题"] = "Project & open source",
-                    ["工具箱:主页_链接_仓库"] = "This project:",
-                    ["工具箱:主页_链接_旧版"] = "Old version (WinForms, reference only):",
+                    ["工具箱:主页_链接_仓库"] = "This project",
                     ["工具箱:主页_链接_开源"] = "Open source used:",
                     ["工具箱:主页_链接_许可"] = "Full licenses and third-party notices: 第三方库/RePKG/LICENSE and THIRD-PARTY-NOTICES.txt (shipped with releases).",
                     ["工具箱:主页_链接_打开失败标题"] = "Could not open the link",
@@ -547,7 +545,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(223)
+                ["工具箱"] = () => new Dictionary<string, string>(222)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -577,8 +575,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:主页_步骤标题"] = "使い方",
                     ["工具箱:主页_步骤内容"] = "① 「設定」で 4 つのフォルダーを設定。② 「購読／ローカル／公式」の各ページで閲覧・絞り込み・選択。③ 展開／削除／公式バックアップへコピー。④ 「差分と変更」で比較・同期し、「展開済み壁紙の管理」で成果物を確認します。",
                     ["工具箱:主页_链接_标题"] = "プロジェクトとオープンソース",
-                    ["工具箱:主页_链接_仓库"] = "本プロジェクト：",
-                    ["工具箱:主页_链接_旧版"] = "旧版（WinForms、参考のみ）：",
+                    ["工具箱:主页_链接_仓库"] = "本プロジェクト",
                     ["工具箱:主页_链接_开源"] = "使用しているオープンソース：",
                     ["工具箱:主页_链接_许可"] = "完全なライセンスと第三者表記：リポジトリ内の 第三方库/RePKG/LICENSE・THIRD-PARTY-NOTICES.txt（リリースに同梱）。",
                     ["工具箱:主页_链接_打开失败标题"] = "リンクを開けませんでした",

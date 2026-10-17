@@ -24,12 +24,6 @@ internal sealed partial class 主页视图模型
     /// <summary>本项目仓库地址：GitHub（另一台设备发布到这里，与《更新检查》里的 GitHub 兜底源同一个仓库）</summary>
     public const string 仓库地址_GitHub = "https://github.com/Jarvis9698/WallpaperEngineToolBox";
 
-    /// <summary>旧版（WinForms，仅作参考）仓库地址：GitHub</summary>
-    public const string 旧版仓库地址_GitHub = "https://github.com/Jarvis9698/WallpaperToolBox";
-
-    /// <summary>旧版（WinForms，仅作参考）仓库地址：Gitee</summary>
-    public const string 旧版仓库地址_Gitee = "https://gitee.com/Jarvis_9698/wallpaperToolBox";
-
     /// <summary>引用的开源项目（名称 / 版本 / 许可；与仓库 README 里的表格一致）</summary>
     public IReadOnlyList<开源项目条目> 开源项目集 { get; } =
     [

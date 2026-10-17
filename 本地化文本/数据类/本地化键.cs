@@ -65,10 +65,8 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 主页_步骤内容 = "工具箱:主页_步骤内容";
         /// <summary>「工具箱:主页_链接_标题」= 项目与开源致谢</summary>
         public const string 主页_链接_标题 = "工具箱:主页_链接_标题";
-        /// <summary>「工具箱:主页_链接_仓库」= 本项目仓库：</summary>
+        /// <summary>「工具箱:主页_链接_仓库」= 本项目仓库</summary>
         public const string 主页_链接_仓库 = "工具箱:主页_链接_仓库";
-        /// <summary>「工具箱:主页_链接_旧版」= 旧版（WinForms，仅作参考）：</summary>
-        public const string 主页_链接_旧版 = "工具箱:主页_链接_旧版";
         /// <summary>「工具箱:主页_链接_开源」= 引用的开源项目：</summary>
         public const string 主页_链接_开源 = "工具箱:主页_链接_开源";
         /// <summary>「工具箱:主页_链接_许可」= 完整许可与第三方声明见仓库：第三方库/RePKG/LICENSE、THIRD-PARTY-NOTICES.txt（发布时随包附上）。</summary>
