@@ -1,0 +1,95 @@
+<Window 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:u="https://irihi.tech/ursa"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱.核心.界面"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:Class="_壁纸引擎工具箱.核心.界面.主窗口"
+    x:DataType="local:主窗口视图模型"
+    WindowStartupLocation="CenterScreen"
+    IsFullScreenButtonVisible="{OnPlatform {x:True}, macOS={x:False}}"
+    IsManagedResizerVisible="{OnPlatform {x:False}, Linux={x:True}}"
+    x:CompileBindings="True"
+    ExtendClientAreaToDecorationsHint="true"
+    ExtendClientAreaTitleBarHeightHint="-1"
+    TransparencyLevelHint="Transparent"
+    Title="{Binding 程序标题^}"
+    WindowDecorationsTheme="{DynamicResource 窗口装饰主题}"
+    >
+    <Design.DataContext>
+        <local:主窗口视图模型/>
+    </Design.DataContext>
+
+    <Border
+        x:Name="窗口边框"
+        BorderThickness="1"
+        BorderBrush="{DynamicResource SemiColorBorder}"
+        >
+        <Panel>
+        <Border
+            Margin="10,36,10,10"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            CornerRadius="10"
+            ClipToBounds="True"
+            >
+            <Grid>
+                <!-- 装饰层提示锚点：内容树里用于弹出装饰层提示的挂靠点（装饰层元素拿不到顶层窗口） -->
+                <Border
+                    x:Name="提示锚点"
+                    Width="0"
+                    Height="0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    IsHitTestVisible="False" />
+                <Grid>
+                    <Grid.Tag>
+                        <MultiBinding Converter="{x:Static local:转换器_或转换.实例}">
+                            <Binding Path="IsInModalStatus" ElementName="主窗口内容层级宿主" />
+                            <Binding Path="IsInModalStatus" ElementName="主窗口进度条层级宿主" />
+                            <Binding Path="IsInModalStatus" ElementName="主窗口最高层级宿主" />
+                        </MultiBinding>
+                    </Grid.Tag>
+                    <Grid.Styles>
+                        <Style Selector="Grid[Tag=True]">
+                            <Setter Property="Effect">
+                                <BlurEffect Radius="10" />
+                            </Setter>
+                        </Style>
+                    </Grid.Styles>
+                    <ContentControl
+                        Content="{Binding 视图对象}"
+                        >
+                        <ContentControl.ContentTemplate>
+                            <local:视图定位器/>
+                        </ContentControl.ContentTemplate>
+                    </ContentControl>
+                </Grid>
+                <u:OverlayDialogHost
+                    Name="主窗口内容层级宿主"
+                    HostId="主窗口内容层级"
+                    />
+                <u:OverlayDialogHost
+                    Name="主窗口进度条层级宿主"
+                    HostId="主窗口进度条层级"
+                    />
+                <u:OverlayDialogHost
+                    Name="主窗口最高层级宿主"
+                    HostId="主窗口最高层级"
+                    />
+            </Grid>
+        </Border>
+        <!-- 装饰层下拉锚点：内容树里用于弹出装饰层下拉的挂靠点（装饰层元素拿不到顶层窗口） -->
+        <Border
+            x:Name="装饰层下拉锚点"
+            Width="0"
+            Height="0"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            IsHitTestVisible="False" />
+        </Panel>
+    </Border>
+
+</Window>

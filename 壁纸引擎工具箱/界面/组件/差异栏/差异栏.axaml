@@ -1,0 +1,116 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱.界面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    xmlns:扩展="using:_壁纸引擎工具箱.扩展.界面"
+    mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="480"
+    x:Class="_壁纸引擎工具箱.界面.差异栏"
+    x:DataType="local:差异栏视图模型"
+    x:CompileBindings="True"
+    >
+    <UserControl.Styles>
+        <!-- 列表行：紧凑一点，去掉 ListBoxItem 默认的多余内边距 -->
+        <Style Selector="ListBoxItem">
+            <Setter Property="Padding" Value="4,3" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="CornerRadius" Value="6" />
+        </Style>
+
+        <!-- 行被点开（= 当前详情）时的底色：与仓库页卡片「被勾选」的底色统一（中性灰 SemiColorText3，随主题） -->
+        <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SemiColorText3}" />
+        </Style>
+        <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SemiColorText3}" />
+        </Style>
+
+        <!-- 行体用框架《图文按钮》排「图 + 三段文本」：底色与悬停都交回列表项（控件的《选中效果》= 无、
+             《显示勾选角标》= 假、勾选由行自己管），所以这里把控件默认的悬停 / 按下底色抹平 -->
+        <Style Selector="扩展|图文按钮">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="扩展|图文按钮:pointerover">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="扩展|图文按钮:pressed">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border
+        Background="{DynamicResource SemiColorFill0}"
+        BorderBrush="{DynamicResource SemiColorBorder}"
+        BorderThickness="1"
+        CornerRadius="8"
+        ClipToBounds="True">
+        <Grid Margin="8,8,8,6" RowDefinitions="Auto,Auto,*" RowSpacing="6">
+            <TextBlock
+                FontWeight="SemiBold"
+                HorizontalAlignment="Center"
+                Text="{Binding 标题^}" />
+
+            <StackPanel
+                Grid.Row="1"
+                HorizontalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="8">
+                <Button Command="{Binding 全选Command}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_全选}}" />
+                <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 合计文本^}" />
+                <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 已选文本^}" />
+            </StackPanel>
+
+            <ListBox
+                x:Name="行列表"
+                Grid.Row="2"
+                ItemsSource="{Binding 条目集}"
+                SelectedItem="{Binding 当前选中, Mode=TwoWay}"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="local:差异栏条目">
+                        <Grid
+                            ColumnDefinitions="Auto,*"
+                            ColumnSpacing="8"
+                            Background="Transparent"
+                            AttachedToVisualTree="当行进入视口"
+                            DoubleTapped="当行双击">
+                            <!-- 勾选框只作展示：勾选只走右键（与仓库页卡片一致），左键留给「点开看详情 / 双击打开目录」，
+                                 免得点一下就被勾上、双击时误触 -->
+                            <CheckBox
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                IsChecked="{Binding 是否勾选, Mode=TwoWay}"
+                                IsHitTestVisible="False"
+                                Focusable="False"
+                                IsTabStop="False" />
+                            <!-- 行体：图片在左 + 三段文本（名称 / 标识 / 时间），横排、宽度自适应与省略号交给框架《图文按钮》
+                                 （2026-10-12 框架 0.1.0.3 的《文本位置》新能力；勾选触发=无 = 控件不碰任何状态，勾选仍走列表上的右键隧道）；
+                                 勾选框留在行体外面 —— 控件的《勾选指示器》只在勾选态可见，当一个「永远看得见、点不动的勾选位」不合适 -->
+                            <扩展:图文按钮
+                                Grid.Column="1"
+                                Padding="0"
+                                图片="{Binding 缩略图}"
+                                文本="{Binding 名称}"
+                                副文本="{Binding 标识}"
+                                副文本集="{Binding 附加信息}"
+                                文本位置="左"
+                                文本对齐="Left"
+                                图片形状="圆角矩形"
+                                图片宽度="44"
+                                图片高度="44"
+                                图片圆角="6"
+                                图文间距="8"
+                                勾选触发="无"
+                                显示勾选角标="False"
+                                选中效果="无"
+                                HorizontalAlignment="Stretch"
+                                Click="当行点击" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+    </Border>
+</UserControl>

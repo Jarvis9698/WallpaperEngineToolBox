@@ -1,0 +1,177 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱.界面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    xmlns:u="https://irihi.tech/ursa"
+    mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="560"
+    x:Class="_壁纸引擎工具箱.界面.差异变更视图"
+    x:DataType="local:差异变更视图模型"
+    x:CompileBindings="True"
+    >
+    <Panel>
+        <Grid Margin="10,0,0,0" RowDefinitions="Auto,*" RowSpacing="8">
+            <StackPanel Grid.Row="0" Spacing="4">
+                <TextBlock
+                    FontSize="20"
+                    FontWeight="SemiBold"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异变更_标题}}" />
+                <TextBlock
+                    Opacity="0.75"
+                    TextWrapping="Wrap"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异变更_说明}}" />
+
+                <!-- 三个目录没配全：整页锁住（工具条与三栏都不给动），这里说清缺哪几个 -->
+                <Border
+                    x:Name="未就绪提示"
+                    Margin="0,4,0,0"
+                    Padding="12,8"
+                    Background="{DynamicResource SemiColorFill0}"
+                    BorderBrush="{DynamicResource SemiColorWarning}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    IsVisible="{Binding !若目录就绪}">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Foreground="{DynamicResource SemiColorWarning}"
+                            Text="{Binding 未就绪文本^}"
+                            TextWrapping="Wrap" />
+                        <Button
+                            Command="{Binding 去设置Command}"
+                            Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_去设置}}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,204" ColumnSpacing="10">
+                <!-- 左列：三栏 + 工具条（工具条只占左列，右下角的提示面板才能跟它并排 —— 与《壁纸墙》同一套排法） -->
+                <Grid Grid.Column="0" RowDefinitions="*,Auto" RowSpacing="10">
+                    <!-- 三栏：新增 / 变更 / 已删除（每栏各自的标题、全选、合计 · 已选） -->
+                    <Grid x:Name="三栏区" Grid.Row="0" ColumnDefinitions="*,*,*" ColumnSpacing="10" IsEnabled="{Binding 若可调整}">
+                        <local:差异栏 DataContext="{Binding 新增栏}" />
+                        <local:差异栏 Grid.Column="1" DataContext="{Binding 变更栏}" />
+                        <local:差异栏 Grid.Column="2" DataContext="{Binding 已删除栏}" />
+                    </Grid>
+
+                    <!-- 底部工具条：分级三开关 + 重新读取 + 同步 / 撤销
+                         整条锁不锁看《若可调整》= 三目录就绪（缺目录没数据可比）且没在比对 -->
+                    <Border
+                        x:Name="工具条"
+                        Grid.Row="1"
+                        Padding="12,10"
+                        IsEnabled="{Binding 若可调整}"
+                        Background="{DynamicResource SemiColorFill0}"
+                        CornerRadius="8">
+                        <WrapPanel ItemSpacing="16" LineSpacing="6">
+                            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                                <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_大众级}}" IsChecked="{Binding 含大众级}" />
+                                <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_限制级}}" IsChecked="{Binding 含限制级}" />
+                                <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_成人级}}" IsChecked="{Binding 含成人级}" />
+                            </StackPanel>
+                            <Button
+                                Command="{Binding 重新读取_异步Command}"
+                                Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_重新读取}}" />
+                            <Button
+                                Command="{Binding 同步_异步Command}"
+                                Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_同步}}"
+                                IsEnabled="{Binding 是否可操作}" />
+                            <Button
+                                Command="{Binding 撤销_异步Command}"
+                                Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.操作_撤销更改}}"
+                                IsEnabled="{Binding 是否可操作}" />
+                        </WrapPanel>
+                    </Border>
+                </Grid>
+
+                <!-- 信息列：详情（占满剩余空间）+ 提示（贴底） -->
+                <Grid Grid.Column="1" RowDefinitions="*,Auto" RowSpacing="10">
+                    <Border
+                        Grid.Row="0"
+                        Padding="12"
+                        Background="{DynamicResource SemiColorFill0}"
+                        BorderBrush="{DynamicResource SemiColorBorder}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <StackPanel HorizontalAlignment="Center" Spacing="10">
+                            <TextBlock
+                                FontWeight="SemiBold"
+                                HorizontalAlignment="Center"
+                                Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_详情_标题}}" />
+
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Opacity="0.75"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap"
+                                Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_详情_未选择}}"
+                                IsVisible="{Binding !若已选详情}" />
+
+                            <StackPanel Spacing="8" IsVisible="{Binding 若已选详情}">
+                                <Border
+                                    Width="180" Height="180"
+                                    HorizontalAlignment="Center"
+                                    Background="{DynamicResource SemiColorFill1}"
+                                    ClipToBounds="True"
+                                    CornerRadius="6">
+                                    <Image Source="{Binding 详情缩略图}" Stretch="UniformToFill" />
+                                </Border>
+                                <TextBlock
+                                    FontWeight="SemiBold"
+                                    HorizontalAlignment="Center"
+                                    Text="{Binding 详情条目.名称}"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情大小文本}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <!-- 分级 + 类型同一行：分级在左、类型标签在右（一种类型一种颜色；与壁纸墙的信息面板统一） -->
+                                <StackPanel
+                                    HorizontalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="6">
+                                    <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 详情分级文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                                    <Label
+                                        VerticalAlignment="Center"
+                                        Theme="{DynamicResource TagLabel}"
+                                        Classes="Solid"
+                                        Classes.Blue="{Binding 详情条目.若类型蓝}"
+                                        Classes.Green="{Binding 详情条目.若类型绿}"
+                                        Classes.Orange="{Binding 详情条目.若类型橙}"
+                                        Classes.Purple="{Binding 详情条目.若类型紫}"
+                                        Classes.Grey="{Binding 详情条目.若类型灰}"
+                                        Content="{Binding 详情条目.类型文本}" />
+                                </StackPanel>
+                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情来源文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 详情时间文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border
+                        Grid.Row="1"
+                        Padding="12,10"
+                        Background="{DynamicResource SemiColorFill0}"
+                        CornerRadius="8">
+                        <StackPanel HorizontalAlignment="Center" Spacing="6">
+                            <TextBlock
+                                FontWeight="SemiBold"
+                                HorizontalAlignment="Center"
+                                Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_提示_标题}}" />
+                            <TextBlock
+                                FontSize="12"
+                                Opacity="0.6"
+                                Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.差异变更_提示}}"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+
+        </Grid>
+
+        <!-- 遮罩式比对：宿主只覆盖本页内容（导航栏在外，仍可切页） -->
+        <u:OverlayDialogHost HostId="差异变更内容层级" />
+    </Panel>
+</UserControl>

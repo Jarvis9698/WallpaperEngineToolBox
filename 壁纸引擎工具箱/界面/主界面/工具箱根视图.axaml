@@ -1,0 +1,170 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱.界面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    xmlns:u="https://irihi.tech/ursa"
+    xmlns:ui="clr-namespace:_壁纸引擎工具箱.核心.界面"
+    mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+    x:Class="_壁纸引擎工具箱.界面.工具箱根视图"
+    x:DataType="local:工具箱根视图模型"
+    x:CompileBindings="True"
+    >
+    <UserControl.Styles>
+        <!-- 底部设置入口：默认透明；悬停 / 选中的配色与文本色对齐导航项（NavMenuItem） -->
+        <Style Selector="Button.底部入口">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.底部入口:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ListBoxItemPointeroverBackground}" />
+        </Style>
+        <Style Selector="Button.底部入口.选中">
+            <Setter Property="Background" Value="{DynamicResource ListBoxItemSelectedBackground}" />
+        </Style>
+        <Style Selector="Button.底部入口.选中:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ListBoxItemSelectedPointeroverBackground}" />
+        </Style>
+        <Style Selector="Button.底部入口.选中 TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource ListBoxItemSelectedForeground}" />
+        </Style>
+        <!-- 导航收纳开关：与底部入口同款反馈（默认透明、悬停浅底、手型光标），让它在两种状态下都看得出是个按钮 -->
+        <Style Selector="Button.导航开关">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="6" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.导航开关:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ListBoxItemPointeroverBackground}" />
+        </Style>
+        <Style Selector="Button.导航开关:pointerover PathIcon">
+            <Setter Property="Foreground" Value="{DynamicResource SemiGrey8}" />
+        </Style>
+    </UserControl.Styles>
+    <Grid ColumnDefinitions="Auto,*">
+        <!-- 侧栏容器：与 Ursa 官方 demo 一致，用《CardBorder》主题（不手写底色/描边/圆角） -->
+        <Border
+            Grid.Column="0"
+            Margin="0"
+            Padding="8,4"
+            Theme="{DynamicResource CardBorder}"
+            >
+            <!-- 导航可向左收纳：标题行左侧的《导航开关》按钮点一下即收纳 / 展开（宽度在 ExpandWidth / CollapseWidth 上）
+                 状态双向绑定到《若导航收纳》，由视图模型落盘到本地设置，重启保持
+                 注意：不能用 Ursa 的 NavMenu.CanToggle —— 它挂在 PointerPressed 上，放在 NavMenu.Header 里的按钮实测收不到（点击无反应），改由视图代码后置处理 Click -->
+            <u:NavMenu
+                x:Name="导航菜单"
+                ExpandWidth="180"
+                CollapseWidth="40"
+                IsHorizontalCollapsed="{Binding 若导航收纳, Mode=TwoWay}"
+                ItemsSource="{Binding 页条目集}"
+                SelectedItem="{Binding 当前页条目, Mode=TwoWay}"
+                HeaderBinding="{ReflectionBinding 标题^}"
+                IconBinding="{ReflectionBinding 图标}"
+                >
+                <!-- 收纳动画只动宽度：Ursa 的 enable_animation 是《宽 + 高》一起动，
+                     而 NavMenu 被父级拉伸时高度是 749.6、动画期间高度被设成内容高度（约 380），
+                     整栏会被重新摆放（看着像内容上下窜）。这里改用宽度过渡、缓动对齐 Ursa（CubicEaseInOut）。
+                     时长 0.3s → 0.2s（2026-10-11）：帧数减半，且短于《壁纸墙》的 250ms 列数去抖，
+                     墙在整个动画期间一次列数都不改（Ursa 网格列数一变就会全量回收重物化，见《页面/壁纸墙组件》） -->
+                <u:NavMenu.Transitions>
+                    <Transitions>
+                        <DoubleTransition Property="Width" Duration="0:0:0.2" Easing="CubicEaseInOut" />
+                    </Transitions>
+                </u:NavMenu.Transitions>
+
+                <!-- 条目高度两种状态保持一致：Ursa 收纳态给图标加了《0,8》边距、条目从 ~40 变 ~52，
+                     不收边距时切换瞬间下方条目会整体往下窜 -->
+                <u:NavMenu.Styles>
+                    <Style Selector="u|NavMenuItem /template/ Border#PART_Border">
+                        <Setter Property="Height" Value="40" />
+                    </Style>
+                    <Style Selector="u|NavMenuItem:horizontal-collapsed /template/ ContentPresenter#PART_IconPresenter">
+                        <Setter Property="Margin" Value="0" />
+                    </Style>
+                </u:NavMenu.Styles>
+
+                <u:NavMenu.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="4,4,4,10">
+                        <Button
+                            Classes="导航开关"
+                            Click="当导航开关点击"
+                            ToolTip.Tip="{本地化 {x:Static 本地化文本:本地化键_工具箱.导航_收纳}}"
+                            >
+                            <PathIcon
+                                Width="16" Height="16"
+                                Data="{DynamicResource SemiIconMenu}"
+                                Foreground="{DynamicResource SemiGrey5}" />
+                        </Button>
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            IsVisible="{Binding !若导航收纳}"
+                            Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.导航标题}}" />
+                    </StackPanel>
+                </u:NavMenu.Header>
+
+                <u:NavMenu.Footer>
+                    <!-- 底部固定入口：设置页不在导航列表里，钉在导航栏底部，位置不随导航项增减变化 -->
+                    <Button
+                        x:Name="设置入口"
+                        Margin="0,4,0,0"
+                    Padding="10,6"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    Classes="底部入口"
+                    Classes.选中="{Binding 若在设置页}"
+                    Command="{Binding 打开设置Command}"
+                    >
+                    <!-- 文本用「Auto,*」网格取剩余宽度：宽度由父级推导，语言切换改文案时不会沿用旧测量值被裁切 -->
+                    <Grid ColumnDefinitions="Auto,*">
+                        <u:TwoTonePathIcon
+                            Grid.Column="0"
+                            Width="16" Height="16"
+                            VerticalAlignment="Center"
+                            Data="{StaticResource SemiIconSetting}"
+                            Foreground="{DynamicResource SemiGrey5}"
+                            StrokeBrush="{DynamicResource SemiGrey5}"
+                            ActiveForeground="{DynamicResource SemiBlue5}"
+                            ActiveStrokeBrush="{DynamicResource SemiBlue5}"
+                            IsActive="{Binding 若在设置页}"
+                            />
+                        <TextBlock
+                            Grid.Column="1"
+                            Margin="8,0,0,0"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding !若导航收纳}"
+                            Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.导航_设置}}"
+                            />
+                    </Grid>
+                    </Button>
+                </u:NavMenu.Footer>
+
+                    <!-- 图标：双色 PathIcon（未激活 SemiGrey5，激活 SemiBlue5，激活态来自条目的 IsHighlighted） -->
+                    <u:NavMenu.IconTemplate>
+                        <DataTemplate>
+                            <u:TwoTonePathIcon
+                                Width="16" Height="16"
+                                Data="{Binding}"
+                                Foreground="{DynamicResource SemiGrey5}"
+                                StrokeBrush="{DynamicResource SemiGrey5}"
+                                ActiveForeground="{DynamicResource SemiBlue5}"
+                                ActiveStrokeBrush="{DynamicResource SemiBlue5}"
+                                IsActive="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=u:NavMenuItem}, Path=IsHighlighted, Mode=TwoWay}"
+                                />
+                        </DataTemplate>
+                    </u:NavMenu.IconTemplate>
+            </u:NavMenu>
+        </Border>
+        <!-- 内容区：页面视图由代码后置缓存（同一个视图模型只建一次视图，切页只切可见性），
+             页面组件自己监听《IsEffectivelyVisible》变化来做进入 / 离开处理 -->
+        <Panel Grid.Column="1" x:Name="页面宿主" />
+    </Grid>
+</UserControl>

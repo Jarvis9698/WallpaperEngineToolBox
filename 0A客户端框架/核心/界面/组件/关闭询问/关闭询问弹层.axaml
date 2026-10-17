@@ -1,0 +1,36 @@
+﻿<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    xmlns:本地="clr-namespace:_壁纸引擎工具箱.核心.界面"
+    mc:Ignorable="d" d:DesignWidth="420" d:DesignHeight="220"
+    x:Class="_壁纸引擎工具箱.核心.界面.关闭询问弹层"
+    x:DataType="本地:关闭询问弹层模型"
+    >
+    <Design.DataContext>
+        <本地:关闭询问弹层模型/>
+    </Design.DataContext>
+    <StackPanel Margin="20" Spacing="12" MaxWidth="420">
+        <TextBlock
+            Text="{本地化 {x:Static 本地化文本:本地化键_框架.关闭主窗口}}"
+            FontSize="18"
+            FontWeight="SemiBold" />
+        <TextBlock
+            Text="{本地化 {x:Static 本地化文本:本地化键_框架.关闭询问_说明}}"
+            TextWrapping="Wrap"
+            Opacity="0.85" />
+        <CheckBox IsChecked="{Binding 若记住选择}">
+            <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_框架.以后都按此选择}}" />
+        </CheckBox>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,4,0,0">
+            <Button Command="{Binding 隐藏到托盘命令}" Classes="Tertiary">
+                <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_框架.隐藏到托盘}}" />
+            </Button>
+            <Button Command="{Binding 直接关闭命令}" Classes="Primary">
+                <TextBlock Text="{本地化 {x:Static 本地化文本:本地化键_框架.直接关闭}}" />
+            </Button>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

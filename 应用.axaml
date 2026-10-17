@@ -1,0 +1,25 @@
+<Application 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="https://irihi.tech/semi"
+    xmlns:u-semi="https://irihi.tech/ursa/themes/semi"
+    x:Class="_壁纸引擎工具箱.应用"
+    RequestedThemeVariant="Default">
+    <!-- "Default" 跟随系统主题变体；"Dark" / "Light" 为其他可选值 -->
+
+    <Application.Styles>
+        <FluentTheme />
+        <semi:SemiTheme Locale="zh-CN" />
+        <semi:UrsaSemiTheme Locale="zh-CN" />
+        <!-- 类型标签（Semi《TagLabel》Solid）的配色覆写：按主题挑深一档，保证白字对比度（见文件内注释） -->
+        <StyleInclude Source="/资源/资源字典/类型标签配色.axaml" />
+    </Application.Styles>
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="/0A客户端框架/核心/资源字典/核心资源字典.axaml" />
+                <ResourceInclude Source="/资源/资源字典/资源目录根字典.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

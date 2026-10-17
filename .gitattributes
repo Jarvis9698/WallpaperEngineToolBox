@@ -1,0 +1,17 @@
+# 行尾策略：全仓库文本文件统一使用 LF（入库与检出均不转换 CRLF），
+# 避免因操作系统 / 编辑器差异导致文件被反复改写、产生无意义 diff。
+* text=auto eol=lf
+
+# 二进制资源：显式声明为二进制，禁止行尾转换。
+*.ico binary
+*.png binary
+
+# Windows 批处理脚本：cmd.exe 对 LF 行尾支持不佳，强制以 CRLF 检出（日后引入 *.bat 时同样处理）。
+*.cmd text eol=crlf
+
+# 旧版设计图（draw.io）：Windows 上以 CRLF 保存，入库归一为 LF、检出还原 CRLF（策略同 *.cmd），
+# 避免每次在 draw.io 里保存产生整文件 diff。
+*.drawio text eol=crlf
+
+# MindManager 归档：zip 容器，按二进制处理，禁止行尾转换。
+*.mmap binary

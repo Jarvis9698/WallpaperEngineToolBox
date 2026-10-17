@@ -1,0 +1,241 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:_壁纸引擎工具箱.界面"
+    xmlns:本地化文本="clr-namespace:_壁纸引擎工具箱.本地化文本"
+    xmlns:扩展="using:_壁纸引擎工具箱.扩展.界面"
+    xmlns:gif="clr-namespace:Avalonia.Labs.Gif;assembly=Avalonia.Labs.Gif"
+    xmlns:u="https://irihi.tech/ursa"
+    mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="560"
+    x:Class="_壁纸引擎工具箱.界面.壁纸墙"
+    x:Name="墙"
+    x:DataType="local:壁纸墙视图模型"
+    x:CompileBindings="True"
+    >
+    <UserControl.Styles>
+        <!-- 卡片选中：《图文按钮》的选中颜色置空（控件默认用主色 12% 底，偏蓝），改由《:checked》伪类画中性灰底。
+             底色用 Semi 的语义色《Text3》（明色主题≈深灰、暗色主题≈浅灰，换主题自动跟着变），不写死色号 -->
+        <Style Selector="扩展|图文按钮:checked">
+            <Setter Property="Background" Value="{DynamicResource SemiColorText3}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Panel>
+        <!-- 右侧详情面板：宽度按预览图定（180 + 左右内边距 12×2），内容整体居中 -->
+        <Grid ColumnDefinitions="*,204" ColumnSpacing="10">
+        <Grid Grid.Column="0" RowDefinitions="*,Auto" RowSpacing="10">
+
+            <!-- 底部工具条（照旧版：筛选 / 排序 / 操作同一条）：分级三开关 / 排序 / 全选 / 重新读取 + 页面注入的操作按钮
+                 整条锁不锁看《若可操作》= 目录就绪（没配目录就没数据可读）且没在读取（读的时候不许改条件） -->
+            <Border
+                x:Name="工具条"
+                Grid.Row="1"
+                Padding="12,10"
+                IsEnabled="{Binding 若可操作}"
+                Background="{DynamicResource SemiColorFill0}"
+                CornerRadius="8">
+                <StackPanel Spacing="8">
+                    <WrapPanel ItemSpacing="16" LineSpacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                            <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_大众级}}" IsChecked="{Binding 含大众级}" />
+                            <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_限制级}}" IsChecked="{Binding 含限制级}" />
+                            <CheckBox Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.分级_成人级}}" IsChecked="{Binding 含成人级}" />
+                        </StackPanel>
+                        <Border Width="1" Margin="0,4" Background="{DynamicResource SemiColorBorder}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <TextBlock VerticalAlignment="Center" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_排序}}" />
+                            <扩展:选项下拉框
+                                MinWidth="128"
+                                ItemsSource="{Binding 排序选项}"
+                                选中值="{Binding 选中排序}" />
+                        </StackPanel>
+                        <Button Command="{Binding 全选Command}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_全选}}" />
+                        <Button Command="{Binding 重新读取_异步Command}" Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_重新读取}}" />
+
+                        <!-- 页面操作按钮（删除 / 解包 / 添加到官方备份…）由各管理页注入，落在同一条工具条里（照旧版） -->
+                        <ContentPresenter Content="{Binding 底部操作, ElementName=墙}" VerticalAlignment="Center" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 卡片墙（虚拟化换行网格）/ 空态 -->
+            <Border
+                Grid.Row="0"
+                Background="{DynamicResource SemiColorFill0}"
+                BorderBrush="{DynamicResource SemiColorBorder}"
+                BorderThickness="1"
+                CornerRadius="8"
+                ClipToBounds="True">
+                <Panel>
+                    <!-- 卡片墙的滚动条要离圆角远一点：默认贴在边框内沿、上下端会顶到圆角上（看着像"从圆角里钻出来"），
+                         所以给滚动条加内缩边距，并让边框裁剪内容 -->
+                    <ScrollViewer Padding="6" IsVisible="{Binding 若显示墙}" SizeChanged="当墙尺寸变化">
+                        <ScrollViewer.Styles>
+                            <Style Selector="ScrollBar:vertical">
+                                <Setter Property="Margin" Value="0,6,4,6" />
+                            </Style>
+                            <Style Selector="ScrollBar:horizontal">
+                                <Setter Property="Margin" Value="6,0,6,4" />
+                            </Style>
+                        </ScrollViewer.Styles>
+                        <ItemsControl ItemsSource="{Binding 条目集}" VerticalAlignment="Top">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <u:VirtualizingUniformGrid
+                                        Columns="{Binding 列数}"
+                                        ItemWidth="117"
+                                        ItemHeight="138"
+                                        UniformItemHeight="True"
+                                        CacheLength="0.5" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="local:壁纸墙条目">
+                                    <Grid Margin="1.5" AttachedToVisualTree="当卡片进入视口" DetachedFromVisualTree="当卡片离开视口">
+                                        <!-- 用框架《图文按钮》（0.1.0.3 起「选中 / 勾选」可分离）：勾选＝本组件的《:checked》样式画中性灰底（随主题）+ 右下角勾选角标；文本超宽由它自己省略号
+                                             《勾选触发》= 无 = 控件完全不碰状态（左键只抛 Click），勾选只走卡片上的右键隧道；分离模式下《选中》管视觉、《勾选》管角标，两条绑定都指向《是否勾选》（不再需要「影子选中态」）
+                                             当前查看（详情面板对应的那张）卡片不上色；悬停＝框架默认的《填充 1》（随主题）（2026-10-10 定稿「A+D」） -->
+                                        <扩展:图文按钮
+                                            图片="{Binding 缩略图}"
+                                            动图="{Binding 卡片动图源}"
+                                            文本="{Binding 名称}"
+                                            图片形状="圆角矩形"
+                                            图片圆角="6"
+                                            图片宽度="106"
+                                            图片高度="106"
+                                            Padding="3"
+                                            图文间距="3"
+                                            启用选择="True"
+                                            勾选与选中合一="False"
+                                            勾选触发="无"
+                                            是否选中="{Binding 是否勾选}"
+                                            是否勾选="{Binding 是否勾选}"
+                                            选中颜色="{x:Null}"
+                                            选中效果="仅背景"
+                                            VerticalAlignment="Top"
+                                            ToolTip.Tip="{Binding 名称}"
+                                            Click="当卡片单击" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <StackPanel
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="12"
+                        IsVisible="{Binding 若显示空态}">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            MaxWidth="420"
+                            Opacity="0.75"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap"
+                            Text="{Binding 空态文本^}" />
+                        <Button
+                            HorizontalAlignment="Center"
+                            Command="{Binding 去设置Command}"
+                            Content="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_去设置}}"
+                            IsVisible="{Binding 若空态需去设置}" />
+                    </StackPanel>
+                </Panel>
+            </Border>
+        </Grid>
+
+        <!-- 右列：壁纸信息占满剩余空间（高度稳定，不随选中与否跳动），提示面板贴底、高度随内容 -->
+        <Grid Grid.Column="1" RowDefinitions="*,Auto" RowSpacing="10">
+        <!-- 详情面板（旧版叫"壁纸信息"） -->
+        <Border
+            Grid.Row="0"
+            Padding="12"
+            Background="{DynamicResource SemiColorFill0}"
+            BorderBrush="{DynamicResource SemiColorBorder}"
+            BorderThickness="1"
+            CornerRadius="8">
+            <StackPanel HorizontalAlignment="Center" Spacing="10">
+                <TextBlock
+                    FontWeight="SemiBold"
+                    HorizontalAlignment="Center"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_详情_标题}}" />
+
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    Opacity="0.75"
+                    TextAlignment="Center"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_详情_未选择}}"
+                    TextWrapping="Wrap"
+                    IsVisible="{Binding !若已选详情}" />
+
+                <StackPanel Spacing="8" IsVisible="{Binding 若已选详情}">
+                    <Border
+                        Width="180" Height="180"
+                        HorizontalAlignment="Center"
+                        Background="{DynamicResource SemiColorFill1}"
+                        ClipToBounds="True"
+                        CornerRadius="6">
+                        <Panel>
+                            <Image Source="{Binding 详情缩略图}" Stretch="UniformToFill" IsVisible="{Binding !若详情有动图}" />
+                            <gif:GifImage Source="{Binding 详情动图源}" Stretch="UniformToFill" IsVisible="{Binding 若详情有动图}" />
+                        </Panel>
+                    </Border>
+                    <TextBlock
+                        FontWeight="SemiBold"
+                        HorizontalAlignment="Center"
+                        Text="{Binding 当前详情条目.名称}"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 当前详情条目.大小文本}" TextAlignment="Center" TextWrapping="Wrap" />
+                    <!-- 分级 + 类型同一行：分级在左（文字），类型标签在右（Semi《TagLabel》纯色，一种类型一种颜色）；
+                         标签本身就是类型，不再写「壁纸类型：」四个字（2026-10-12 用户要求） -->
+                    <StackPanel
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="6">
+                        <TextBlock VerticalAlignment="Center" Opacity="0.75" Text="{Binding 详情分级文本^}" TextAlignment="Center" TextWrapping="Wrap" />
+                        <Label
+                            VerticalAlignment="Center"
+                            Theme="{DynamicResource TagLabel}"
+                            Classes="Solid"
+                            Classes.Blue="{Binding 当前详情条目.若类型蓝}"
+                            Classes.Green="{Binding 当前详情条目.若类型绿}"
+                            Classes.Orange="{Binding 当前详情条目.若类型橙}"
+                            Classes.Purple="{Binding 当前详情条目.若类型紫}"
+                            Classes.Grey="{Binding 当前详情条目.若类型灰}"
+                            Content="{Binding 当前详情条目.类型文本}" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- 合计 / 已选 + 操作提示（照旧版放壁纸信息下面） -->
+        <Border
+            Grid.Row="1"
+            Padding="12,10"
+            Background="{DynamicResource SemiColorFill0}"
+            CornerRadius="8">
+            <StackPanel HorizontalAlignment="Center" Spacing="6">
+                <TextBlock
+                    FontWeight="SemiBold"
+                    HorizontalAlignment="Center"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_提示_标题}}" />
+                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 合计文本^}" TextAlignment="Center" />
+                <TextBlock HorizontalAlignment="Center" Opacity="0.75" Text="{Binding 已选文本^}" TextAlignment="Center" />
+                <TextBlock
+                    FontSize="12"
+                    Opacity="0.6"
+                    Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.壁纸墙_提示}}"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+        </Grid>
+        </Grid>
+
+        <!-- 遮罩式加载：宿主只覆盖本组件（= 页面内容），导航栏在外不受影响
+             HostId 由视图模型按页面给（每页一个）——同名宿主 Ursa 只认先注册的那一个，四个管理页的墙是同时挂在树里的 -->
+        <u:OverlayDialogHost x:Name="遮罩宿主体" />
+    </Panel>
+</UserControl>

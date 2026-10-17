@@ -1,0 +1,11 @@
+﻿<ResourceDictionary 
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- 应用图标（壁纸引擎工具箱）：标题栏与托盘回落共用
+         位图源见 资源/图标/应用图标.png（256×256）；程序与任务栏图标用多尺寸 资源/图标/应用图标.ico -->
+    <DrawingImage x:Key="应用图标">
+        <DrawingGroup>
+            <ImageDrawing ImageSource="/资源/图标/应用图标.png" Rect="0,0,256,256" />
+        </DrawingGroup>
+    </DrawingImage>
+</ResourceDictionary>
