@@ -7,8 +7,8 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <FileVersion>$(AssemblyVersion)</FileVersion>
-    <AssemblyVersion>1.0.0.1</AssemblyVersion>
-    <Version>1.0.0.1</Version>
+    <AssemblyVersion>1.0.0.2</AssemblyVersion>
+    <Version>1.0.0.2</Version>
     <ApplicationIcon>资源\图标\应用图标.ico</ApplicationIcon>
   </PropertyGroup>
 
