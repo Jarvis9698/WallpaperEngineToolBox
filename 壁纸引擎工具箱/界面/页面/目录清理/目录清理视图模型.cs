@@ -338,8 +338,19 @@ internal sealed partial class 目录清理视图模型 : ObservableObject, 接�
         if (参数.PropertyName != nameof(清理栏视图模型.当前选中))
             return;
 
-        if (发送者 is 清理栏视图模型 栏 && 栏.当前选中 is { } 行)
-            当前详情 = 行;
+        if (发送者 is not 清理栏视图模型 栏 || 栏.当前选中 is not { } 行)
+            return;
+
+        当前详情 = 行;
+
+        // 其余两栏的选中清掉（2026-11-03 用户反馈：点左边一栏的行、再点回原来那栏的同一行，
+        // 详情面板不刷新 —— 因为那一栏的 ListBox 选中项一直是它自己、没有变化，SelectionChanged 不会再触发）。
+        // 清掉后点回来就是「空 → 该行」的变化，详情自然重算；也符合「详情以最近点选的那一栏为准」的语义。
+        foreach (清理栏视图模型 其他栏 in 三栏)
+        {
+            if (!ReferenceEquals(其他栏, 栏) && 其他栏.当前选中 is not null)
+                其他栏.当前选中 = null;
+        }
     }
 
     private void 刷新可用性() => 若有勾选 = 三栏.Sum(栏 => 栏.已选数) > 0;
