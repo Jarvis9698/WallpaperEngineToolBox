@@ -28,7 +28,10 @@ public class 测试_可选项
         public void OnNext(string? 值) => 最新 = 值;
     }
 
-    [Fact]
+    /// <summary>
+    /// 标题随语言刷新：切语言必须在界面线程上做，否则会跨线程写入其它用例遗留的本地化订阅（控件是线程亲和的）
+    /// </summary>
+    [AvaloniaFact]
     public void 标题随语言刷新()
     {
         本地化管理器.初始化();
@@ -96,12 +99,15 @@ public class 测试_可选项
         窗口.Show();
         Dispatcher.UIThread.RunJobs();
 
+        测试等待.直到(() => 文本.Text == "每次询问", "默认项模板按中文显示标题", () => $"当前文本=<{文本.Text}>");
         Assert.Equal("每次询问", 文本.Text);
 
         本地化管理器.切换语言(枚举_语言.英文);
         try
         {
             Dispatcher.UIThread.RunJobs();
+            测试等待.直到(() => 文本.Text == "Ask every time", "默认项模板的标题随语言切到英文",
+                () => $"当前文本=<{文本.Text}>，当前语言={本地化管理器.当前语言}");
             Assert.Equal("Ask every time", 文本.Text);
         }
         finally
@@ -110,6 +116,8 @@ public class 测试_可选项
             Dispatcher.UIThread.RunJobs();
         }
 
+        测试等待.直到(() => 文本.Text == "每次询问", "默认项模板的标题随语言切回中文",
+            () => $"当前文本=<{文本.Text}>，当前语言={本地化管理器.当前语言}");
         Assert.Equal("每次询问", 文本.Text);
         窗口.Close();
     }

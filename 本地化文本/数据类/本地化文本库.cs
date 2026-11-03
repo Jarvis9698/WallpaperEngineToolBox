@@ -35,7 +35,7 @@ namespace _壁纸引擎工具箱.本地化文本
         {
             ["中文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(222)
+                ["工具箱"] = () => new Dictionary<string, string>(220)
                 {
                     ["工具箱:导航标题"] = "功能导航",
                     ["工具箱:导航_主页"] = "主页",
@@ -70,8 +70,6 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:主页_链接_许可"] = "完整许可与第三方声明见仓库：第三方库/RePKG/LICENSE、THIRD-PARTY-NOTICES.txt（发布时随包附上）。",
                     ["工具箱:主页_链接_打开失败标题"] = "打开链接失败",
                     ["工具箱:主页_链接_打开失败内容"] = "打不开这个网址：{0}，请手动复制到浏览器。",
-                    ["工具箱:主页_进度标题"] = "开发进度",
-                    ["工具箱:主页_进度内容"] = "阶段一~阶段四已完成：框架接入、设置页与目录识别、数据层（加载器 / 并行读取 / 缩略图 / 长路径）、壁纸墙、批量操作（删除 / 备份 / 解包）与差异变更（比对 / 同步 / 回滚）都已接真实数据并实测；当前在做阶段五打磨与打包发布验证。",
                     ["工具箱:页面_建设中标题"] = "此页面正在建设中",
                     ["工具箱:页面_建设中说明"] = "功能按《开发计划》逐项接入：先落地数据与加载器，再接界面。",
                     ["工具箱:页面_计划标题"] = "计划内容",
@@ -260,7 +258,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_添加到官方备份_确认内容"] = "确定把已勾选的 {0} 个壁纸复制到官方备份目录吗？同名的旧备份会先移入回收站。",
                     ["工具箱:操作_添加到官方备份_未配置内容"] = "还没有配置官方备份目录，请先在设置页指定。",
                 },
-                ["框架"] = () => new Dictionary<string, string>(15)
+                ["框架"] = () => new Dictionary<string, string>(23)
                 {
                     ["框架:浅色模式"] = "浅色模式",
                     ["框架:深色模式"] = "深色模式",
@@ -277,6 +275,14 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["框架:隐藏到托盘"] = "隐藏到托盘",
                     ["框架:关闭询问_说明"] = "要直接关闭程序，还是隐藏到系统托盘继续在后台运行？",
                     ["框架:以后都按此选择"] = "以后都按此选择",
+                    ["框架:导航_下一个"] = "下一个",
+                    ["框架:导航_上一个"] = "上一个",
+                    ["框架:导航_左"] = "左",
+                    ["框架:导航_右"] = "右",
+                    ["框架:导航_上"] = "上",
+                    ["框架:导航_下"] = "下",
+                    ["框架:导航_第一个"] = "第一个",
+                    ["框架:导航_最后一个"] = "最后一个",
                 },
                 ["窗口"] = () => new Dictionary<string, string>(1)
                 {
@@ -290,7 +296,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["英文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(222)
+                ["工具箱"] = () => new Dictionary<string, string>(220)
                 {
                     ["工具箱:导航标题"] = "Navigation",
                     ["工具箱:导航_主页"] = "Home",
@@ -325,8 +331,6 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:主页_链接_许可"] = "Full licenses and third-party notices: 第三方库/RePKG/LICENSE and THIRD-PARTY-NOTICES.txt (shipped with releases).",
                     ["工具箱:主页_链接_打开失败标题"] = "Could not open the link",
                     ["工具箱:主页_链接_打开失败内容"] = "Could not open this URL: {0}. Please copy it into your browser.",
-                    ["工具箱:主页_进度标题"] = "Progress",
-                    ["工具箱:主页_进度内容"] = "Stages 1-4 are done: framework setup, settings and folder detection, data layer (loader, parallel loading, thumbnails, long paths), wallpaper wall, bulk actions (delete / backup / unpack) and diff & changes (compare / sync / roll back) all run on real data and have been verified. Stage 5 (polish and packaging) is in progress.",
                     ["工具箱:页面_建设中标题"] = "This page is under construction",
                     ["工具箱:页面_建设中说明"] = "Features land one by one following the development plan: data and loaders first, then the UI.",
                     ["工具箱:页面_计划标题"] = "Planned",
@@ -515,7 +519,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_添加到官方备份_确认内容"] = "Copy the {0} checked wallpapers into the official backup folder? Any existing copy with the same name goes to the Recycle Bin first.",
                     ["工具箱:操作_添加到官方备份_未配置内容"] = "The official backup folder is not set yet; pick it on the Settings page first.",
                 },
-                ["框架"] = () => new Dictionary<string, string>(15)
+                ["框架"] = () => new Dictionary<string, string>(23)
                 {
                     ["框架:浅色模式"] = "Light",
                     ["框架:深色模式"] = "Dark",
@@ -532,6 +536,14 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["框架:隐藏到托盘"] = "Hide to tray",
                     ["框架:关闭询问_说明"] = "Close the app or keep it running in the system tray?",
                     ["框架:以后都按此选择"] = "Always use this choice",
+                    ["框架:导航_下一个"] = "Next",
+                    ["框架:导航_上一个"] = "Previous",
+                    ["框架:导航_左"] = "Left",
+                    ["框架:导航_右"] = "Right",
+                    ["框架:导航_上"] = "Up",
+                    ["框架:导航_下"] = "Down",
+                    ["框架:导航_第一个"] = "First",
+                    ["框架:导航_最后一个"] = "Last",
                 },
                 ["窗口"] = () => new Dictionary<string, string>(1)
                 {
@@ -545,7 +557,7 @@ namespace _壁纸引擎工具箱.本地化文本
             },
             ["日文"] = new Dictionary<string, Func<Dictionary<string, string>>>(4)
             {
-                ["工具箱"] = () => new Dictionary<string, string>(222)
+                ["工具箱"] = () => new Dictionary<string, string>(220)
                 {
                     ["工具箱:导航标题"] = "ナビゲーション",
                     ["工具箱:导航_主页"] = "ホーム",
@@ -580,8 +592,6 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:主页_链接_许可"] = "完全なライセンスと第三者表記：リポジトリ内の 第三方库/RePKG/LICENSE・THIRD-PARTY-NOTICES.txt（リリースに同梱）。",
                     ["工具箱:主页_链接_打开失败标题"] = "リンクを開けませんでした",
                     ["工具箱:主页_链接_打开失败内容"] = "この URL を開けませんでした：{0}。ブラウザーに手動で貼り付けてください。",
-                    ["工具箱:主页_进度标题"] = "開発状況",
-                    ["工具箱:主页_进度内容"] = "フェーズ 1〜4 は完了：フレームワーク接続、設定とフォルダー検出、データ層（読み込み／並列読み込み／サムネイル／長いパス）、壁紙ウォール、一括操作（削除／バックアップ／展開）、差分と変更（比較／同期／ロールバック）はいずれも実データで動作確認済みです。現在はフェーズ 5（仕上げとパッケージング）を進めています。",
                     ["工具箱:页面_建设中标题"] = "このページは準備中です",
                     ["工具箱:页面_建设中说明"] = "開発計画に沿って機能を順次追加します。まずデータと読み込み、続いて画面です。",
                     ["工具箱:页面_计划标题"] = "予定している機能",
@@ -770,7 +780,7 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["工具箱:操作_添加到官方备份_确认内容"] = "選択した {0} 件の壁紙を公式バックアップフォルダーにコピーしますか？同名の既存バックアップは先にごみ箱へ移動します。",
                     ["工具箱:操作_添加到官方备份_未配置内容"] = "公式バックアップフォルダーが未設定です。先に設定ページで指定してください。",
                 },
-                ["框架"] = () => new Dictionary<string, string>(15)
+                ["框架"] = () => new Dictionary<string, string>(23)
                 {
                     ["框架:浅色模式"] = "ライト",
                     ["框架:深色模式"] = "ダーク",
@@ -787,6 +797,14 @@ namespace _壁纸引擎工具箱.本地化文本
                     ["框架:隐藏到托盘"] = "トレイに格納",
                     ["框架:关闭询问_说明"] = "アプリを終了しますか、それともトレイに格納してバックグラウンドで実行し続けますか？",
                     ["框架:以后都按此选择"] = "今後もこの選択を使う",
+                    ["框架:导航_下一个"] = "次へ",
+                    ["框架:导航_上一个"] = "前へ",
+                    ["框架:导航_左"] = "左",
+                    ["框架:导航_右"] = "右",
+                    ["框架:导航_上"] = "上",
+                    ["框架:导航_下"] = "下",
+                    ["框架:导航_第一个"] = "先頭",
+                    ["框架:导航_最后一个"] = "末尾",
                 },
                 ["窗口"] = () => new Dictionary<string, string>(1)
                 {

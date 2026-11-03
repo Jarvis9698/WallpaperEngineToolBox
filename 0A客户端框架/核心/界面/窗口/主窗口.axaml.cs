@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using Ursa.Controls;
 using _壁纸引擎工具箱.核心;
 using _壁纸引擎工具箱.核心.本地设置系统;
+using _壁纸引擎工具箱.核心.输入系统;
 
 namespace _壁纸引擎工具箱.核心.界面;
 
@@ -56,6 +57,10 @@ public partial class 主窗口 : UrsaWindow
 
     private void 当主窗口关闭时(object? 发送者, EventArgs 参数)
     {
+        输入管理器.卸载(this);
+        输入管理器.设置保存委托(null);
+        弹层宿主定位.清空();
+
         if (DataContext is 主窗口视图模型 视图模型)
             视图模型.记录主窗口关闭();
     }
@@ -114,19 +119,24 @@ public partial class 主窗口 : UrsaWindow
         try
         {
             var 模型 = new 关闭询问弹层模型();
-            await OverlayDialog.ShowCustomAsync<关闭询问弹层, 关闭询问弹层模型, object?>(
-                模型,
-                hostId: "主窗口最高层级",
-                options: new OverlayDialogOptions()
-                {
-                    HorizontalAnchor = HorizontalPosition.Center,
-                    VerticalAnchor = VerticalPosition.Center,
-                    CanLightDismiss = true,
-                    CanDragMove = false,
-                    IsCloseButtonVisible = false,
-                    CanResize = false,
-                },
-                token: null);
+            var 弹层 = new 关闭询问弹层 { DataContext = 模型 };
+            using (输入管理器.推入阻断("关闭询问层", 枚举_阻断范围.范围外, 弹层宿主定位.取("主窗口最高层级", this)))
+            {
+                await OverlayDialog.ShowCustomAsync<object?>(
+                    弹层,
+                    模型,
+                    "主窗口最高层级",
+                    new OverlayDialogOptions()
+                    {
+                        HorizontalAnchor = HorizontalPosition.Center,
+                        VerticalAnchor = VerticalPosition.Center,
+                        CanLightDismiss = true,
+                        CanDragMove = false,
+                        IsCloseButtonVisible = false,
+                        CanResize = false,
+                    },
+                    null);
+            }
 
             switch (模型.选择结果)
             {
@@ -201,6 +211,8 @@ public partial class 主窗口 : UrsaWindow
     protected override void OnOpened(EventArgs 参数)
     {
         base.OnOpened(参数);
+        输入管理器.安装(this);
+        输入管理器.设置保存委托(() => _ = 本地设置管理器.保存设置_异步());
         关闭系统窗口投影();
         界面预热.执行(this, 主窗口通知管理器);
     }

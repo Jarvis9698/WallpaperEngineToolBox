@@ -101,7 +101,7 @@ namespace _壁纸引擎工具箱.核心.界面
         }
 
         /// <summary>
-        /// 生成托盘图标：优先使用应用 .ico（Windows 托盘标准格式、多尺寸最清晰），失败回落《应用图标》渲染
+        /// 生成托盘图标：优先使用官方 .ico（Windows 托盘标准格式、多尺寸最清晰），失败回落《应用图标》矢量渲染
         /// </summary>
         private static WindowIcon? 生成图标()
         {

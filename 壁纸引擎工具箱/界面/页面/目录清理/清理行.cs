@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using _壁纸引擎工具箱.核心.本地化系统;
 using _壁纸引擎工具箱.本地化文本;
@@ -8,7 +7,7 @@ using _壁纸引擎工具箱.数据结构;
 
 namespace _壁纸引擎工具箱.界面;
 
-/// <summary>目录清理页的一行：候选 + 缩略图 + 勾选 / 选中 + 本地化徽标</summary>
+/// <summary>目录清理页的一行：候选 + 勾选 / 选中 + 本地化徽标（目录没有可展示的预览图，图标由 XAML 统一给）</summary>
 internal sealed partial class 清理行 : ObservableObject
 {
     private readonly Action _当勾选变化;
@@ -47,13 +46,6 @@ internal sealed partial class 清理行 : ObservableObject
     /// <summary>是否选中（详情面板显示的）</summary>
     [ObservableProperty]
     private bool _是否选中;
-
-    /// <summary>缩略图（有预览图才取；行进入视口时请求）</summary>
-    [ObservableProperty]
-    private Bitmap? _缩略图;
-
-    /// <summary>是否已取过缩略图（没有预览图的就别反复尝试）</summary>
-    public bool 已试过缩略图 { get; set; }
 
     partial void On是否勾选Changed(bool value) => _当勾选变化();
 

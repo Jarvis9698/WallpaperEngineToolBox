@@ -280,11 +280,7 @@
                     TextWrapping="Wrap" />
             </StackPanel>
 
-            <!-- 开发进度 -->
-            <StackPanel Spacing="6">
-                <TextBlock FontWeight="SemiBold" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_进度标题}}" />
-                <TextBlock Opacity="0.75" TextWrapping="Wrap" Text="{本地化 {x:Static 本地化文本:本地化键_工具箱.主页_进度内容}}" />
-            </StackPanel>
+            <!-- 开发进度：2026-11-03 用户要求砍掉 —— 内部进度不该显示给用户 -->
         </StackPanel>
     </ScrollViewer>
 </UserControl>
