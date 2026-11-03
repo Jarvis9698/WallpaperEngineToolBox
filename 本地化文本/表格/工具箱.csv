@@ -33,8 +33,6 @@
 工具箱:主页_链接_许可,完整许可与第三方声明见仓库：第三方库/RePKG/LICENSE、THIRD-PARTY-NOTICES.txt（发布时随包附上）。,"Full licenses and third-party notices: 第三方库/RePKG/LICENSE and THIRD-PARTY-NOTICES.txt (shipped with releases).",完全なライセンスと第三者表記：リポジトリ内の 第三方库/RePKG/LICENSE・THIRD-PARTY-NOTICES.txt（リリースに同梱）。,
 工具箱:主页_链接_打开失败标题,打开链接失败,Could not open the link,リンクを開けませんでした,
 工具箱:主页_链接_打开失败内容,打不开这个网址：{0}，请手动复制到浏览器。,"Could not open this URL: {0}. Please copy it into your browser.",この URL を開けませんでした：{0}。ブラウザーに手動で貼り付けてください。,
-工具箱:主页_进度标题,开发进度,Progress,開発状況,
-工具箱:主页_进度内容,阶段一~阶段四已完成：框架接入、设置页与目录识别、数据层（加载器 / 并行读取 / 缩略图 / 长路径）、壁纸墙、批量操作（删除 / 备份 / 解包）与差异变更（比对 / 同步 / 回滚）都已接真实数据并实测；当前在做阶段五打磨与打包发布验证。,"Stages 1-4 are done: framework setup, settings and folder detection, data layer (loader, parallel loading, thumbnails, long paths), wallpaper wall, bulk actions (delete / backup / unpack) and diff & changes (compare / sync / roll back) all run on real data and have been verified. Stage 5 (polish and packaging) is in progress.",フェーズ 1〜4 は完了：フレームワーク接続、設定とフォルダー検出、データ層（読み込み／並列読み込み／サムネイル／長いパス）、壁紙ウォール、一括操作（削除／バックアップ／展開）、差分と変更（比較／同期／ロールバック）はいずれも実データで動作確認済みです。現在はフェーズ 5（仕上げとパッケージング）を進めています。,
 工具箱:页面_建设中标题,此页面正在建设中,This page is under construction,このページは準備中です,
 工具箱:页面_建设中说明,功能按《开发计划》逐项接入：先落地数据与加载器，再接界面。,"Features land one by one following the development plan: data and loaders first, then the UI.",開発計画に沿って機能を順次追加します。まずデータと読み込み、続いて画面です。,
 工具箱:页面_计划标题,计划内容,Planned,予定している機能,
