@@ -225,37 +225,6 @@ internal sealed partial class 目录清理视图模型 : ObservableObject, 接�
         }
     }
 
-    /// <summary>取一行的缩略图（有预览图才取；由视图在行进入视口时调用）</summary>
-    /// <param name="行">目标行</param>
-    public async Task 取缩略图_异步(清理行 行)
-    {
-        if (行.已试过缩略图 || 行.候选.预览图路径.Length == 0)
-            return;
-
-        行.已试过缩略图 = true;
-
-        try
-        {
-            壁纸 垫片 = new()
-            {
-                目录路径 = 行.候选.目录路径 + System.IO.Path.DirectorySeparatorChar,
-                预览图文件名 = System.IO.Path.GetFileName(行.候选.预览图路径),
-            };
-
-            Bitmap? 图 = await 缩略图加载器.实例.取缩略图_异步(垫片, 96, _本页取消?.Token ?? default);
-
-            if (图 is not null)
-                行.缩略图 = 图;
-        }
-        catch (OperationCanceledException)
-        {
-        }
-        catch (Exception 异常)
-        {
-            日志.调试($"目录清理取缩略图失败（已忽略）。目录<{行.候选.目录路径}>，异常信息如下:\n{异常.Message}");
-        }
-    }
-
     private async Task 扫描_异步()
     {
         若扫描中 = true;
