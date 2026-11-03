@@ -21,7 +21,7 @@ public class 测试_本地设置存储
     {
         var 设置 = new 本地设置
         {
-            客户端版本 = new Version(0, 1, 0, 3),
+            客户端版本 = new Version(0, 1, 1, 3),
             语言 = 枚举_语言.日文,
             浅色主题 = false,
             关窗行为 = 枚举_关窗行为.隐藏到托盘,
@@ -29,7 +29,7 @@ public class 测试_本地设置存储
 
         string json = JsonSerializer.Serialize(设置, _选项);
 
-        Assert.Contains("\"客户端版本\":\"0.1.0.3\"", json);
+        Assert.Contains("\"客户端版本\":\"0.1.1.3\"", json);
         Assert.Contains("\"语言\":\"日文\"", json);
         Assert.Contains("\"浅色主题\":false", json);
         Assert.Contains("\"关窗行为\":\"隐藏到托盘\"", json);
@@ -59,7 +59,7 @@ public class 测试_本地设置存储
             string 路径 = Path.Combine(目录, "客户端设置.json");
             var 原设置 = new 本地设置
             {
-                客户端版本 = new Version(0, 1, 0, 3),
+                客户端版本 = new Version(0, 1, 1, 3),
                 语言 = 枚举_语言.英文,
                 关窗行为 = 枚举_关窗行为.直接关闭,
             };
@@ -72,7 +72,7 @@ public class 测试_本地设置存储
             Assert.True(读成功, 读报错);
             Assert.Equal(枚举_语言.英文, 读回值.语言);
             Assert.Equal(枚举_关窗行为.直接关闭, 读回值.关窗行为);
-            Assert.Equal(new Version(0, 1, 0, 3), 读回值.客户端版本);
+            Assert.Equal(new Version(0, 1, 1, 3), 读回值.客户端版本);
         }
         finally
         {

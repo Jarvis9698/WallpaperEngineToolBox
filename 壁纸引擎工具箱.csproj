@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -28,6 +28,15 @@
     <Content Include="资源\图标\应用图标.ico" />
     <AvaloniaResource Include="资源\图标\应用图标.png" />
     <AvaloniaResource Include="资源\图标\应用图标.ico" />
+    <AvaloniaResource Include="资源\示例图\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 许可与第三方声明随产物输出（MIT / BSD-3-Clause 都要求分发时保留） -->
+    <None Update="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="THIRD-PARTY-LICENSES\**\*.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="THIRD-PARTY-LICENSES\**\*.md" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

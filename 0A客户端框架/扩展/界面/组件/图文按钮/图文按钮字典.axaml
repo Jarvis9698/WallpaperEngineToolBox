@@ -1,11 +1,12 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:本地="clr-namespace:_壁纸引擎工具箱.扩展.界面"
     xmlns:gif="clr-namespace:Avalonia.Labs.Gif;assembly=Avalonia.Labs.Gif">
 
-    <!-- 图文按钮主题：图片（静态 / 动图）+ 文本的卡片式按钮
-         徽章（数字 / 红点 / 勾选角标）为自制覆盖层；选中描边与背景由控件代码按《选中效果》绘制 -->
+    <!-- 图文按钮主题：图片（静态 / 动图 / 矢量图标）+ 文本的卡片式按钮
+         徽章（数字 / 红点 / 勾选角标）为自制覆盖层；选中描边与背景由控件代码按《选中效果》绘制
+         图片槽三通道互斥（图标几何 → 动图 → 图片），显隐由控件切换，本模板只提供容器 -->
     <ControlTheme x:Key="{x:Type 本地:图文按钮}" TargetType="本地:图文按钮">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
@@ -14,6 +15,8 @@
         <Setter Property="Padding" Value="8" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Foreground" Value="{DynamicResource SemiColorText0}" />
+        <!-- 图片槽底色：默认值即旧外观（主题填充色），使用方传 Transparent 可得纯图标工具条 -->
+        <Setter Property="图片框背景" Value="{DynamicResource SemiColorFill0}" />
         <!-- 选中与徽章默认配色（使用方可直接覆写属性） -->
         <Setter Property="选中颜色" Value="{DynamicResource SemiColorPrimary}" />
         <Setter Property="徽章底色" Value="#E8453C" />
@@ -40,8 +43,13 @@
                                    Margin="{TemplateBinding 图片边距}">
                                 <Border Name="PART_图片框"
                                         ClipToBounds="True"
-                                        Background="{DynamicResource SemiColorFill0}">
+                                        Background="{TemplateBinding 图片框背景}">
                                     <Panel>
+                                        <!-- 矢量图标：与静态图 / 动图共用同一图片槽（尺寸、裁剪、居中一致），显隐由控件三选一切换 -->
+                                        <Path Name="PART_图标"
+                                              Stretch="Uniform"
+                                              Data="{TemplateBinding 图标几何}"
+                                              IsVisible="False" />
                                         <Image Name="PART_静态图" Stretch="{TemplateBinding 图片缩放}" />
                                         <gif:GifImage Name="PART_动图" Stretch="{TemplateBinding 图片缩放}" />
                                     </Panel>
@@ -71,7 +79,8 @@
                                         IsVisible="False"
                                         Background="#E8453C" />
                             </Panel>
-                            <!-- 文本区：主文本 + 副文本 + 副文本集（宽度与位置由控件按《文本位置》切换） -->
+                            <!-- 文本区：主文本 + 副文本 + 副文本集（宽度与位置由控件按《文本位置》切换）
+                                 主文本与副文本的字号由控件按《文本字号》/《副文本字号》赋值，NaN 时清空属性以沿用继承 -->
                             <StackPanel Name="PART_文本堆" Grid.Row="1" Grid.Column="0" Spacing="2">
                                 <TextBlock Name="PART_主文本"
                                            Text="{TemplateBinding 文本}"
@@ -79,7 +88,6 @@
                                            TextTrimming="CharacterEllipsis" />
                                 <TextBlock Name="PART_副文本"
                                            Text="{TemplateBinding 副文本}"
-                                           FontSize="{TemplateBinding 副文本字号}"
                                            Opacity="{TemplateBinding 副文本透明度}"
                                            TextAlignment="{TemplateBinding 文本对齐}"
                                            TextTrimming="CharacterEllipsis"
@@ -90,7 +98,6 @@
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding}"
-                                                       FontSize="{Binding $parent[本地:图文按钮].副文本字号}"
                                                        Opacity="{Binding $parent[本地:图文按钮].副文本透明度}"
                                                        TextAlignment="{Binding $parent[本地:图文按钮].文本对齐}"
                                                        TextTrimming="CharacterEllipsis" />
@@ -114,6 +121,16 @@
 
         <Style Selector="^:disabled">
             <Setter Property="Opacity" Value="0.5" />
+        </Style>
+
+        <!-- 图标着色：填充统一取《图标实际刷子》（控件按「《图标刷子》为空则取 Foreground」维护），只有一处赋值，不依赖样式先后 -->
+        <Style Selector="^ /template/ Path#PART_图标">
+            <Setter Property="Fill" Value="{Binding $parent[本地:图文按钮].图标实际刷子}" />
+        </Style>
+
+        <!-- 实心背景：整块填实选中颜色（全不透明）且不画描边，图片槽同步填实形成整块高亮 -->
+        <Style Selector="^:选中实心 /template/ Border#PART_图片框">
+            <Setter Property="Background" Value="{Binding $parent[本地:图文按钮].选中颜色}" />
         </Style>
     </ControlTheme>
 </ResourceDictionary>

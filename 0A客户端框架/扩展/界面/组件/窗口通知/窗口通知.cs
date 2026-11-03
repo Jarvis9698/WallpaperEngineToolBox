@@ -1,4 +1,4 @@
-﻿using Avalonia.Controls.Notifications;
+using Avalonia.Controls.Notifications;
 using Avalonia.Threading;
 using _壁纸引擎工具箱.核心.界面;
 using System;

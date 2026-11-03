@@ -1,9 +1,11 @@
-﻿using _壁纸引擎工具箱.本地化文本;
+using _壁纸引擎工具箱.本地化文本;
 using _壁纸引擎工具箱.核心.本地化系统;
 using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using NLog;
 using _壁纸引擎工具箱.核心;
+using _壁纸引擎工具箱.核心.界面;
+using _壁纸引擎工具箱.核心.输入系统;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -101,20 +103,25 @@ namespace _壁纸引擎工具箱.扩展.界面
                 按钮结构: 按钮结构,
                 内容最大宽度: 300,
                 内容最大高度: 400);
-            return await OverlayDialog.ShowCustomAsync<通用对话框, 通用对话框模型, object?>(
-                外层模型,
-                hostId: 宿主,
-                options: new OverlayDialogOptions()
-                {
-                    FullScreen = 若为全屏,
-                    HorizontalAnchor = HorizontalPosition.Center,
-                    VerticalAnchor = VerticalPosition.Center,
-                    CanLightDismiss = 若可快捷关闭,
-                    CanDragMove = 若可拖拽,
-                    IsCloseButtonVisible = 按钮结构 == 枚举_对话框按钮结构.无按钮,
-                    CanResize = 若可调尺寸,
-                },
-                token: 取消令牌);
+            var 弹层 = new 通用对话框 { DataContext = 外层模型 };
+            using (输入管理器.推入阻断("对话框", 枚举_阻断范围.范围外, 弹层宿主定位.取(宿主)))
+            {
+                return await OverlayDialog.ShowCustomAsync<object?>(
+                    弹层,
+                    外层模型,
+                    宿主,
+                    new OverlayDialogOptions()
+                    {
+                        FullScreen = 若为全屏,
+                        HorizontalAnchor = HorizontalPosition.Center,
+                        VerticalAnchor = VerticalPosition.Center,
+                        CanLightDismiss = 若可快捷关闭,
+                        CanDragMove = 若可拖拽,
+                        IsCloseButtonVisible = 按钮结构 == 枚举_对话框按钮结构.无按钮,
+                        CanResize = 若可调尺寸,
+                    },
+                    取消令牌);
+            }
         }
 
         public static async Task<object?> 弹出表单对话框_覆盖式_异步(
@@ -138,30 +145,36 @@ namespace _壁纸引擎工具箱.扩展.界面
             确定按钮文本 ??= 本地化管理器.获取本地化文本(本地化键_通用.确定);
             取消按钮文本 ??= 本地化管理器.获取本地化文本(本地化键_通用.取消);
 
-            return await OverlayDialog.ShowCustomAsync<通用对话框, 通用对话框模型, object?>(
-                new 通用对话框模型(
-                    表单模型实例,
-                    标题,
-                    确定按钮文本,
-                    取消按钮文本,
-                    确定回调,
-                    取消回调,
-                    图标类型: 图标类型,
-                    确定按钮样式: 确定按钮样式,
-                    取消按钮样式: 取消按钮样式,
-                    按钮结构: 按钮结构),
-                hostId: 宿主,
-                options: new OverlayDialogOptions()
-                {
-                    FullScreen = 若为全屏,
-                    HorizontalAnchor = HorizontalPosition.Center,
-                    VerticalAnchor = VerticalPosition.Center,
-                    CanLightDismiss = 若可快捷关闭,
-                    CanDragMove = 若可拖拽,
-                    IsCloseButtonVisible = 按钮结构 == 枚举_对话框按钮结构.无按钮,
-                    CanResize = 若可调尺寸,
-                },
-                token: 取消令牌);
+            var 模型 = new 通用对话框模型(
+                表单模型实例,
+                标题,
+                确定按钮文本,
+                取消按钮文本,
+                确定回调,
+                取消回调,
+                图标类型: 图标类型,
+                确定按钮样式: 确定按钮样式,
+                取消按钮样式: 取消按钮样式,
+                按钮结构: 按钮结构);
+            var 弹层 = new 通用对话框 { DataContext = 模型 };
+            using (输入管理器.推入阻断("对话框", 枚举_阻断范围.范围外, 弹层宿主定位.取(宿主)))
+            {
+                return await OverlayDialog.ShowCustomAsync<object?>(
+                    弹层,
+                    模型,
+                    宿主,
+                    new OverlayDialogOptions()
+                    {
+                        FullScreen = 若为全屏,
+                        HorizontalAnchor = HorizontalPosition.Center,
+                        VerticalAnchor = VerticalPosition.Center,
+                        CanLightDismiss = 若可快捷关闭,
+                        CanDragMove = 若可拖拽,
+                        IsCloseButtonVisible = 按钮结构 == 枚举_对话框按钮结构.无按钮,
+                        CanResize = 若可调尺寸,
+                    },
+                    取消令牌);
+            }
         }
     }
 }

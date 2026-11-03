@@ -484,6 +484,22 @@ namespace _壁纸引擎工具箱.本地化文本
         public const string 关闭询问_说明 = "框架:关闭询问_说明";
         /// <summary>「框架:以后都按此选择」= 以后都按此选择</summary>
         public const string 以后都按此选择 = "框架:以后都按此选择";
+        /// <summary>「框架:导航_下一个」= 下一个</summary>
+        public const string 导航_下一个 = "框架:导航_下一个";
+        /// <summary>「框架:导航_上一个」= 上一个</summary>
+        public const string 导航_上一个 = "框架:导航_上一个";
+        /// <summary>「框架:导航_左」= 左</summary>
+        public const string 导航_左 = "框架:导航_左";
+        /// <summary>「框架:导航_右」= 右</summary>
+        public const string 导航_右 = "框架:导航_右";
+        /// <summary>「框架:导航_上」= 上</summary>
+        public const string 导航_上 = "框架:导航_上";
+        /// <summary>「框架:导航_下」= 下</summary>
+        public const string 导航_下 = "框架:导航_下";
+        /// <summary>「框架:导航_第一个」= 第一个</summary>
+        public const string 导航_第一个 = "框架:导航_第一个";
+        /// <summary>「框架:导航_最后一个」= 最后一个</summary>
+        public const string 导航_最后一个 = "框架:导航_最后一个";
     }
 
     /// <summary>字典「窗口」的词条键：成员值即完整键「窗口:文本标识」</summary>

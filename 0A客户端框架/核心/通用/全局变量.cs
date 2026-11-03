@@ -7,7 +7,7 @@ using _壁纸引擎工具箱.核心.启动;
 
 namespace _壁纸引擎工具箱.核心
 {
-    internal static class 全局变量
+    internal static partial class 全局变量
     {
         public static Version 当前版本 { get; private set; } = new Version(0, 0, 0, 0);
 
