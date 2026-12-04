@@ -31,7 +31,18 @@ public class 测试_可选文本块
         var 窗口 = new Window { Width = 420, Height = 160, Content = 块 };
         窗口.Show();
         Dispatcher.UIThread.RunJobs();
+
+        测试等待.直到(() => 块.TextLayout != null && 块.Bounds.Height > 0,
+            "可选文本块已完成文本布局且有实际高度", () => 布局诊断(块));
+
         return (窗口, 块);
+    }
+
+    private static string 布局诊断(可选文本块 块)
+    {
+        string 布局 = 块.TextLayout == null ? "空" : $"行数 {块.TextLayout.TextLines.Count}，高 {块.TextLayout.Height}";
+
+        return $"文本布局={布局}，Bounds={块.Bounds}，IsVisible={块.IsVisible}";
     }
 
     private static void 拖动(Window 窗口, 可选文本块 块, Point 起点, Point 终点)

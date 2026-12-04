@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace _壁纸引擎工具箱.核心.启动;
 

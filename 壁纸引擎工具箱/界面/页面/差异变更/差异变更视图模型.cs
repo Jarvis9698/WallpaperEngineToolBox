@@ -372,8 +372,18 @@ internal sealed partial class 差异变更视图模型 : ObservableObject
         if (事件参数.PropertyName != nameof(差异栏视图模型.当前选中))
             return;
 
-        if (发送者 is 差异栏视图模型 栏 && 栏.当前选中 is { } 条目)
-            详情条目 = 条目;
+        if (发送者 is not 差异栏视图模型 栏 || 栏.当前选中 is not { } 条目)
+            return;
+
+        详情条目 = 条目;
+
+        // 其余两栏的选中清掉（与目录清理页同一个坑，2026-11-03）：不清的话点回原来那栏的同一行时，
+        // 那栏的 ListBox 选中项没变、不会再触发变化，详情面板就停在另一栏的那条上
+        foreach (差异栏视图模型 其他栏 in new[] { 新增栏, 变更栏, 已删除栏 })
+        {
+            if (!ReferenceEquals(其他栏, 栏) && 其他栏.当前选中 is not null)
+                其他栏.当前选中 = null;
+        }
     }
 
     /// <summary>详情那一张的目录大小没补算过就补一次（补完在《当大小统计完成》里刷新「统计中…」）</summary>

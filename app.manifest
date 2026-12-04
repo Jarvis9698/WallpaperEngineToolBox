@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
   <!-- This manifest is used on Windows only.
        Don't remove it as it might cause problems with window transparency and embedded controls.
        For more details visit https://learn.microsoft.com/en-us/windows/win32/sbscs/application-manifests -->
   <!-- name / version 与 壁纸引擎工具箱.csproj 保持一致（版本变更时一并修改） -->
-  <assemblyIdentity version="1.0.0.1" name="壁纸引擎工具箱"/>
+  <assemblyIdentity version="1.0.0.2" name="壁纸引擎工具箱"/>
 
   <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
     <application>

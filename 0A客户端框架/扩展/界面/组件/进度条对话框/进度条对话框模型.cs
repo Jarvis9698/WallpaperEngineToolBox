@@ -1,8 +1,11 @@
-﻿using Avalonia;
+using Avalonia;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Irihi.Avalonia.Shared.Contracts;
 using NLog;
 using _壁纸引擎工具箱.核心;
+using _壁纸引擎工具箱.核心.界面;
+using _壁纸引擎工具箱.核心.输入系统;
 using System;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -89,10 +92,14 @@ namespace _壁纸引擎工具箱.扩展.界面
             [CallerFilePath] string 文件名 = "",
             [CallerLineNumber] int 行数 = 0)
         {
-            OverlayDialog.ShowCustomAsync<进度条对话框, 进度条对话框模型, object?>(
+            var 弹层 = new 进度条对话框 { DataContext = this };
+            输入阻断 阻断 = 输入管理器.推入阻断("进度条对话框", 枚举_阻断范围.范围外, 弹层宿主定位.取(_宿主));
+
+            OverlayDialog.ShowCustomAsync<object?>(
+                弹层,
                 this,
-                hostId: _宿主,
-                options: new OverlayDialogOptions()
+                _宿主,
+                new OverlayDialogOptions()
                 {
                     FullScreen = _若为全屏,
                     HorizontalAnchor = HorizontalPosition.Center,
@@ -102,9 +109,11 @@ namespace _壁纸引擎工具箱.扩展.界面
                     IsCloseButtonVisible = false,
                     CanResize = false,
                 },
-                token: 取消令牌)
+                取消令牌)
                 .ContinueWith(任务 =>
                 {
+                    Dispatcher.UIThread.Post(() => 阻断.Dispose());
+
                     if (任务.IsFaulted)
                     {
                         日志.报错($"弹出进度条对话框时出现异常! 异常信息如下:\n" +

@@ -669,10 +669,8 @@ public async Task 保存更改_异步() { ... }
 ## 八、技能目录结构
 
 ```
-green-skin-coding-style/
-├── SKILL.md          ← 主技能文件（本文件）
-├── references/       ← 参考范例目录
-└── scripts/          ← 辅助脚本目录
+项目文档/AI入口/技能/绿皮C#编程规范/
+└── SKILL.md          ← 主技能文件（本文件）
 ```
 
 ---

@@ -1,7 +1,9 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Documents;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Shapes;
 using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Labs.Gif;
@@ -13,7 +15,8 @@ namespace _壁纸引擎工具箱.扩展.界面;
 
 /// <summary>
 /// 图文按钮：图片 + 文本的卡片式按钮（默认图片在上、单行文本在下）
-/// <para>图片支持静态图（《图片》）与动图（《动图》）；四种形状：方形 / 矩形 / 圆角矩形 / 圆形；《图片边距》/《图片缩放》控制图片槽边距与缩放模式</para>
+/// <para>图片槽三通道互斥显示，优先级自高到低：《图标几何》（矢量图标）→《动图》→《图片》；三种形状：方形 / 矩形 / 圆角矩形 / 圆形；《图片边距》/《图片缩放》控制图片槽边距与缩放模式</para>
+/// <para>图标着色：《图标刷子》为空时填充取控件 Foreground，主题与选中态改前景色时图标自动跟随（几何与刷子都是动态资源，切换主题不重建任何对象）</para>
 /// <para>双模式：默认普通按钮（悬停 / 按下变色）；《启用选择》后按《勾选触发》（左键默认 / 右键 / 无）翻转选中，选中 / 未选中两套色调 + 勾选指示器</para>
 /// <para>选中与勾选：默认《勾选与选中合一》= 一个状态；关闭后《是否选中》只管视觉、《是否勾选》只管指示器（同一行即可同时表达「查看」与「勾选」）</para>
 /// <para>文本：《文本位置》（下 / 上 / 左 / 右，左 / 右 即横向行）+《文本》/《副文本》/《副文本集》三段 +《文本对齐》</para>
@@ -52,6 +55,22 @@ public class 图文按钮 : Button
     /// <summary>定义《图片缩放》属性（UniformToFill 裁剪填满 / Uniform 等比完整 / Fill 拉伸 / None 原始）</summary>
     public static readonly StyledProperty<Stretch> 图片缩放Property =
         AvaloniaProperty.Register<图文按钮, Stretch>(nameof(图片缩放), Stretch.UniformToFill);
+
+    /// <summary>定义《图标几何》属性（矢量图标；非空时只显示图标，隐藏图片与动图）</summary>
+    public static readonly StyledProperty<Geometry?> 图标几何Property =
+        AvaloniaProperty.Register<图文按钮, Geometry?>(nameof(图标几何));
+
+    /// <summary>定义《图标刷子》属性（为空时图标填充跟随控件 Foreground）</summary>
+    public static readonly StyledProperty<IBrush?> 图标刷子Property =
+        AvaloniaProperty.Register<图文按钮, IBrush?>(nameof(图标刷子));
+
+    /// <summary>定义《图标实际刷子》属性（派生值：《图标刷子》为空时取控件 Foreground）</summary>
+    public static readonly StyledProperty<IBrush?> 图标实际刷子Property =
+        AvaloniaProperty.Register<图文按钮, IBrush?>(nameof(图标实际刷子));
+
+    /// <summary>定义《图片框背景》属性（图片槽底色；主题默认 SemiColorFill0 = 旧外观）</summary>
+    public static readonly StyledProperty<IBrush?> 图片框背景Property =
+        AvaloniaProperty.Register<图文按钮, IBrush?>(nameof(图片框背景));
 
     /// <summary>定义《文本》属性</summary>
     public static readonly StyledProperty<string?> 文本Property =
@@ -97,7 +116,11 @@ public class 图文按钮 : Button
     public static readonly StyledProperty<IReadOnlyList<string?>?> 副文本集Property =
         AvaloniaProperty.Register<图文按钮, IReadOnlyList<string?>?>(nameof(副文本集));
 
-    /// <summary>定义《副文本字号》属性（《副文本》与《副文本集》共用）</summary>
+    /// <summary>定义《文本字号》属性（主文本字号；double.NaN = 沿用继承，即不设置 FontSize）</summary>
+    public static readonly StyledProperty<double> 文本字号Property =
+        AvaloniaProperty.Register<图文按钮, double>(nameof(文本字号), double.NaN);
+
+    /// <summary>定义《副文本字号》属性（《副文本》与《副文本集》共用；double.NaN = 沿用继承，即不设置 FontSize）</summary>
     public static readonly StyledProperty<double> 副文本字号Property =
         AvaloniaProperty.Register<图文按钮, double>(nameof(副文本字号), 12d);
 
@@ -129,11 +152,11 @@ public class 图文按钮 : Button
     public static readonly StyledProperty<bool> 显示勾选角标Property =
         AvaloniaProperty.Register<图文按钮, bool>(nameof(显示勾选角标), true);
 
-    /// <summary>定义《选中效果》属性（描边 / 背景 / 两者）</summary>
+    /// <summary>定义《选中效果》属性（描边 / 背景 / 两者 / 实心背景）</summary>
     public static readonly StyledProperty<枚举_选中效果> 选中效果Property =
         AvaloniaProperty.Register<图文按钮, 枚举_选中效果>(nameof(选中效果), 枚举_选中效果.描边加背景);
 
-    /// <summary>定义《选中颜色》属性（选中描边与背景色，背景为同色 12% 透明）</summary>
+    /// <summary>定义《选中颜色》属性（选中描边与背景色；背景默认同色 12% 透明，《选中效果》为实心背景时取原色）</summary>
     public static readonly StyledProperty<IBrush?> 选中颜色Property =
         AvaloniaProperty.Register<图文按钮, IBrush?>(nameof(选中颜色));
 
@@ -199,6 +222,44 @@ public class 图文按钮 : Button
     {
         get => GetValue(图片缩放Property);
         set => SetValue(图片缩放Property, value);
+    }
+
+    /// <summary>
+    /// 矢量图标几何
+    /// <para>显示优先级：本属性非空 → 只显示图标（图片槽里的 Path），《图片》与《动图》一并隐藏；本属性为空 → 《动图》非空则显示动图；再为空才显示《图片》（三者互斥）</para>
+    /// <para>尺寸沿用《图片宽度》/《图片高度》；Stretch 固定 Uniform（图标等比完整显示、不裁剪，不跟随《图片缩放》）；形状裁剪、边距与居中沿用《图片形状》/《图片圆角》/《图片边距》</para>
+    /// </summary>
+    public Geometry? 图标几何
+    {
+        get => GetValue(图标几何Property);
+        set => SetValue(图标几何Property, value);
+    }
+
+    /// <summary>
+    /// 图标填充刷子
+    /// <para>为 null 时取控件 Foreground（随主题、选中态与使用方设置自动跟随，不写死颜色）</para>
+    /// </summary>
+    public IBrush? 图标刷子
+    {
+        get => GetValue(图标刷子Property);
+        set => SetValue(图标刷子Property, value);
+    }
+
+    /// <summary>
+    /// 图标实际填充刷子（派生值，由控件维护：《图标刷子》非空取它，为空取控件 Foreground）
+    /// <para>模板只把这一个属性接到图标填充上，图标着色因此只有一处赋值、不依赖样式声明顺序；请勿直接赋值</para>
+    /// </summary>
+    public IBrush? 图标实际刷子
+    {
+        get => GetValue(图标实际刷子Property);
+        set => SetValue(图标实际刷子Property, value);
+    }
+
+    /// <summary>图片槽底色（默认跟随主题 SemiColorFill0；纯图标工具条一般传 Transparent）</summary>
+    public IBrush? 图片框背景
+    {
+        get => GetValue(图片框背景Property);
+        set => SetValue(图片框背景Property, value);
     }
 
     /// <summary>图片下方文本</summary>
@@ -278,7 +339,14 @@ public class 图文按钮 : Button
         set => SetValue(副文本集Property, value);
     }
 
-    /// <summary>副文本字号（默认 12）</summary>
+    /// <summary>主文本字号（默认 double.NaN = 沿用继承，即不设置 FontSize）</summary>
+    public double 文本字号
+    {
+        get => GetValue(文本字号Property);
+        set => SetValue(文本字号Property, value);
+    }
+
+    /// <summary>副文本字号（默认 12；double.NaN = 沿用继承，不设置 FontSize；单行《副文本》与多行《副文本集》同受此值控制）</summary>
     public double 副文本字号
     {
         get => GetValue(副文本字号Property);
@@ -334,14 +402,14 @@ public class 图文按钮 : Button
         set => SetValue(显示勾选角标Property, value);
     }
 
-    /// <summary>选中效果：描边加背景（默认）/ 仅描边 / 仅背景</summary>
+    /// <summary>选中效果：描边加背景（默认）/ 仅描边 / 仅背景 / 实心背景</summary>
     public 枚举_选中效果 选中效果
     {
         get => GetValue(选中效果Property);
         set => SetValue(选中效果Property, value);
     }
 
-    /// <summary>选中颜色（描边色；背景取同色 12% 透明）</summary>
+    /// <summary>选中颜色（描边色；背景取同色 12% 透明，实心背景档取原色全不透明）</summary>
     public IBrush? 选中颜色
     {
         get => GetValue(选中颜色Property);
@@ -366,6 +434,7 @@ public class 图文按钮 : Button
     private Grid? _内容堆;
     private Panel? _图片区;
     private StackPanel? _文本堆;
+    private TextBlock? _主文本;
     private TextBlock? _副文本;
     private ItemsControl? _副文本集;
     private ContentControl? _图内指示器;
@@ -374,6 +443,7 @@ public class 图文按钮 : Button
     private Border? _图片框;
     private Image? _静态图;
     private GifImage? _动图控件;
+    private Path? _图标;
     private Border? _徽章数字;
     private TextBlock? _徽章文本;
     private Border? _红点;
@@ -391,6 +461,8 @@ public class 图文按钮 : Button
         图片高度Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新图片外观());
         图片形状Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新图片外观());
         图片圆角Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新图片外观());
+        图标几何Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新图片外观());
+        图标刷子Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新图标刷子());
         徽章类型Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新徽章());
         徽章数值Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新徽章());
         徽章底色Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新徽章());
@@ -402,6 +474,9 @@ public class 图文按钮 : Button
         图文间距Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新布局());
         副文本Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新文本外观());
         副文本集Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新文本外观());
+        文本字号Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新文本外观());
+        副文本字号Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新文本外观());
+        ForegroundProperty.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新图标刷子());
         勾选指示器位置Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新指示器());
         勾选指示器内容Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新指示器());
         勾选指示器边距Property.Changed.AddClassHandler<图文按钮>((控件, _) => 控件.更新指示器());
@@ -509,6 +584,7 @@ public class 图文按钮 : Button
         _内容堆 = e.NameScope.Find<Grid>("PART_内容堆");
         _图片区 = e.NameScope.Find<Panel>("PART_图片区");
         _文本堆 = e.NameScope.Find<StackPanel>("PART_文本堆");
+        _主文本 = e.NameScope.Find<TextBlock>("PART_主文本");
         _副文本 = e.NameScope.Find<TextBlock>("PART_副文本");
         _副文本集 = e.NameScope.Find<ItemsControl>("PART_副文本集");
         _图内指示器 = e.NameScope.Find<ContentControl>("PART_图内指示器");
@@ -516,6 +592,7 @@ public class 图文按钮 : Button
         _图片框 = e.NameScope.Find<Border>("PART_图片框");
         _静态图 = e.NameScope.Find<Image>("PART_静态图");
         _动图控件 = e.NameScope.Find<GifImage>("PART_动图");
+        _图标 = e.NameScope.Find<Path>("PART_图标");
         _徽章数字 = e.NameScope.Find<Border>("PART_徽章数字");
         _徽章文本 = e.NameScope.Find<TextBlock>("PART_徽章文本");
         _红点 = e.NameScope.Find<Border>("PART_红点");
@@ -528,6 +605,7 @@ public class 图文按钮 : Button
             _外指示器.DataContext = this;
 
         更新图片外观();
+        更新图标刷子();
         更新徽章();
         更新布局();
         更新文本外观();
@@ -535,15 +613,21 @@ public class 图文按钮 : Button
     }
 
     /// <summary>
-    /// 更新图片槽：动图优先、四形状裁剪与尺寸换算
+    /// 更新图片槽：三通道互斥显示（《图标几何》→《动图》→《图片》）+ 四形状裁剪与尺寸换算
+    /// <para>图标、动图、静态图共用同一个图片槽，因此尺寸、圆角、边距与居中规则三者完全一致</para>
+    /// <para>必需部件只有《图片框》/ 《静态图》/ 《动图》；PART_图标 可选，缺失时仅不渲染矢量图标，尺寸、圆角、裁剪、显隐与图片源照常更新</para>
     /// </summary>
     private void 更新图片外观()
     {
         if (_图片框 == null || _静态图 == null || _动图控件 == null)
             return;
 
-        bool 有动图 = 动图 != null;
-        bool 有静态 = !有动图 && 图片 != null;
+        bool 有图标 = 图标几何 != null;
+        bool 有动图 = !有图标 && 动图 != null;
+        bool 有静态 = !有图标 && !有动图 && 图片 != null;
+
+        if (_图标 != null)
+            _图标.IsVisible = 有图标;
 
         _静态图.Source = 图片;
         _静态图.IsVisible = 有静态;
@@ -551,7 +635,7 @@ public class 图文按钮 : Button
         _动图控件.Source = 动图;
         _动图控件.IsVisible = 有动图;
 
-        _图片框.IsVisible = 有动图 || 图片 != null;
+        _图片框.IsVisible = 有图标 || 有动图 || 图片 != null;
 
         if (!_图片框.IsVisible)
             return;
@@ -590,23 +674,27 @@ public class 图文按钮 : Button
 
     /// <summary>
     /// 更新选择态：伪类（供主题与使用方自定义样式）+ 选中描边 / 背景 + 勾选指示器
+    /// <para>《选中效果》= 实心背景时另打「选中实心」伪类，由主题触发器把图片槽一起填成选中颜色，形成整块高亮</para>
     /// </summary>
     private void 更新选择态()
     {
         PseudoClasses.Set(":checked", 是否选中);
         PseudoClasses.Set(":selectable", 启用选择);
+        PseudoClasses.Set(":选中实心", 是否选中 && 选中效果 == 枚举_选中效果.实心背景);
 
         if (是否选中 && 选中颜色 != null && 选中效果 != 枚举_选中效果.无)
         {
-            if (选中效果 != 枚举_选中效果.仅背景)
-                BorderBrush = 选中颜色;
-            else
+            if (选中效果 is 枚举_选中效果.仅背景 or 枚举_选中效果.实心背景)
                 ClearValue(BorderBrushProperty);
-
-            if (选中效果 != 枚举_选中效果.仅描边)
-                Background = 取半透明画刷(选中颜色);
             else
+                BorderBrush = 选中颜色;
+
+            if (选中效果 == 枚举_选中效果.仅描边)
                 ClearValue(BackgroundProperty);
+            else if (选中效果 == 枚举_选中效果.实心背景)
+                Background = 选中颜色;
+            else
+                Background = 取半透明画刷(选中颜色);
         }
         else
         {
@@ -670,15 +758,51 @@ public class 图文按钮 : Button
     }
 
     /// <summary>
-    /// 更新文本外观：副文本与副文本集为空时不占位（主文本保持旧行为）
+    /// 更新文本外观：主文本取《文本字号》、副文本与副文本集取《副文本字号》（两处均为 NaN 时清空字号沿用继承）
+    /// <para>副文本集是行容器，字号交给容器继承，单行与多行因此得到同一个字号</para>
     /// </summary>
     private void 更新文本外观()
     {
+        if (_主文本 != null)
+            应用字号(_主文本, 文本字号);
+
+        if (_副文本 != null)
+            应用字号(_副文本, 副文本字号);
+
+        if (_副文本集 != null)
+            应用字号(_副文本集, 副文本字号);
+
         if (_副文本 == null || _副文本集 == null)
             return;
 
         _副文本.IsVisible = !string.IsNullOrEmpty(副文本);
         _副文本集.IsVisible = 副文本集 is { Count: > 0 };
+    }
+
+    /// <summary>
+    /// 应用字号：为 double.NaN 时清空字号属性（沿用继承值），否则赋值（NaN 不是合法的 FontSize）
+    /// <para>字号是可继承属性，作用于文本行容器即可把同一个字号带给容器里的每一行</para>
+    /// </summary>
+    private static void 应用字号(Control 目标, double 字号)
+    {
+        if (double.IsNaN(字号))
+            目标.ClearValue(TextElement.FontSizeProperty);
+        else
+            目标.SetValue(TextElement.FontSizeProperty, 字号);
+    }
+
+    /// <summary>
+    /// 更新图标刷子：《图标刷子》与控件 Foreground 合成《图标实际刷子》（图标填充的唯一来源，无样式先后依赖）
+    /// <para>《图标刷子》为空时另打上「图标随前景」伪类，供使用方自定义样式识别当前处于跟随态</para>
+    /// </summary>
+    private void 更新图标刷子()
+    {
+        IBrush? 实际刷子 = 图标刷子 ?? Foreground;
+
+        if (!Equals(图标实际刷子, 实际刷子))
+            图标实际刷子 = 实际刷子;
+
+        PseudoClasses.Set(":图标随前景", 图标刷子 == null);
     }
 
     /// <summary>

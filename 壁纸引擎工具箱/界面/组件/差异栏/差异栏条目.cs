@@ -25,7 +25,6 @@ internal sealed partial class 差异栏条目 : ObservableObject
         this.下标 = 下标;
         _当勾选变化 = 当勾选变化;
 
-        来源文本 = 本地化管理器.获取本地化文本(壁纸仓库常量.转换为词条键(差异.来源));
         时间文本 = 差异.壁纸.最后修改时间.ToString("yyyy-MM-dd HH:mm");
         附加信息 = new[] { 时间文本 };
     }
@@ -60,8 +59,12 @@ internal sealed partial class 差异栏条目 : ObservableObject
     /// <inheritdoc cref="若类型蓝" />
     public bool 若类型灰 => 类型配色.若灰(差异.壁纸.类型);
 
-    /// <summary>来源文字（订阅 / 官方备份 / 本地备份，随当前语言）</summary>
-    public string 来源文本 { get; }
+    /// <summary>
+    /// 来源文字（订阅 / 官方备份 / 本地备份）
+    /// <para>**每次读时按当前语言解析**：以前在构造函数里取好存成字段，切语言后这块就停在旧语言（2026-10-17 用户反馈：
+    /// 英文模式下差异变更页右侧壁纸信息里「来源」还是中文，切页再回来才正常——因为那时行对象重建了）</para>
+    /// </summary>
+    public string 来源文本 => 本地化管理器.获取本地化文本(壁纸仓库常量.转换为词条键(差异.来源));
 
     /// <summary>最后更新时间（取 project.json 写入时间，与比对口径一致）</summary>
     public string 时间文本 { get; }

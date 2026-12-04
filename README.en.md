@@ -4,12 +4,19 @@
 
 ## What it does
 
-Steam sometimes removes subscribed wallpapers without asking. This toolbox pins your library down and shows you what changed:
+I found out the hard way that Steam quietly deletes wallpapers I had collected. Backing the files up is easy enough — the hard part is telling, once the library grows, *what was added and what got removed*. So I wrote this little toolbox, which pins your library down and shows you what changed:
 
 - **Browse & filter**: four repositories (subscribed / local backup / official backup / unpacked) with a card wall, content-rating filters, sorting and multi-select
 - **Bulk actions**: delete (to the Recycle Bin), back up, unpack (`scene.pkg` → assets)
 - **Diff & changes**: compares subscribed + official backups against the local backup and lists added / changed / removed items, with one-click sync or rollback
 - **Settings**: four folders, language (Chinese / English / Japanese), theme, loading threads, one-click Windows long-path enablement
+
+## Why this project exists
+
+- The old version was a WinForms app I wrote to teach myself C#: it worked and it was usable, but the code is a mountain of spaghetti I could not be bothered to refactor
+- As the list of things to add and fix kept growing, rewriting the whole thing became cheaper than patching the old code
+- So here it is: a .NET 10 + Avalonia rewrite — UI, loading, diffing and cleanup all rebuilt
+- The old (WinForms) repository stays archived: still downloadable, but no longer updated or fixed
 
 ## Repository
 
@@ -37,6 +44,14 @@ Transitive dependencies of RePKG (pulled in by the vendored projects): K4os.Comp
 
 > The client framework under `0A客户端框架/` is this project's own framework code, not a third-party dependency. Its own README lives at `0A客户端框架/README.md`.
 
+## About the code and the stack (disclaimer)
+
+- **Written for fun**: this is neither a tutorial project nor a reference implementation — it works and I can read it, so it ships. Please don't hold it up as a model
+- **Chinese-language programming**: every identifier (types, methods, variables, even comments) is Chinese, by design (my own "green-skin C#" style guide). Purely because I read and edit it faster that way — not a gimmick, not showing off. Fork it and rename everything to English if you prefer
+- **Learning as I go**: Avalonia, MVVM and threading are things I picked up while building this, so plenty of it surely has more orthodox forms — corrections are welcome
+- **One hard rule**: 0 warnings / 0 errors on build, and zero WARN/ERROR in the runtime log. Code elegance and squeezed-out performance rank below that
+- **"Good enough to use" is the goal**: once the feature requests pile up I would rather rewrite the whole thing than refactor slowly (please don't yell at me)
+
 ## Portable usage
 
 Download the release archive and unpack it (Windows x64). On first run, configure the four folders in Settings (subscribed / local backup / official backup / unpacked) and the rest of the app is ready to go.
@@ -58,3 +73,5 @@ Development docs live in `项目文档/` (overview, back-end design, data model,
 ## Feedback
 
 Email <969873274@qq.com>, or open an issue in the repository.
+
+Bugs get fixed when I find the time; feature suggestions are welcome too, though I am the only pair of hands here — whether and when they happen is anyone's guess.

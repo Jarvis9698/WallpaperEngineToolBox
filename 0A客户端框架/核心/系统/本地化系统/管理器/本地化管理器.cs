@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Threading;
 using NLog;
 using _壁纸引擎工具箱.核心.管理器;
 using _壁纸引擎工具箱.核心.启动;
@@ -15,6 +18,9 @@ namespace _壁纸引擎工具箱.核心.本地化系统
     /// <para>负责当前语言状态、文本查询与语言变更广播</para>
     /// <para>文本按字典懒加载：首次访问某字典时整表载入，切换语言时清空缓存重载</para>
     /// <para>某语言下未翻译的条目会回退到基准语言，并记录警告日志</para>
+    /// <para>并发契约：<see cref="获取本地化文本(string)"/> 与《可观察文本》可从任意线程调用；《初始化》与《切换语言》是界面线程入口，
+    /// 在非界面线程调用时排队到界面线程执行且不同步等待。字典引用表的增删由《字典锁》保护，内层文本字典一经载入即只读共享
+    /// （工厂每次返回新实例，从不原地修改），因此在任意线程读文本与在界面线程切换语言并发时既不抛异常，也读不到被清空失效的半成品引用</para>
     /// </summary>
     public sealed class 本地化管理器 : 接口_管理器<本地化管理器>
     {
@@ -33,13 +39,26 @@ namespace _壁纸引擎工具箱.核心.本地化系统
         /// </summary>
         private static readonly 枚举_语言 基准语言 = 解析基准语言();
 
+        /// <summary>
+        /// 字典引用表锁：保护《已加载字典》《基准语言字典》的增删与《当前语言》的读写
+        /// <para>锁内只做查表、载入（生成物工厂为纯内存创建）与字典载入日志，绝不回调《当语言更新后事件》的订阅者</para>
+        /// </summary>
+        private static readonly object _字典锁 = new();
+
+        /// <summary>当前语言的文本字典缓存（字典名 → 文本字典；切换语言时整体清空重载）</summary>
         private static readonly Dictionary<string, Dictionary<string, string>> _已加载字典 = new();
+
+        /// <summary>基准语言的文本字典缓存（字典名 → 文本字典；仅《初始化》时清空）</summary>
         private static readonly Dictionary<string, Dictionary<string, string>> _基准语言字典 = new();
+
         private static readonly Logger 日志 = LogManager.GetCurrentClassLogger();
-        private static bool _若初始化完成;
+
+        /// <summary>是否已完成初始化（界面线程写、任意线程读）</summary>
+        private static volatile bool _若初始化完成;
 
         /// <summary>
         /// 当前语言
+        /// <para>任意线程可读，写入只发生在界面线程（在《字典锁》内完成），因此不会读到切换的一半</para>
         /// </summary>
         public static 枚举_语言 当前语言 { get; private set; } = 基准语言;
 
@@ -106,10 +125,17 @@ namespace _壁纸引擎工具箱.核心.本地化系统
         /// <summary>启动层级：越小越先（同层视为互不依赖）</summary>
         public int 启动层级 => 10;
 
-        /// <summary>是否已完成初始化</summary>
+        /// <summary>
+        /// 是否已完成初始化
+        /// <para>可从任意线程读取；《初始化》在非界面线程被调用时会排队执行，排队期间本属性仍为 false</para>
+        /// </summary>
         public bool 若初始化完成 => _若初始化完成;
 
-        /// <summary>初始化（同步加载的异步形态：完成后返回已完成任务）</summary>
+        /// <summary>
+        /// 初始化（同步加载的异步形态：完成后返回已完成任务）
+        /// <para>本方法自身不做线程切换，线程语义完全由《初始化》决定：在非界面线程调用时同样立即返回已完成任务，
+        /// 实际初始化排在界面线程队首，等待本任务结束并不代表初始化已经完成</para>
+        /// </summary>
         public Task 初始化_异步()
         {
             初始化();
@@ -118,45 +144,113 @@ namespace _壁纸引擎工具箱.核心.本地化系统
         #endregion 管理器统一接口
 
         /// <summary>
+        /// 把操作切到界面线程执行：已在界面线程则原地执行，否则投递到界面线程队列
+        /// <para>只投递、不同步等待，避免在界面线程上等锁造成死锁</para>
+        /// <para>Avalonia 尚未初始化时原地执行：此时界面订阅者还不存在，漏不掉这次调用；更重要的是提前在非界面线程上取
+        /// Dispatcher.UIThread 会把它绑到那个线程上，之后 Avalonia 启动会在 VerifyAccess 上直接抛异常</para>
+        /// </summary>
+        /// <param name="操作">要在界面线程执行的操作</param>
+        /// <param name="操作名称">操作名称（进日志）</param>
+        private static void 在界面线程执行(Action 操作, string 操作名称)
+        {
+            if (若为界面线程())
+            {
+                操作();
+                return;
+            }
+
+            日志.警告($"<{操作名称}>的调用来自非界面线程，已切到界面线程排队执行（不等待完成）。");
+            Dispatcher.UIThread.Post(操作);
+        }
+
+        /// <summary>
+        /// 当前调用是否可以直接原地执行（Avalonia 尚未初始化时视为可以）
+        /// </summary>
+        private static bool 若为界面线程()
+        {
+            if (Application.Current == null)
+                return true;
+
+            return Dispatcher.UIThread.CheckAccess();
+        }
+
+        /// <summary>
         /// 初始化本地化管理器
         /// <para>文本库为生成的 C# 代码，加载是纯内存操作，故本方法为同步</para>
+        /// <para>界面线程入口：在界面线程调用时原地执行；在非界面线程调用时投递到界面线程排队并立即返回（不同步等待，
+        /// 排队期间《若初始化完成》仍为 false、《当语言更新后事件》尚未触发）</para>
         /// </summary>
         public static void 初始化()
         {
+            在界面线程执行(执行初始化, nameof(初始化));
+        }
+
+        /// <summary>
+        /// 初始化的实际动作（只允许在界面线程上执行）
+        /// </summary>
+        private static void 执行初始化()
+        {
             日志.记录($"开始初始化本地化管理器，当前语言<{当前语言}>。");
 
-            _已加载字典.Clear();
-            _基准语言字典.Clear();
+            枚举_语言 语言快照;
 
-            _若初始化完成 = true;
+            lock (_字典锁)
+            {
+                _已加载字典.Clear();
+                _基准语言字典.Clear();
+                _若初始化完成 = true;
+                语言快照 = 当前语言;
+            }
+
             日志.记录("本地化管理器初始化完成。");
-            当语言更新后事件.触发(当前语言);
+            当语言更新后事件.触发(语言快照);
         }
 
         /// <summary>
         /// 切换语言
         /// <para>切换后清空当前语言字典缓存，下次访问时按新语言重新载入</para>
+        /// <para>界面线程入口：在界面线程调用时原地执行；在非界面线程调用时投递到界面线程排队并立即返回——
+        /// 同步 API 在非界面线程上的语义是「排队执行」，返回时《当前语言》可能尚未改变，也无法从这里拿到执行结果</para>
         /// </summary>
         /// <param name="要切换的语言">目标语言</param>
         public static void 切换语言(枚举_语言 要切换的语言)
         {
-            if (当前语言 == 要切换的语言)
+            在界面线程执行(() => 执行切换语言(要切换的语言), nameof(切换语言));
+        }
+
+        /// <summary>
+        /// 切换语言的实际动作（只允许在界面线程上执行）
+        /// </summary>
+        /// <param name="要切换的语言">目标语言</param>
+        private static void 执行切换语言(枚举_语言 要切换的语言)
+        {
+            枚举_语言 切换前语言;
+
+            lock (_字典锁)
             {
-                日志.警告($"切换语言失败！当前语言就是<{当前语言}>。");
+                切换前语言 = 当前语言;
+
+                if (切换前语言 != 要切换的语言)
+                {
+                    当前语言 = 要切换的语言;
+                    _已加载字典.Clear();
+                }
+            }
+
+            if (切换前语言 == 要切换的语言)
+            {
+                日志.警告($"切换语言失败！当前语言就是<{切换前语言}>。");
                 return;
             }
 
-            日志.记录($"开始将当前语言切换为<{要切换的语言}>。");
-
-            当前语言 = 要切换的语言;
-            _已加载字典.Clear();
-
-            日志.记录($"当前语言已切换为<{当前语言}>。");
-            当语言更新后事件.触发(当前语言);
+            日志.记录($"当前语言已由<{切换前语言}>切换为<{要切换的语言}>。");
+            当语言更新后事件.触发(要切换的语言);
         }
 
         /// <summary>
         /// 按键获取当前语言的文本
+        /// <para>可从任意线程调用：与界面线程上的《初始化》《切换语言》并发时不会抛异常，也不会返回只写了一半的文本</para>
+        /// <para>取到的语言与字典来自同一次加锁，因此回退判断所用的语言必定与所用的字典属于同一代缓存</para>
         /// </summary>
         /// <param name="文本标识">完整文本标识，格式为「字典名:文本标识」</param>
         /// <returns>对应文本；当前语言未翻译时回退基准语言；彻底获取失败时返回错误占位文本并记录报错日志</returns>
@@ -179,23 +273,18 @@ namespace _壁纸引擎工具箱.核心.本地化系统
 
             string 字典名 = 文本标识[..分隔位置];
 
-            if (!_已加载字典.TryGetValue(字典名, out var 文本字典) || 文本字典 == null)
-            {
-                if (!加载文本字典(字典名))
-                    return 占位文本;
-
-                文本字典 = _已加载字典[字典名];
-            }
+            if (!若取文本字典(字典名, out var 文本字典, out var 语言快照))
+                return 占位文本;
 
             if (文本字典.TryGetValue(文本标识, out string? 文本))
                 return 文本;
 
-            if (当前语言 != 基准语言)
+            if (语言快照 != 基准语言)
             {
                 string? 基准文本 = 获取基准语言文本(字典名, 文本标识);
                 if (基准文本 != null)
                 {
-                    日志.警告($"文本标识<{文本标识}>在<{当前语言}>下未翻译，已回退到<{基准语言}>。");
+                    日志.警告($"文本标识<{文本标识}>在<{语言快照}>下未翻译，已回退到<{基准语言}>。");
                     return 基准文本;
                 }
             }
@@ -342,41 +431,62 @@ namespace _壁纸引擎工具箱.核心.本地化系统
         }
 
         /// <summary>
-        /// 按字典名载入当前语言的文本字典
+        /// 取当前语言下的文本字典（未载入时整表载入）
+        /// <para>语言快照与字典取自同一次加锁：读到的要么是切换前的语言配旧字典，要么是切换后的语言配新字典，
+        /// 不会出现「新语言配旧字典」这种串味的组合</para>
+        /// <para>载入失败只记警告并返回 false，由调用方按占位文本处理</para>
         /// </summary>
         /// <param name="字典名">字典名，对应表格文件名</param>
-        /// <returns>是否载入成功</returns>
-        private static bool 加载文本字典(string 字典名)
+        /// <param name="文本字典">取到的文本字典（返回 true 时非空）</param>
+        /// <param name="语言快照">与文本字典同一次加锁读到的当前语言</param>
+        /// <returns>是否取到文本字典</returns>
+        private static bool 若取文本字典(string 字典名,
+            [NotNullWhen(true)] out Dictionary<string, string>? 文本字典, out 枚举_语言 语言快照)
         {
-            日志.记录($"开始加载文本字典<{字典名}>。");
-
-            _已加载字典.Remove(字典名);
-
-            var 文本字典 = 本地化文本库.获取本地化文本字典(当前语言.ToString(), 字典名);
-            if (文本字典 != null)
+            lock (_字典锁)
             {
-                _已加载字典.Add(字典名, 文本字典);
+                语言快照 = 当前语言;
+
+                if (_已加载字典.TryGetValue(字典名, out 文本字典) && 文本字典 != null)
+                    return true;
+
+                日志.记录($"开始加载文本字典<{字典名}>。");
+
+                文本字典 = 本地化文本库.获取本地化文本字典(语言快照.ToString(), 字典名);
+                if (文本字典 == null)
+                {
+                    日志.警告($"文本字典<{字典名}>在<{语言快照}>下加载失败！获取对象为空。");
+                    return false;
+                }
+
+                _已加载字典[字典名] = 文本字典;
                 日志.记录($"文本字典<{字典名}>加载完成。");
                 return true;
             }
-
-            日志.警告($"文本字典<{字典名}>在<{当前语言}>下加载失败！获取对象为空。");
-            return false;
         }
 
         /// <summary>
         /// 获取基准语言下的文本（带缓存）
+        /// <para>可从任意线程调用：内层文本字典载入后只读，缓存里存的只是一个引用，
+        /// 因此《初始化》清空缓存也不会让其他线程已取到的引用失效</para>
         /// </summary>
+        /// <param name="字典名">字典名，对应表格文件名</param>
+        /// <param name="文本标识">完整文本标识</param>
+        /// <returns>基准语言下的文本；基准语言也没有该词条时返回 null</returns>
         private static string? 获取基准语言文本(string 字典名, string 文本标识)
         {
-            if (!_基准语言字典.TryGetValue(字典名, out var 文本字典) || 文本字典 == null)
-            {
-                var 载入结果 = 本地化文本库.获取本地化文本字典(基准语言.ToString(), 字典名);
-                if (载入结果 == null)
-                    return null;
+            Dictionary<string, string>? 文本字典;
 
-                _基准语言字典[字典名] = 载入结果;
-                文本字典 = 载入结果;
+            lock (_字典锁)
+            {
+                if (!_基准语言字典.TryGetValue(字典名, out 文本字典) || 文本字典 == null)
+                {
+                    文本字典 = 本地化文本库.获取本地化文本字典(基准语言.ToString(), 字典名);
+                    if (文本字典 == null)
+                        return null;
+
+                    _基准语言字典[字典名] = 文本字典;
+                }
             }
 
             return 文本字典.TryGetValue(文本标识, out string? 文本) ? 文本 : null;
