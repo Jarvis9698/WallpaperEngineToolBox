@@ -44,13 +44,6 @@ public partial class 目录清理视图 : UserControl, 接口_页面生命周期
     /// <inheritdoc />
     public void 当页面隐藏() => 模型?.当页面隐藏();
 
-    /// <summary>行进入视口：有预览图的取一次缩略图（虚拟化反复挂载也不会重复取）</summary>
-    private void 当行进入视口(object? 发送者, VisualTreeAttachmentEventArgs 事件参数)
-    {
-        if (发送者 is Control 控件 && 控件.DataContext is 清理行 行 && 模型 is { } 视图模型)
-            _ = 视图模型.取缩略图_异步(行);
-    }
-
     /// <summary>双击行：打开该目录</summary>
     private void 当行双击(object? 发送者, TappedEventArgs 事件参数)
     {

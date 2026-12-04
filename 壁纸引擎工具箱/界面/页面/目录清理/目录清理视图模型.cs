@@ -225,37 +225,6 @@ internal sealed partial class 目录清理视图模型 : ObservableObject, 接�
         }
     }
 
-    /// <summary>取一行的缩略图（有预览图才取；由视图在行进入视口时调用）</summary>
-    /// <param name="行">目标行</param>
-    public async Task 取缩略图_异步(清理行 行)
-    {
-        if (行.已试过缩略图 || 行.候选.预览图路径.Length == 0)
-            return;
-
-        行.已试过缩略图 = true;
-
-        try
-        {
-            壁纸 垫片 = new()
-            {
-                目录路径 = 行.候选.目录路径 + System.IO.Path.DirectorySeparatorChar,
-                预览图文件名 = System.IO.Path.GetFileName(行.候选.预览图路径),
-            };
-
-            Bitmap? 图 = await 缩略图加载器.实例.取缩略图_异步(垫片, 96, _本页取消?.Token ?? default);
-
-            if (图 is not null)
-                行.缩略图 = 图;
-        }
-        catch (OperationCanceledException)
-        {
-        }
-        catch (Exception 异常)
-        {
-            日志.调试($"目录清理取缩略图失败（已忽略）。目录<{行.候选.目录路径}>，异常信息如下:\n{异常.Message}");
-        }
-    }
-
     private async Task 扫描_异步()
     {
         若扫描中 = true;
@@ -338,8 +307,19 @@ internal sealed partial class 目录清理视图模型 : ObservableObject, 接�
         if (参数.PropertyName != nameof(清理栏视图模型.当前选中))
             return;
 
-        if (发送者 is 清理栏视图模型 栏 && 栏.当前选中 is { } 行)
-            当前详情 = 行;
+        if (发送者 is not 清理栏视图模型 栏 || 栏.当前选中 is not { } 行)
+            return;
+
+        当前详情 = 行;
+
+        // 其余两栏的选中清掉（2026-11-03 用户反馈：点左边一栏的行、再点回原来那栏的同一行，
+        // 详情面板不刷新 —— 因为那一栏的 ListBox 选中项一直是它自己、没有变化，SelectionChanged 不会再触发）。
+        // 清掉后点回来就是「空 → 该行」的变化，详情自然重算；也符合「详情以最近点选的那一栏为准」的语义。
+        foreach (清理栏视图模型 其他栏 in 三栏)
+        {
+            if (!ReferenceEquals(其他栏, 栏) && 其他栏.当前选中 is not null)
+                其他栏.当前选中 = null;
+        }
     }
 
     private void 刷新可用性() => 若有勾选 = 三栏.Sum(栏 => 栏.已选数) > 0;

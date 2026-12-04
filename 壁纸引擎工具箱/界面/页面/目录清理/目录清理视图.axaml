@@ -13,13 +13,12 @@
     x:CompileBindings="True"
     >
     <UserControl.Resources>
-        <!-- 一行：勾选框（只展示，勾选走右键）+ 缩略图 + 名称 / 仓库 / 徽标 / 大小 / 时间 -->
+        <!-- 一行：勾选框（只展示，勾选走右键）+ 文件夹图标 + 名称 / 仓库 / 徽标 / 大小 / 时间 -->
         <DataTemplate x:Key="清理行模板" x:DataType="local:清理行">
             <Grid
                 Background="Transparent"
                 ColumnDefinitions="Auto,Auto,*"
                 ColumnSpacing="8"
-                AttachedToVisualTree="当行进入视口"
                 DoubleTapped="当行双击">
                 <CheckBox
                     Grid.Column="0"
@@ -35,7 +34,14 @@
                     Background="{DynamicResource SemiColorFill1}"
                     ClipToBounds="True"
                     CornerRadius="6">
-                    <Image Source="{Binding 缩略图}" Stretch="UniformToFill" />
+                    <!-- 目录本身没有可展示的预览图，统一用 Semi 的文件夹图标（继承标题栏主题/语言按钮那套写法） -->
+                    <PathIcon
+                        Width="22" Height="22"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Data="{DynamicResource SemiIconFolder}"
+                        Foreground="{DynamicResource SemiColorText2}"
+                        Theme="{StaticResource InnerPathIcon}" />
                 </Border>
                 <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="1">
                     <TextBlock Text="{Binding 名称}" TextTrimming="CharacterEllipsis" />

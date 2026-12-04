@@ -11,6 +11,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Ursa.Controls;
+using _壁纸引擎工具箱.核心.输入系统;
 using _壁纸引擎工具箱.核心.启动;
 
 namespace _壁纸引擎工具箱.核心.界面
@@ -22,6 +23,10 @@ namespace _壁纸引擎工具箱.核心.界面
         private static readonly Logger 日志 = LogManager.GetCurrentClassLogger();
 
         private static readonly TaskCompletionSource _自动注册完成信号 = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        private static 输入阻断? _页面输入上下文令牌;
+
+        private static string _页面输入上下文标识 = string.Empty;
 
         /// <summary>
         /// 自动扫描注册完成信号：首个视图渲染前可等待它，避免扫描尚未完成时查不到视图
@@ -107,19 +112,29 @@ namespace _壁纸引擎工具箱.核心.界面
         public Control? Build(object? 参数)
         {
             if (参数 is Control 控件)
+            {
+                应用页面输入上下文(null);
                 return 控件;
+            }
 
             if (参数 is null)
+            {
+                应用页面输入上下文(null);
                 return null;
+            }
 
             var 模型类型 = 参数.GetType();
             if (_模型与视图工厂字典.TryGetValue(模型类型, out var 工厂))
             {
-                return 工厂();
+                var 视图 = 工厂();
+                应用页面输入上下文(参数);
+                return 视图;
             }
 
             string 报错信息 = $"未找到视图模型 [ {参数} ] 所绑定的视图!";
             日志.报错(报错信息);
+
+            应用页面输入上下文(null);
 
             return 创建错误提示框(报错信息);
         }
@@ -127,6 +142,30 @@ namespace _壁纸引擎工具箱.核心.界面
         public bool Match(object? 数据)
         {
             return true;
+        }
+
+        /// <summary>
+        /// 页面视图模型切换的输入上下文挂钩：先弹出旧页面的上下文，再推入新页面的上下文
+        /// <para>只认实现《接口_声明输入上下文》的页面视图模型；切换为空、切换失败或不实现该接口时只弹不推</para>
+        /// <para>同一上下文已在栈顶时不重复推入（同一页面的重复渲染不会反复压栈）</para>
+        /// </summary>
+        /// <param name="页面视图模型">切换后就位的页面视图模型，可为 null</param>
+        private static void 应用页面输入上下文(object? 页面视图模型)
+        {
+            string 新标识 = (页面视图模型 as 接口_声明输入上下文)?.输入上下文标识 ?? string.Empty;
+
+            if (_页面输入上下文令牌 != null && string.Equals(新标识, _页面输入上下文标识, StringComparison.Ordinal))
+                return;
+
+            _页面输入上下文令牌?.Dispose();
+            _页面输入上下文令牌 = null;
+            _页面输入上下文标识 = string.Empty;
+
+            if (新标识.Length == 0)
+                return;
+
+            _页面输入上下文令牌 = 输入管理器.推入上下文(新标识, 页面视图模型!.GetType().Name);
+            _页面输入上下文标识 = 新标识;
         }
 
         private static Banner 创建错误提示框(string 报错信息)

@@ -1,4 +1,4 @@
-﻿
+
 namespace _壁纸引擎工具箱.核心
 {
     public enum 枚举_运行平台
