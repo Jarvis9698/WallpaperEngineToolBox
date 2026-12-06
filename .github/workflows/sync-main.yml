@@ -15,27 +15,40 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: master -> main
+      - name: 重建 main = master 内容 + 本工作流
         run: |
-          set -e
+          set -euo pipefail
           git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
 
           M=$(git rev-parse origin/master)
-          N=$(git rev-parse origin/main 2>/dev/null || echo none)
-
+          OLD=$(git rev-parse origin/main)
           echo "master = $M"
-          echo "main   = $N"
+          echo "main   = $OLD"
 
-          if [ "$M" = "$N" ]; then
-            echo "::notice::main 已与 master 一致，无需同步"
+          # 以 master 为基线，把 main 上的 .github 目录重新叠上去。
+          # 这样 git push 覆盖 main 时，工作流文件本身不会丢。
+          git checkout -B rebuilt "$M"
+          git checkout origin/main -- .github 2>/dev/null || true
+
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -m "ci: 保留 .github 工作流 (base master ${M:0:7})"
+          fi
+
+          # 树完全一致就跳过，避免无意义的推送足迹
+          if git diff --quiet "$OLD" HEAD; then
+            echo "::notice::main 与 master 内容已一致，无需同步"
             exit 0
           fi
 
-          git push --force origin "$M:refs/heads/main"
-          echo "::notice::main 已同步到 $M"
+          # 镜像对 master 可能是强推，所以这里同样强推，确保 main 严格等于 master + .github
+          git push --force origin HEAD:refs/heads/main
+          echo "::notice::main 已同步 -> $(git rev-parse --short HEAD)（基线 master ${M:0:7}）"
