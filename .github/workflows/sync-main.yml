@@ -1,0 +1,41 @@
+name: sync-main
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: master -> main
+        run: |
+          set -e
+          git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
+
+          M=$(git rev-parse origin/master)
+          N=$(git rev-parse origin/main 2>/dev/null || echo none)
+
+          echo "master = $M"
+          echo "main   = $N"
+
+          if [ "$M" = "$N" ]; then
+            echo "::notice::main 已与 master 一致，无需同步"
+            exit 0
+          fi
+
+          git push --force origin "$M:refs/heads/main"
+          echo "::notice::main 已同步到 $M"
